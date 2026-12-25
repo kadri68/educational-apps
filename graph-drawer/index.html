@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسم بيان فيزيائي - الأستاذ محمد قادري</title>
+
+<style>
+/* إعدادات الخط الصغير للهواتف */
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f8f9fa;
+    padding: 10px;
+    font-size: 13px; 
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-sizing: border-box; 
+}
+
+h1 {
+    text-align: center;
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 6px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.control-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+label { margin-bottom: 4px; font-weight: bold; color: #555; font-size: 12px; }
+
+select, input {
+    padding: 5px;
+    font-size: 14px;
+    border: 2px solid #dcdde1;
+    border-radius: 4px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    margin-bottom: 10px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #edeff2;
+    padding: 4px;
+    text-align: center;
+}
+
+th { background: #f1f2f6; font-size: 14px; }
+
+.btn-group {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    flex: 1;
+}
+
+.btn-add { background: #3498db; color: white; }
+.btn-draw { background: #27ae60; color: white; }
+.btn-clear { background: #e74c3c; color: white; }
+.btn-download { background: #f39c12; color: white; width: 100%; margin-top: 5px; }
+
+canvas {
+    margin-top: 15px;
+    background: white;
+    border: 1px solid #ccc;
+    width: 100%; /* ليتناسب مع شاشة الهاتف */
+    height: auto;
+}
+
+.developer-info {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f4f7f6;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+
+
+<div class="container">
+    <h1>رسم البيان انطلاقا من جدول قياسات y = f(x)</h1>
+
+    <div class="controls">
+        <div class="control-box">
+            <label>     اخترالمحور المناسب (x)</label>
+            <select id="xVar" onchange="updateTableHeaders()"></select>
+        </div>
+        <div class="control-box">
+            <label>     اخترالمحور المناسب (y)</label>
+            <select id="yVar" onchange="updateTableHeaders()"></select>
+        </div>
+    </div>
+
+    <table id="dataTable">
+        <thead>
+            <tr><th id="th-x">x</th><th id="th-y">y</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><input type="number" style="width:90%" step="any"></td><td><input type="number" style="width:90%" step="any"></td></tr>
+            <tr><td><input type="number" style="width:90%" step="any"></td><td><input type="number" style="width:90%" step="any"></td></tr>
+            <tr><td><input type="number" style="width:90%" step="any"></td><td><input type="number" style="width:90%" step="any"></td></tr>
+            <tr><td><input type="number" style="width:90%" step="any"></td><td><input type="number" style="width:90%" step="any"></td></tr>
+        </tbody>
+    </table>
+
+    <div class="btn-group">
+        <button class="btn-add" onclick="addRow()">إضافة سطر</button>
+        <button class="btn-clear" onclick="clearTable()">مسح الكل</button>
+        <button class="btn-draw" onclick="drawGraph()">رسم البيان</button>
+    </div>
+    <button class="btn-download" onclick="downloadCanvas()">تحميل الصورة</button>
+
+    <canvas id="graph" width="1000" height="1000"></canvas>
+
+    <div class="developer-info">
+        <strong>معلومات المطور:</strong><br>
+        الأستاذ محمد قادري أستاذ مادة الفيزياء - ثانوية محمد الأخضر فيلالي ولاية غرداية - الجزائر<br>
+        Email: kadri68@gmail.com | Phone: 
+    </div>
+</div>
+
+<script>
+// قائمة الوحدات الفيزيائية
+const variables = {
+    "الزمن (t)": "s", "المسافة (d)": "m", "السرعة (v)": "m/s", "التسارع (a)": "m/s²",
+    "القوة (F)": "N", "الاستطاعة (P)": "W", "التوتر (U)": "V", "التيار (I)": "A",
+    "المقاومة (R)": "Ω", "الناقلية (G)": "S", "الناقلية النوعية (σ)": "S/m",
+    "درجة الحرارة (θ)": "°C", "كمية المادة (n)": "mol", "التركيز (C)": "mol/L",
+    "الضغط (P)": "Pa", "الحجم (V)": "m³", "الكتلة (m)": "kg"
+};
+
+const xSelect = document.getElementById("xVar");
+const ySelect = document.getElementById("yVar");
+
+// ملء القوائم المنسدلة بالمتغيرات
+for(let v in variables){
+    xSelect.innerHTML += `<option value="${v}">${v}</option>`;
+    ySelect.innerHTML += `<option value="${v}">${v}</option>`;
+}
+
+// تحديث عناوين الجدول عند تغيير الاختيار
+function updateTableHeaders() {
+    document.getElementById("th-x").innerText = `${xSelect.value} [${variables[xSelect.value]}]`;
+    document.getElementById("th-y").innerText = `${ySelect.value} [${variables[ySelect.value]}]`;
+}
+updateTableHeaders();
+
+// إضافة سطر جديد للجدول
+function addRow() {
+    const tbody = document.querySelector("#dataTable tbody");
+    const row = tbody.insertRow();
+    row.innerHTML = '<td><input type="number" style="width:90%" step="any"></td><td><input type="number" style="width:90%" step="any"></td>';
+}
+
+// مسح محتويات الجدول
+function clearTable() {
+    if(confirm("هل تريد مسح البيانات؟")) {
+        document.querySelectorAll("#dataTable input").forEach(i => i.value = "");
+    }
+}
+
+// دالة رسم رأس السهم
+function drawArrow(ctx, fromX, fromY, toX, toY) {
+    const headlen = 20; // طول رأس السهم
+    const angle = Math.atan2(toY - fromY, toX - fromX);
+    ctx.beginPath();
+    ctx.moveTo(toX, toY);
+    ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+}
+
+// الدالة الرئيسية لرسم البيان
+function drawGraph(){
+    const canvas = document.getElementById("graph");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    let xs=[], ys=[];
+    document.querySelectorAll("#dataTable tbody tr").forEach(row=>{
+        const ins = row.querySelectorAll('input');
+        if(ins[0].value !== "" && ins[1].value !== "") {
+            xs.push(parseFloat(ins[0].value));
+            ys.push(parseFloat(ins[1].value));
+        }
+    });
+
+    if(xs.length < 2) return alert("أدخل قيمتين على الأقل");
+
+    const margin = 120; // الهوامش حول الرسم
+    let xMax = Math.max(...xs);
+    let yMax = Math.max(...ys);
+    
+    // تأمين الرسم إذا كانت القيم صفرية أو ثابتة
+    const xRange = (xMax === 0 ? 1 : xMax) * 1.0;
+    const yRange = (yMax === 0 ? 1 : yMax) * 1.0;
+
+    const scaleX = (canvas.width - 2 * margin) / xRange;
+    const scaleY = (canvas.height - 2 * margin) / yRange;
+
+    // تحويل القيم الفيزيائية إلى إحداثيات بكسل على الشاشة
+    const getX = (val) => margin + val * scaleX;
+    const getY = (val) => canvas.height - margin - val * scaleY;
+
+    // رسم شبكة الإحداثيات والأرقام
+    ctx.lineWidth = 1;
+    ctx.font = "bold 30px Arial";
+    for(let i=0; i<=10; i++) {
+        let vx = i * (xRange/10);
+        let vy = i * (yRange/10);
+        
+        ctx.strokeStyle = "#eee";
+        // خطوط رأسية
+        ctx.beginPath(); ctx.moveTo(getX(vx), margin); ctx.lineTo(getX(vx), canvas.height-margin); ctx.stroke();
+        // خطوط أفقية
+        ctx.beginPath(); ctx.moveTo(margin, getY(vy)); ctx.lineTo(canvas.width-margin, getY(vy)); ctx.stroke();
+        
+        ctx.fillStyle = "#666";
+        ctx.fillText(vx.toFixed(1), getX(vx) +15, canvas.height - margin + 35);
+        ctx.fillText(vy.toFixed(1), margin - 35, getY(vy) + 5);
+    }
+
+    // رسم المحاور الأساسية
+    ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.fillStyle = "#000";
+    // محور Y
+    ctx.beginPath(); ctx.moveTo(margin, canvas.height - margin); ctx.lineTo(margin, 50); ctx.stroke();
+    drawArrow(ctx, margin, canvas.height - margin, margin, 40);
+    // محور X
+    ctx.beginPath(); ctx.moveTo(margin, canvas.height - margin); ctx.lineTo(canvas.width - 50, canvas.height - margin); ctx.stroke();
+    drawArrow(ctx, margin, canvas.height - margin, canvas.width - 40, canvas.height - margin);
+
+    // كتابة أسماء المحاور عند النهايات
+    ctx.font = "bold 28px Arial";
+    // اسم محور Y (في الأعلى)
+    ctx.textAlign = "center";
+    ctx.fillText(`${ySelect.value} [${variables[ySelect.value]}]`, margin, 30);
+    // اسم محور X (في أقصى اليمين)
+    ctx.textAlign = "right";
+    ctx.fillText(`${xSelect.value} [${variables[xSelect.value]}]`, canvas.width - 20, canvas.height - margin - 15);
+
+    // رسم المنحنى البياني (الخط الأحمر)
+    ctx.strokeStyle = "#e74c3c"; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(getX(xs[0]), getY(ys[0]));
+    for(let i=1; i<xs.length; i++) ctx.lineTo(getX(xs[i]), getY(ys[i]));
+    ctx.stroke();
+
+    // رسم النقاط التجريبية (الدوائر الزرقاء)
+    ctx.fillStyle = "#2980b9";
+    for(let i=0; i<xs.length; i++){
+        ctx.beginPath(); ctx.arc(getX(xs[i]), getY(ys[i]), 6, 0, Math.PI*2); ctx.fill();
+    }
+}
+
+// حفظ الرسم كصورة
+function downloadCanvas() {
+    const link = document.createElement('a');
+    link.download = 'graph-kadri.png';
+    link.href = document.getElementById("graph").toDataURL();
+    link.click();
+}
+</script>
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الناقلية التفاعلية - الفيزياء</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --border: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 10px;
+            font-size: 15px; 
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin: 0 0 5px 0;
+        }
+
+        h2 {
+            font-size: 1rem;
+            margin-top: 15px;
+            color: var(--secondary);
+            border-right: 4px solid var(--secondary);
+            padding-right: 10px;
+            background: #f1f5f9;
+            padding: 5px 10px 5px 0;
+            border-radius: 4px;
+        }
+
+        .dev-info {
+            background-color: #eff6ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #bfdbfe;
+            line-height: 1.6;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 0.9rem;
+            background-color: #fff;
+        }
+        
+        input:focus, select:focus {
+            outline: 2px solid var(--primary);
+            border-color: var(--primary);
+        }
+
+        .ion-select {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace, sans-serif;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+        
+        option {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .ion-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 8px;
+            align-items: end;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        @media (max-width: 500px) {
+            .ion-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .ion-row > div:first-child {
+                grid-column: span 2;
+            }
+            .remove-btn {
+                grid-column: span 2;
+                margin-top: 5px;
+            }
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--secondary);
+        }
+
+        button.remove-btn {
+            background-color: #ef4444;
+            padding: 8px;
+            width: 100%;
+        }
+
+        button.add-btn {
+            background-color: #10b981;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 12px;
+        }
+
+        .result-box {
+            background: #1e293b;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fbbf24;
+            direction: ltr;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 8px;
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+            color: #64748b;
+        }
+
+        .tab.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        small {
+            color: #64748b;
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+
+
+<div class="container">
+    <header>
+        <h1>حاسبة الناقلية التفاعلية - الفيزياء</h1>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchMode('calcSigma')">حساب الناقلية (σ, G)</div>
+        <div class="tab" onclick="switchMode('calcConc')">حساب التركيز (C)</div>
+    </div>
+
+    <div class="control-group">
+        <h2>1. ثوابت الخلية (اختياري لحساب σ فقط)</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+                <label>مساحة السطح S (cm²)</label>
+                <input type="number" id="surfaceS" placeholder="مثال: 1" step="0.01">
+            </div>
+            <div>
+                <label>البعد بين اللبوسين L (cm)</label>
+                <input type="number" id="lengthL" placeholder="مثال: 1" step="0.01">
+            </div>
+        </div>
+        <div style="margin-top: 10px;">
+             <label>ثابت الخلية K = S/L (m)</label>
+             <input type="number" id="cellK" placeholder="يحسب تلقائياً أو أدخله يدوياً" step="0.0001">
+             <small style="color: var(--primary)">ملاحظة: تأكد أن وحدة K هنا هي المتر (m) لتوافق الوحدات الدولية.</small>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <h2>2. الشوارد المتواجدة في المحلول</h2>
+        <div id="ionsList">
+            </div>
+        <button class="add-btn" onclick="addIonRow()">+ إضافة شاردة جديدة</button>
+    </div>
+
+    <div class="control-group" id="targetSection" style="display:none;">
+        <div style="background: #fff7ed; border: 1px solid #ffedd5; padding: 10px; border-radius: 6px;">
+            <h2>بيانات المحلول المجهول</h2>
+            <label>قيمة الناقلية النوعية المقاسة σ (S/m)</label>
+            <input type="number" id="inputSigma" step="0.001" placeholder="أدخل القيمة المقاسة بالتجربة">
+        </div>
+    </div>
+
+    <button onclick="calculate()" style="width: 100%; padding: 15px; font-size: 1rem; margin-top: 10px;">تنفيذ الحسابات</button>
+
+    <div class="result-box" id="resultDisplay">
+        النتائج ستظهر هنا بعد الحساب
+    </div>
+
+    <div class="dev-info">
+        <strong>معلومات المطور:</strong><br>
+        الأستاذ: محمد قادري<br>
+        أستاذ مادة الفيزياء - ثانوية محمد الأخضر فيلالي - ولاية غرداية، الجزائر<br>
+        Email: kadri68@gmail.com<br>
+        Phone: 
+    </div>
+</div>
+
+<script>
+    // قاعدة بيانات موسعة للشوارد (القيم بـ mS.m²/mol) عند 25 درجة مئوية
+    const ionsDB = [
+        { name: "H3O+ : (شاردة الهيدرونيوم)", lambda: 35.0 },
+        { name: "OH- : (شاردة الهيدروكسيد)", lambda: 19.9 },
+        { name: "Na+ : (صوديوم)", lambda: 5.01 },
+        { name: "K+ : (بوتاسيوم)", lambda: 7.35 },
+        { name: "Cl- : (كلور)", lambda: 7.63 },
+        { name: "NO3- : (نترات)", lambda: 7.14 },
+        { name: "CH3COO- : (إيثانوات)", lambda: 4.09 },
+        { name: "HCO3- : (بيكروبونات)", lambda: 4.45 },
+        { name: "H2PO4- : (فوسفات ثنائي هيدروجين)", lambda: 3.3 },
+        { name: "F- : (فلور)", lambda: 5.54 },
+        { name: "Br- : (بروم)", lambda: 7.81 },
+        { name: "I- : (يود)", lambda: 7.70 },
+        { name: "Li+ : (ليثيوم)", lambda: 3.87 },
+        { name: "Ag+ : (فضة)", lambda: 6.19 },
+        { name: "NH4+ : (أمونيوم)", lambda: 7.34 },
+        { name: "SO4(2-) : (كبريتات 1/2)", lambda: 8.0 },
+        { name: "Ca(2+) : (كالسيوم 1/2)", lambda: 5.95 },
+        { name: "Mg(2+) : (مغنيزيوم 1/2)", lambda: 5.30 },
+        { name: "Ba(2+) : (باريوم 1/2)", lambda: 6.36 },
+        { name: "Zn(2+) : (زنك 1/2)", lambda: 5.28 },
+        { name: "Cu(2+) : (نحاس 1/2)", lambda: 5.36 },
+        { name: "Pb(2+) : (رصاص 1/2)", lambda: 7.0 },
+        { name: "CO3(2-) : (كربونات 1/2)", lambda: 6.93 },
+        { name: "Mn(2+) : (منغنيز 1/2)", lambda: 5.35 },
+        { name: "Al(3+) : (ألمنيوم 1/3)", lambda: 6.1 },
+        { name: "Fe(3+) : (حديد 1/3)", lambda: 6.8 },
+        { name: "PO4(3-) : (فوسفات 1/3)", lambda: 9.3 }
+    ];
+
+    let currentMode = 'calcSigma';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        addIonRow(); 
+        addIonRow();
+        
+        // ربط حساب K
+        const sInput = document.getElementById('surfaceS');
+        const lInput = document.getElementById('lengthL');
+        
+        [sInput, lInput].forEach(inp => inp.addEventListener('input', () => {
+            const S = parseFloat(sInput.value); // cm²
+            const L = parseFloat(lInput.value); // cm
+            if(S && L) {
+                // التحويل: K(m) = (S_cm² * 10^-4) / (L_cm * 10^-2) = (S/L) * 10^-2
+                const K_val = (S/L) * 0.01;
+                document.getElementById('cellK').value = K_val.toFixed(5);
+            }
+        }));
+    });
+
+    function switchMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        const targetSection = document.getElementById('targetSection');
+        if (mode === 'calcConc') {
+            targetSection.style.display = 'block';
+        } else {
+            targetSection.style.display = 'none';
+        }
+    }
+
+    function addIonRow() {
+        const container = document.getElementById('ionsList');
+        const div = document.createElement('div');
+        div.className = 'ion-row';
+        
+        // إنشاء الخيارات
+        let options = ionsDB.map(ion => `<option value="${ion.lambda}">${ion.name}</option>`).join('');
+        
+        div.innerHTML = `
+            <div>
+                <small>اختر الشاردة</small>
+                <select class="ion-select" onchange="updateLambdaDisplay(this)">
+                    <option value="0" disabled selected>-- اختر --</option>
+                    ${options}
+                </select>
+            </div>
+            <div>
+                <small>λ (mS·m²/mol)</small>
+                <input type="number" class="lambda-val" step="0.01">
+            </div>
+            <div>
+                <small>التركيز C (mol/L)</small>
+                <input type="number" class="conc-val" placeholder="C">
+            </div>
+            <button class="remove-btn" onclick="this.parentElement.remove()" title="حذف الشاردة">حذف</button>
+        `;
+        container.appendChild(div);
+    }
+
+    function updateLambdaDisplay(selectElem) {
+        const row = selectElem.parentElement.parentElement;
+        const lambdaInput = row.querySelector('.lambda-val');
+        lambdaInput.value = selectElem.value;
+    }
+
+    function calculate() {
+        const rows = document.querySelectorAll('.ion-row');
+        let totalSigma = 0;
+        let unknownConcIndex = -1;
+        let sumKnownSigma = 0;
+        let unknownLambda = 0;
+        let hasError = false;
+
+        // التحقق من وجود شوارد
+        if (rows.length === 0) {
+            alert("الرجاء إضافة شوارد للحساب.");
+            return;
+        }
+
+        rows.forEach((row, index) => {
+            let lambda_mS = parseFloat(row.querySelector('.lambda-val').value);
+            let conc_mol_L = row.querySelector('.conc-val').value;
+
+            // التحقق من أن القيم رقمية
+            if (isNaN(lambda_mS)) lambda_mS = 0;
+
+            const lambda_SI = lambda_mS * 0.001; // تحويل إلى S.m²/mol
+            
+            if (currentMode === 'calcSigma') {
+                if (conc_mol_L === "") conc_mol_L = 0;
+                const c_SI = parseFloat(conc_mol_L) * 1000; // تحويل إلى mol/m³
+                totalSigma += (lambda_SI * c_SI);
+            } else {
+                // وضع حساب التركيز
+                if (conc_mol_L === "") {
+                    if (unknownConcIndex !== -1) {
+                        alert("يجب أن يكون هناك تركيز مجهول واحد فقط.");
+                        hasError = true;
+                        return;
+                    }
+                    unknownConcIndex = index;
+                    unknownLambda = lambda_SI;
+                } else {
+                    const c_SI = parseFloat(conc_mol_L) * 1000;
+                    sumKnownSigma += (lambda_SI * c_SI);
+                }
+            }
+        });
+
+        if (hasError) return;
+
+        const resultBox = document.getElementById('resultDisplay');
+        const K = parseFloat(document.getElementById('cellK').value);
+
+        if (currentMode === 'calcSigma') {
+            let html = `<div>الناقلية النوعية σ: <br><span class="result-value">${totalSigma.toFixed(4)} S/m</span></div>`;
+            
+            if (K) {
+                const G = totalSigma * K; 
+                html += `<hr style="border-color:#334155; margin: 10px 0;">
+                         <div>الناقلية G: <br><span class="result-value">${G.toFixed(5)} S</span><br>
+                         <small style="color:#94a3b8">(${(G*1000).toFixed(2)} mS)</small></div>`;
+            } else {
+                html += `<br><small style="color:#fbbf24">تنبيه: أدخل قيمة K أو أبعاد الخلية لحساب G</small>`;
+            }
+            resultBox.innerHTML = html;
+        
+        } else {
+            const inputSigma = parseFloat(document.getElementById('inputSigma').value);
+            if (isNaN(inputSigma)) {
+                alert("يرجى إدخال قيمة الناقلية النوعية المقاسة.");
+                return;
+            }
+
+            if (unknownConcIndex === -1) {
+                alert("لم تترك أي خانة تركيز فارغة لحسابها!");
+                return;
+            }
+
+            if (unknownLambda === 0) {
+                alert("قيمة λ للمجهول غير صحيحة.");
+                return;
+            }
+
+            // المعادلة: sigma = sum_known + lambda_x * C_x
+            const C_SI = (inputSigma - sumKnownSigma) / unknownLambda; // mol/m³
+            const C_mol_L = C_SI / 1000;
+
+            if (C_mol_L < 0) {
+                resultBox.innerHTML = `<span style="color:#ef4444">خطأ في القيم: النتيجة سالبة (${C_mol_L.toFixed(5)} mol/L). تحقق من قيمة الناقلية المدخلة.</span>`;
+            } else {
+                resultBox.innerHTML = `<div>التركيز المجهول C:<br><span class="result-value">${C_mol_L.toFixed(5)} mol/L</span><br>
+                                       <small>(${(C_SI).toFixed(2)} mol/m³)</small></div>`;
+            }
+        }
+    }
+</script>
+
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>

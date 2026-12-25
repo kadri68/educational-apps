@@ -3,527 +3,249 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f2a43">
-<title>تجارب تعليمية ومواقع</title>
+<meta name="description" content="الموقع الرسمي للأستاذ محمد قادري — تطبيقات ومحاكاة تفاعلية في الفيزياء والكيمياء متوافقة مع المنهاج الجزائري">
+<title>الموقع الرسمي للأستاذ محمد قادري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#f5f7f4; --ink:#0f2a43; --muted:#5b6b7a; --line:#d5dde3; --card:#ffffff;
-  --grid:rgba(15,42,67,.06); --accent:#0f2a43; --on-accent:#fff; --soft:rgba(15,42,67,.06);
-  --shadow:0 1px 2px rgba(15,42,67,.08),0 8px 24px -12px rgba(15,42,67,.18);
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#0c1620; --ink:#e8eef3; --muted:#93a4b3; --line:#243646; --card:#13222f;
-    --grid:rgba(255,255,255,.045); --accent:#e8eef3; --on-accent:#0c1620; --soft:rgba(255,255,255,.07);
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);}
-}
+:root{--bg:#f4f7f9;--card:#fff;--ink:#102a43;--muted:#52606d;--line:#d9e2ec;--brand:#0b4a6f;--brand2:#0e6ba8;--gold:#c99700;--shadow:0 2px 6px rgba(16,42,67,.08),0 14px 30px -18px rgba(16,42,67,.35)}
+body.dark{--bg:#0c1620;--card:#13222f;--ink:#e8eef3;--muted:#a7b6c2;--line:#243646;--brand:#0a3550;--brand2:#2f80ed;--shadow:0 2px 6px rgba(0,0,0,.4)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
-  background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:28px 28px;
-  color:var(--ink);min-height:100vh;display:flex;flex-direction:column;line-height:1.6;
-}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid #2f80ed;outline-offset:2px;border-radius:6px}
-
-/* Header */
-header{padding:clamp(1.5rem,5vw,3rem) 1.2rem 1.2rem;max-width:1200px;width:100%;margin:0 auto}
-.brand{display:flex;align-items:center;gap:.8rem;margin-bottom:.4rem}
-.brand-mark{width:44px;height:44px;border-radius:10px;background:var(--accent);color:var(--on-accent);
-  display:grid;place-items:center;font-size:1.4rem;flex:none}
-h1{font-size:clamp(1.6rem,5vw,2.5rem);font-weight:700;line-height:1.25}
-.lead{color:var(--muted);max-width:60ch;margin-bottom:1.3rem}
-.search{position:relative;max-width:620px}
-.search input{width:100%;padding:.85rem 3rem;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--card);box-shadow:var(--shadow);font-size:1rem}
-.search input:focus{border-color:#2f80ed;outline:none;box-shadow:0 0 0 4px rgba(47,128,237,.2)}
-.search .ico{position:absolute;inset-inline-start:1rem;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.6}
-.search .clear{position:absolute;inset-inline-end:.5rem;top:50%;transform:translateY(-50%);width:34px;height:34px;
-  border:0;border-radius:8px;background:var(--soft);cursor:pointer;display:none}
-.search.has-text .clear{display:block}
-
-main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:.5rem 1.2rem 2rem}
-.view{display:none}.view.active{display:block}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1.2rem}
-.bar h2{font-size:1.2rem;font-weight:700}
-.bar .count{color:var(--muted);font-size:.9rem}
-
-/* Categories */
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
-.cat{--c:#2f80ed;position:relative;text-align:start;background:var(--card);border:1px solid var(--line);
-  border-radius:6px 18px 6px 18px;padding:1.2rem 1.2rem 1.1rem;cursor:pointer;box-shadow:var(--shadow);
-  display:flex;flex-direction:column;gap:.6rem;border-top:6px solid var(--c);
-  transition:transform .2s,box-shadow .2s}
-.cat:hover{transform:translateY(-3px)}
-.cat-top{display:flex;align-items:center;justify-content:space-between}
-.cat-ico{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:1.7rem;
-  background:color-mix(in srgb,var(--c) 16%,transparent)}
-.cat-n{font-weight:700;font-size:.85rem;padding:.15rem .7rem;border-radius:99px;
-  background:color-mix(in srgb,var(--c) 18%,transparent)}
-.cat h3{font-size:1.15rem;font-weight:700}
-.cat p{font-size:.9rem;color:var(--muted)}
-.pills{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
-.pills span{font-size:.75rem;padding:.15rem .55rem;border-radius:6px;background:var(--soft);color:var(--muted)}
-
-/* Apps */
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
-.app{--c:#2f80ed;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--c);
-  border-radius:10px;padding:1.1rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:var(--shadow)}
-.tag{align-self:flex-start;font-size:.75rem;font-weight:600;padding:.1rem .6rem;border-radius:6px;
-  background:color-mix(in srgb,var(--c) 18%,transparent)}
-.app h3{font-size:1.05rem;font-weight:700;line-height:1.45}
-.app p{font-size:.88rem;color:var(--muted);flex:1}
-.path{direction:ltr;text-align:end;font:.72rem ui-monospace,Consolas,monospace;color:var(--muted);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px dashed var(--line);padding-top:.45rem}
-.acts{display:flex;gap:.5rem;margin-top:.3rem}
-.btn{flex:1;text-align:center;text-decoration:none;cursor:pointer;border-radius:9px;padding:.6rem .5rem;
-  font-weight:600;font-size:.9rem;border:1.5px solid var(--accent);transition:opacity .15s}
-.btn.main{background:var(--accent);color:var(--on-accent)}
-.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn:hover{opacity:.85}
-.back{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:.55rem 1rem;cursor:pointer;font-weight:600}
-.back:hover{border-color:var(--accent)}
-.catHead{display:flex;align-items:center;gap:.9rem}
-.catHead .cat-ico{--c:#2f80ed}
-.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--muted)}
-mark{background:#ffe27a;color:#222;border-radius:3px;padding:0 2px}
-
-/* Modal */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(5,12,20,.85);display:none;flex-direction:column}
-.modal.open{display:flex}
-.m-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem 1rem;background:#0f2a43;color:#fff}
-.m-head h3{font-size:1rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m-head .acts{margin:0;flex:none}
-.m-head .btn{flex:none;padding:.45rem .9rem;border-color:#fff;color:#fff;font-size:.85rem}
-.m-head .btn.main{background:#fff;color:#0f2a43}
-.modal iframe{flex:1;width:100%;border:0;background:#fff}
-.m-hint{background:#0c1620;color:#93a4b3;font-size:.8rem;text-align:center;padding:.4rem}
-
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.2rem;border-top:1px solid var(--line);background:var(--card)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+body{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.75}
+a{color:inherit}
+header{position:sticky;top:0;z-index:50;background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;display:flex;gap:10px;align-items:center}
+.logo .atom{background:rgba(255,255,255,.16);border-radius:12px;padding:4px 10px;font-size:24px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;font-size:17px;font-weight:600}
+nav a:hover{background:rgba(255,255,255,.16)}
+#themeBtn{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:0 16px 40px}
+section{padding:44px 0 8px}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:28px;align-items:center;padding-top:40px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.35;font-weight:800}
+.hero .sub{color:var(--muted);font-size:20px;margin:14px 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--brand2);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:14px;font-size:19px}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.hero img.photo{width:100%;max-height:460px;object-fit:cover;object-position:top;border-radius:22px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;box-shadow:var(--shadow)}
+.stat b{font-size:32px;display:block;color:var(--brand2)}
+h2.title{font-size:32px;font-weight:800;margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:22px;font-size:19px}
+.about{max-width:860px}
+.about p{margin-bottom:14px}
+.quote{background:var(--card);border-inline-start:6px solid var(--gold);border-radius:14px;padding:18px 20px;margin:18px 0;box-shadow:var(--shadow)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.toolbar input,.toolbar select{font:inherit;font-size:18px;padding:13px 16px;border-radius:13px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.toolbar input{flex:1;min-width:230px}
+.group{margin-bottom:34px}
+.group h3{font-size:25px;font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.gicon{border-radius:12px;padding:5px 12px;font-size:24px}
+.count{background:var(--brand2);color:#fff;border-radius:999px;padding:1px 13px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.cicon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:28px}
+.cicon.gold{background:#c9970022}
+.card h4{font-size:20px;font-weight:800;line-height:1.5}
+.card p{color:var(--muted);font-size:16.5px;flex:1}
+.card p.latin{flex:none;font-weight:700;color:var(--brand2)}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14.5px;font-weight:600}
+.open{display:block;text-align:center;background:var(--brand2);color:#fff;text-decoration:none;font-weight:800;padding:12px;border-radius:12px;font-size:18px}
+.open:hover{filter:brightness(1.12)}
+.empty{display:none;text-align:center;color:var(--muted);padding:34px;font-size:20px}
+.files,.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);text-align:center}
+.box .big{font-size:42px}
+.box h4{font-size:21px;margin:8px 0}
+.box p{color:var(--muted)}
+.box img.qr{width:170px;height:170px;background:#fff;padding:10px;border-radius:14px}
+footer{background:var(--brand);color:#fff;text-align:center;padding:30px 16px;margin-top:50px;line-height:2}
+footer a{color:#ffd97a}
+@media(max-width:760px){.hero,.about{grid-template-columns:1fr}body{font-size:17px}nav a{padding:7px 9px;font-size:15.5px}.logo{font-size:18px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="brand-mark" aria-hidden="true">⚛</div><h1>تجارب تعليمية ومواقع</h1></div>
-  <p class="lead">محاكيات علمية وأدوات حسابية وتطبيقات رقمية في مكان واحد. اختر مجموعة أو ابحث بالاسم.</p>
-  <div class="search" id="searchBox">
-    <span class="ico" aria-hidden="true">🔍</span>
-    <input id="q" type="search" placeholder="ابحث باسم التجربة (عربي أو إنجليزي)" aria-label="بحث" autocomplete="off">
-    <button class="clear" id="clr" type="button" aria-label="مسح البحث">✕</button>
-  </div>
-</header>
-
+<header><div class="nav">
+<div class="logo"><span class="atom">⚛️</span> الموقع الرسمي للأستاذ محمد قادري</div>
+<nav>
+<a href="#home">الرئيسية</a><a href="#about">عن الأستاذ</a><a href="#apps">التطبيقات التعليمية</a>
+<a href="#tools">أدوات وخدمات</a><a href="#kadripro">تطبيقات قادري برو</a><a href="#files">ملفات ودروس</a><a href="#contact">تواصل</a>
+</nav>
+<button id="themeBtn" type="button">🌙 ليلي</button>
+</div></header>
 <main>
-  <section id="vCats" class="view active">
-    <div class="bar"><h2 id="catsTitle"></h2><span class="count" id="catsCount"></span></div>
-    <div class="cats" id="catsGrid"></div>
-  </section>
-  <section id="vCat" class="view">
-    <div class="bar">
-      <div class="catHead"><div class="cat-ico" id="dIco"></div><div><h2 id="dTitle"></h2><p class="count" id="dDesc"></p></div></div>
-      <button class="back" id="back" type="button">→ كل المجموعات</button>
-    </div>
-    <div class="apps" id="catApps"></div>
-  </section>
-  <section id="vSearch" class="view">
-    <div class="bar"><div><h2>نتائج البحث</h2><p class="count" id="sStats"></p></div>
-      <button class="back" id="back2" type="button">→ كل المجموعات</button></div>
-    <div class="apps" id="sApps"></div>
-  </section>
-</main>
-<footer>تجارب تعليمية ومواقع تفاعلية</footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="m-head">
-    <h3 id="mTitle"></h3>
-    <div class="acts"><a class="btn main" id="mExt" href="#" target="_blank" rel="noopener">فتح بملء الشاشة ↗</a>
-      <button class="btn" id="mClose" type="button">إغلاق</button></div>
-  </div>
-  <iframe id="frame" title="معاينة" allow="fullscreen; autoplay; clipboard-write" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-presentation allow-pointer-lock"></iframe>
-  <div class="m-hint">إذا ظهرت شاشة بيضاء، استخدم «فتح بملء الشاشة».</div>
+<section class="hero" id="home">
+<div>
+<h1>تجارب الفيزياء والكيمياء بتطبيقات تفاعلية</h1>
+<p class="sub">أ. محمد قادري — أستاذ الفيزياء بثانوية محمد الأخضر الفيلالي بغرداية. محاكاة وحسابات تفاعلية متوافقة مع المنهاج الجزائري، لتبسيط المفاهيم ودعم التعلم بالفهم والتجربة.</p>
+<div class="btns"><a class="btn" href="#apps">استكشف التطبيقات</a><a class="btn alt" href="#about">عن الأستاذ</a></div>
+<div class="stats">
+<div class="stat"><b>25</b>تطبيقاً تعليمياً</div>
+<div class="stat"><b>21</b>أداة وخدمة</div>
+<div class="stat"><b>33+</b>سنة خبرة في التدريس</div>
+<div class="stat"><b>6</b>تطبيقات قادري برو</div>
 </div>
+</div>
+<img class="photo" src="assets/hero.jpg" alt="الأستاذ محمد قادري">
+</section>
 
+<section id="about">
+<h2 class="title">عن الأستاذ</h2>
+<div class="about">
+<div>
+<p><b>الأستاذ محمد قادري</b>، أستاذ مادة الفيزياء، يتمتع بخبرة تربوية تزيد عن 33 سنة في التدريس بالتعليم الثانوي. يهتم بتبسيط المفاهيم الفيزيائية وتوظيف التقنيات الحديثة والذكاء الاصطناعي في التعليم، من خلال تصميم تطبيقات ومحاكاة تفاعلية متوافقة مع المنهاج الجزائري، تهدف إلى دعم التعلم والفهم العميق لدى التلاميذ.</p>
+<p>يهدف هذا الموقع إلى توفير فضاء تعليمي رقمي يضم تجارب ومحاكاة فيزيائية وكيميائية، يضع خبرة الأستاذ الطويلة في خدمة التلميذ والأستاذ على حد سواء: دعم التعلم الذاتي للتلميذ، وتسهيل فهم الدروس النظرية من خلال التطبيق العملي، وتوفير أدوات رقمية حديثة للأساتذة، وتعزيز التعلم القائم على الفهم والتجربة.</p>
+<div class="quote"><b>فلسفة التعليم:</b> «الفيزياء ليست مجرد مجموعة من الصيغ للحفظ، بل هي طريقة لفهم المبادئ الأساسية التي تحكم كوننا. هدفي هو خلق تجارب تعلم تمكن الطلاب من التفكير كفيزيائيين: طرح الأسئلة، بناء النماذج، واختبار الفرضيات.»</div>
+<p>ويؤمن الأستاذ محمد قادري بأن تطوير التعليم يمر عبر الجمع بين الخبرة التربوية العميقة ومواكبة التطور التكنولوجي، من أجل مدرسة عصرية تُنمّي التفكير العلمي وتخدم المتعلم.</p>
+</div></div>
+</section>
+
+<section id="apps">
+<h2 class="title">التطبيقات التعليمية</h2>
+<p class="lead">محاكاة وحسابات تفاعلية في الفيزياء والكيمياء والرياضيات، مصنفة بالمجموعات. ابحث بالاسم أو صفِّ بالمادة والمستوى.</p>
+<div class="toolbar">
+<input id="search" type="search" placeholder="ابحث عن تطبيق بالاسم أو الموضوع...">
+<select id="subject"><option value="">كل المواد</option><option>فيزياء</option><option>كيمياء</option><option>رياضيات</option><option>أدوات علمية</option></select>
+<select id="level"><option value="">كل المستويات</option><option>ثانوي</option><option>جامعي</option><option>عام</option></select>
+</div>
+<div id="eduList">
+<div class="group" data-group="الميكانيكا والفلك"><h3><span class="gicon" style="background:#2f80ed">🪐</span>الميكانيكا والفلك <span class="count">4</span></h3><div class="grid">
+<article class="card" data-title="حركة الأقمار الصناعية وقوانين كبلر" data-desc="محاكاة حركة الأقمار الاصطناعية وتطبيق قوانين كبلر وميكانيكا المدارات." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🪐</div><h4>حركة الأقمار الصناعية وقوانين كبلر</h4><p>محاكاة حركة الأقمار الاصطناعية وتطبيق قوانين كبلر وميكانيكا المدارات.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="kepler/">فتح التطبيق</a></article>
+<article class="card" data-title="محاكي السقوط الشاقولي" data-desc="سقوط الأجسام في الهواء مع الاحتكاك ودافعة أرخميدس والسقوط الحر." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🪐</div><h4>محاكي السقوط الشاقولي</h4><p>سقوط الأجسام في الهواء مع الاحتكاك ودافعة أرخميدس والسقوط الحر.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="vertical-fall/">فتح التطبيق</a></article>
+<article class="card" data-title="حركة القذائف في مجال الثقالة" data-desc="مسار القذيفة والمدى والذروة وتأثير زاوية القذف والسرعة الابتدائية." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🪐</div><h4>حركة القذائف في مجال الثقالة</h4><p>مسار القذيفة والمدى والذروة وتأثير زاوية القذف والسرعة الابتدائية.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="projectile/">فتح التطبيق</a></article>
+<article class="card" data-title="الحركات المستقيمة ورسم البيانات الثلاثة" data-desc="الحركات المستقيمة المنتظمة والمتغيرة مع رسم بيانات الموضع والسرعة والتسارع." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🪐</div><h4>الحركات المستقيمة ورسم البيانات الثلاثة</h4><p>الحركات المستقيمة المنتظمة والمتغيرة مع رسم بيانات الموضع والسرعة والتسارع.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="rectilinear-motion/">فتح التطبيق</a></article>
+</div></div>
+<div class="group" data-group="الكهرباء والدوائر"><h3><span class="gicon" style="background:#d99a00">⚡</span>الكهرباء والدوائر <span class="count">3</span></h3><div class="grid">
+<article class="card" data-title="راسم الاهتزاز المهبطي — مكثفة ووشيعة" data-desc="دراسة الإشارات الكهربائية في دارات المكثفة والوشيعة وتحليل تغير الجهد والتيار مع الزمن." data-subject="فيزياء" data-level="ثانوي / جامعي"><div class="cicon" style="background:#d99a0022;color:#d99a00">⚡</div><h4>راسم الاهتزاز المهبطي — مكثفة ووشيعة</h4><p>دراسة الإشارات الكهربائية في دارات المكثفة والوشيعة وتحليل تغير الجهد والتيار مع الزمن.</p><div class="meta"><span>فيزياء</span><span>ثانوي / جامعي</span></div><a class="open" href="oscilloscope/">فتح التطبيق</a></article>
+<article class="card" data-title="دراسة ثنائي القطب RC" data-desc="شحن وتفريغ المكثفة وحساب ثابت الزمن وتغير التوتر والشدة لحظياً." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#d99a0022;color:#d99a00">⚡</div><h4>دراسة ثنائي القطب RC</h4><p>شحن وتفريغ المكثفة وحساب ثابت الزمن وتغير التوتر والشدة لحظياً.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="rc/">فتح التطبيق</a></article>
+<article class="card" data-title="دراسة ثنائي القطب RL" data-desc="التحريض الذاتي في الوشيعة وتأسيس وانقطاع التيار الكهربائي." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#d99a0022;color:#d99a00">⚡</div><h4>دراسة ثنائي القطب RL</h4><p>التحريض الذاتي في الوشيعة وتأسيس وانقطاع التيار الكهربائي.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="rl/">فتح التطبيق</a></article>
+</div></div>
+<div class="group" data-group="النووي والحرارة والطاقة"><h3><span class="gicon" style="background:#c75146">☢️</span>النووي والحرارة والطاقة <span class="count">4</span></h3><div class="grid">
+<article class="card" data-title="قانون التناقص الإشعاعي" data-desc="الانحلال الإشعاعي للأنوية غير المستقرة وزمن نصف العمر وثابت النشاط." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#c7514622;color:#c75146">☢️</div><h4>قانون التناقص الإشعاعي</h4><p>الانحلال الإشعاعي للأنوية غير المستقرة وزمن نصف العمر وثابت النشاط.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="radioactive-decay/">فتح التطبيق</a></article>
+<article class="card" data-title="حاسبة الطاقة والحصيلة الطاقوية" data-desc="حساب أنماط الطاقة وتحويلاتها وحساب طاقة التفاعل النووي ورسم الحصيلة الطاقوية." data-subject="فيزياء" data-level="ثانوي / جامعي"><div class="cicon" style="background:#c7514622;color:#c75146">☢️</div><h4>حاسبة الطاقة والحصيلة الطاقوية</h4><p>حساب أنماط الطاقة وتحويلاتها وحساب طاقة التفاعل النووي ورسم الحصيلة الطاقوية.</p><div class="meta"><span>فيزياء</span><span>ثانوي / جامعي</span></div><a class="open" href="energy-calculator/">فتح التطبيق</a></article>
+<article class="card" data-title="التحولات الفيزيائية والتوازن الحراري" data-desc="التحولات الفيزيائية للمادة ودراسة التوازن الحراري بين الأجسام." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#c7514622;color:#c75146">☢️</div><h4>التحولات الفيزيائية والتوازن الحراري</h4><p>التحولات الفيزيائية للمادة ودراسة التوازن الحراري بين الأجسام.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="thermal-balance/">فتح التطبيق</a></article>
+<article class="card" data-title="موسوعة الخواص الفيزيائية للمواد" data-desc="الكتلة الحجمية والسعة الحرارية ودرجات الانصهار والغليان لمواد كثيرة." data-subject="فيزياء" data-level="ثانوي / جامعي"><div class="cicon" style="background:#c7514622;color:#c75146">☢️</div><h4>موسوعة الخواص الفيزيائية للمواد</h4><p>الكتلة الحجمية والسعة الحرارية ودرجات الانصهار والغليان لمواد كثيرة.</p><div class="meta"><span>فيزياء</span><span>ثانوي / جامعي</span></div><a class="open" href="materials-properties/">فتح التطبيق</a></article>
+</div></div>
+<div class="group" data-group="الكيمياء والمحاليل"><h3><span class="gicon" style="background:#1fa77a">🧪</span>الكيمياء والمحاليل <span class="count">9</span></h3><div class="grid">
+<article class="card" data-title="الكشف عن الشوارد والمركبات" data-desc="اختبارات الكشف عن الشوارد المعدنية والمجموعات الوظيفية وترسيبها." data-subject="كيمياء" data-level="ثانوي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>الكشف عن الشوارد والمركبات</h4><p>اختبارات الكشف عن الشوارد المعدنية والمجموعات الوظيفية وترسيبها.</p><div class="meta"><span>كيمياء</span><span>ثانوي</span></div><a class="open" href="ion-detection/">فتح التطبيق</a></article>
+<article class="card" data-title="المتابعة الزمنية لتحول كيميائي" data-desc="حركية التفاعل وقياس الناقلية وحجم الغاز وسرعة التفاعل وزمن نصفه." data-subject="كيمياء" data-level="ثانوي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>المتابعة الزمنية لتحول كيميائي</h4><p>حركية التفاعل وقياس الناقلية وحجم الغاز وسرعة التفاعل وزمن نصفه.</p><div class="meta"><span>كيمياء</span><span>ثانوي</span></div><a class="open" href="reaction-kinetics/">فتح التطبيق</a></article>
+<article class="card" data-title="المعايرة pH-مترية" data-desc="منحنى المعايرة الحمضية الأساسية ونقطة التكافؤ بطريقتي المماسات والمشتقة." data-subject="كيمياء" data-level="ثانوي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>المعايرة pH-مترية</h4><p>منحنى المعايرة الحمضية الأساسية ونقطة التكافؤ بطريقتي المماسات والمشتقة.</p><div class="meta"><span>كيمياء</span><span>ثانوي</span></div><a class="open" href="ph-titration/">فتح التطبيق</a></article>
+<article class="card" data-title="جدول تقدم التفاعل" data-desc="إنشاء جداول التقدم وتحديد المتفاعل المحد والتقدم الأعظمي والتركيب النهائي." data-subject="كيمياء" data-level="ثانوي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>جدول تقدم التفاعل</h4><p>إنشاء جداول التقدم وتحديد المتفاعل المحد والتقدم الأعظمي والتركيب النهائي.</p><div class="meta"><span>كيمياء</span><span>ثانوي</span></div><a class="open" href="progress-table/">فتح التطبيق</a></article>
+<article class="card" data-title="بنية وهندسة الأنواع الكيميائية" data-desc="النماذج الجزيئية ونظرية جيليسبي وتمثيلا لويس وكرام للروابط." data-subject="كيمياء" data-level="ثانوي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>بنية وهندسة الأنواع الكيميائية</h4><p>النماذج الجزيئية ونظرية جيليسبي وتمثيلا لويس وكرام للروابط.</p><div class="meta"><span>كيمياء</span><span>ثانوي</span></div><a class="open" href="molecular-geometry/">فتح التطبيق</a></article>
+<article class="card" data-title="الجدول الدوري للعناصر الكيميائية" data-desc="الخصائص الذرية والتوزيع الإلكتروني والكتل المولية لكل العناصر." data-subject="كيمياء" data-level="ثانوي / جامعي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>الجدول الدوري للعناصر الكيميائية</h4><p>الخصائص الذرية والتوزيع الإلكتروني والكتل المولية لكل العناصر.</p><div class="meta"><span>كيمياء</span><span>ثانوي / جامعي</span></div><a class="open" href="periodic-table/">فتح التطبيق</a></article>
+<article class="card" data-title="قوائم الثنائيات في الكيمياء" data-desc="مرجع الثنائيات مؤكسد/مرجع وتفاعلات الأكسدة والإرجاع." data-subject="كيمياء" data-level="ثانوي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>قوائم الثنائيات في الكيمياء</h4><p>مرجع الثنائيات مؤكسد/مرجع وتفاعلات الأكسدة والإرجاع.</p><div class="meta"><span>كيمياء</span><span>ثانوي</span></div><a class="open" href="redox-couples/">فتح التطبيق</a></article>
+<article class="card" data-title="حاسبة الناقلية النوعية والناقلية" data-desc="حساب الناقلية والناقلية النوعية للمحاليل الشاردية." data-subject="كيمياء" data-level="ثانوي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>حاسبة الناقلية النوعية والناقلية</h4><p>حساب الناقلية والناقلية النوعية للمحاليل الشاردية.</p><div class="meta"><span>كيمياء</span><span>ثانوي</span></div><a class="open" href="conductivity/">فتح التطبيق</a></article>
+<article class="card" data-title="حاسبة الكتلة المولية" data-desc="حساب الكتلة المولية للمركبات الكيميائية من صيغها." data-subject="كيمياء" data-level="ثانوي"><div class="cicon" style="background:#1fa77a22;color:#1fa77a">🧪</div><h4>حاسبة الكتلة المولية</h4><p>حساب الكتلة المولية للمركبات الكيميائية من صيغها.</p><div class="meta"><span>كيمياء</span><span>ثانوي</span></div><a class="open" href="molar-mass/">فتح التطبيق</a></article>
+</div></div>
+<div class="group" data-group="الأدوات والحسابات العلمية"><h3><span class="gicon" style="background:#8e5bd6">🧮</span>الأدوات والحسابات العلمية <span class="count">5</span></h3><div class="grid">
+<article class="card" data-title="حاسبة الأستاذ للبكالوريا" data-desc="حاسبة علمية متقدمة مهيأة لتمارين الفيزياء والكيمياء في البكالوريا." data-subject="أدوات علمية" data-level="ثانوي"><div class="cicon" style="background:#8e5bd622;color:#8e5bd6">🧮</div><h4>حاسبة الأستاذ للبكالوريا</h4><p>حاسبة علمية متقدمة مهيأة لتمارين الفيزياء والكيمياء في البكالوريا.</p><div class="meta"><span>أدوات علمية</span><span>ثانوي</span></div><a class="open" href="teacher-calculator/">فتح التطبيق</a></article>
+<article class="card" data-title="حل المعادلات من الدرجة الثانية" data-desc="حل المعادلات التربيعية مع المميز والجذور ودراسة الإشارة." data-subject="رياضيات" data-level="ثانوي"><div class="cicon" style="background:#8e5bd622;color:#8e5bd6">🧮</div><h4>حل المعادلات من الدرجة الثانية</h4><p>حل المعادلات التربيعية مع المميز والجذور ودراسة الإشارة.</p><div class="meta"><span>رياضيات</span><span>ثانوي</span></div><a class="open" href="quadratic/">فتح التطبيق</a></article>
+<article class="card" data-title="محول الوحدات الشامل" data-desc="تحويل وحدات الطول والكتلة والطاقة والضغط وغيرها." data-subject="أدوات علمية" data-level="عام"><div class="cicon" style="background:#8e5bd622;color:#8e5bd6">🧮</div><h4>محول الوحدات الشامل</h4><p>تحويل وحدات الطول والكتلة والطاقة والضغط وغيرها.</p><div class="meta"><span>أدوات علمية</span><span>عام</span></div><a class="open" href="unit-converter/">فتح التطبيق</a></article>
+<article class="card" data-title="ثابت كابريكار والأرقام المميزة" data-desc="استكشاف ثابت كابريكار وخصائص الأرقام والعمليات عليها." data-subject="رياضيات" data-level="عام"><div class="cicon" style="background:#8e5bd622;color:#8e5bd6">🧮</div><h4>ثابت كابريكار والأرقام المميزة</h4><p>استكشاف ثابت كابريكار وخصائص الأرقام والعمليات عليها.</p><div class="meta"><span>رياضيات</span><span>عام</span></div><a class="open" href="numbers/">فتح التطبيق</a></article>
+<article class="card" data-title="رسم البيان انطلاقاً من جدول قياسات" data-desc="إدخال جدول قياسات ورسم المنحنى البياني واستخراج العلاقة." data-subject="أدوات علمية" data-level="ثانوي"><div class="cicon" style="background:#8e5bd622;color:#8e5bd6">🧮</div><h4>رسم البيان انطلاقاً من جدول قياسات</h4><p>إدخال جدول قياسات ورسم المنحنى البياني واستخراج العلاقة.</p><div class="meta"><span>أدوات علمية</span><span>ثانوي</span></div><a class="open" href="graph-drawer/">فتح التطبيق</a></article>
+</div></div>
+</div>
+<div class="empty" id="empty">لا توجد نتائج مطابقة لبحثك.</div>
+</section>
+
+<section id="tools">
+<h2 class="title">أدوات وخدمات</h2>
+<p class="lead">أدوات تقنية وخدمات وحسابات يومية ومواقع تثقيفية، منفصلة عن التطبيقات التعليمية.</p>
+<div class="group" data-group="التقنية وتطوير الروابط"><h3><span class="gicon" style="background:#0e7c86">🛠️</span>التقنية وتطوير الروابط <span class="count">5</span></h3><div class="grid">
+<article class="card" data-title="تطبيقات الذكاء الاصطناعي" data-desc="دليل أدوات وخدمات الذكاء الاصطناعي المفيدة للتعليم والعمل." data-subject="تقنية" data-level="عام"><div class="cicon" style="background:#0e7c8622;color:#0e7c86">🛠️</div><h4>تطبيقات الذكاء الاصطناعي</h4><p>دليل أدوات وخدمات الذكاء الاصطناعي المفيدة للتعليم والعمل.</p><div class="meta"><span>تقنية</span><span>عام</span></div><a class="open" href="ai-apps/">فتح التطبيق</a></article>
+<article class="card" data-title="محول الروابط الاحترافي" data-desc="استخراج وتحويل روابط الاشتراكات وصيغ قوائم التشغيل." data-subject="تقنية" data-level="عام"><div class="cicon" style="background:#0e7c8622;color:#0e7c86">🛠️</div><h4>محول الروابط الاحترافي</h4><p>استخراج وتحويل روابط الاشتراكات وصيغ قوائم التشغيل.</p><div class="meta"><span>تقنية</span><span>عام</span></div><a class="open" href="link-converter/">فتح التطبيق</a></article>
+<article class="card" data-title="محول روابط IPTV الاحترافي" data-desc="تحويل روابط IPTV وفحصها بين الصيغ المختلفة." data-subject="تقنية" data-level="عام"><div class="cicon" style="background:#0e7c8622;color:#0e7c86">🛠️</div><h4>محول روابط IPTV الاحترافي</h4><p>تحويل روابط IPTV وفحصها بين الصيغ المختلفة.</p><div class="meta"><span>تقنية</span><span>عام</span></div><a class="open" href="iptv-converter/">فتح التطبيق</a></article>
+<article class="card" data-title="منشئ حزم التطبيقات Kadri APK Builder" data-desc="أداة مساعدة لبناء حزم تطبيقات أندرويد وتجهيزها." data-subject="تقنية" data-level="عام"><div class="cicon" style="background:#0e7c8622;color:#0e7c86">🛠️</div><h4>منشئ حزم التطبيقات Kadri APK Builder</h4><p>أداة مساعدة لبناء حزم تطبيقات أندرويد وتجهيزها.</p><div class="meta"><span>تقنية</span><span>عام</span></div><a class="open" href="apk-builder/">فتح التطبيق</a></article>
+<article class="card" data-title="الموسوعة التقنية لوسائط التخزين" data-desc="أنواع وسائط التخزين وخصائصها وتطورها عبر الأجيال." data-subject="تقنية" data-level="عام"><div class="cicon" style="background:#0e7c8622;color:#0e7c86">🛠️</div><h4>الموسوعة التقنية لوسائط التخزين</h4><p>أنواع وسائط التخزين وخصائصها وتطورها عبر الأجيال.</p><div class="meta"><span>تقنية</span><span>عام</span></div><a class="open" href="storage-media/">فتح التطبيق</a></article>
+</div></div>
+<div class="group" data-group="السيارات والمحركات"><h3><span class="gicon" style="background:#b5651d">🚗</span>السيارات والمحركات <span class="count">3</span></h3><div class="grid">
+<article class="card" data-title="أكواد أعطال السيارات OBD" data-desc="دليل أكواد الأعطال ومعانيها وطرق تشخيصها." data-subject="سيارات" data-level="عام"><div class="cicon" style="background:#b5651d22;color:#b5651d">🚗</div><h4>أكواد أعطال السيارات OBD</h4><p>دليل أكواد الأعطال ومعانيها وطرق تشخيصها.</p><div class="meta"><span>سيارات</span><span>عام</span></div><a class="open" href="obd-codes/">فتح التطبيق</a></article>
+<article class="card" data-title="دليل قسيمة السيارات" data-desc="معلومات وحسابات قسيمة السيارات في الجزائر." data-subject="سيارات" data-level="عام"><div class="cicon" style="background:#b5651d22;color:#b5651d">🚗</div><h4>دليل قسيمة السيارات</h4><p>معلومات وحسابات قسيمة السيارات في الجزائر.</p><div class="meta"><span>سيارات</span><span>عام</span></div><a class="open" href="car-voucher/">فتح التطبيق</a></article>
+<article class="card" data-title="دليل سيارتي Jetta VS8" data-desc="دليل صيانة ومعلومات سيارة Jetta VS8." data-subject="سيارات" data-level="عام"><div class="cicon" style="background:#b5651d22;color:#b5651d">🚗</div><h4>دليل سيارتي Jetta VS8</h4><p>دليل صيانة ومعلومات سيارة Jetta VS8.</p><div class="meta"><span>سيارات</span><span>عام</span></div><a class="open" href="jetta-vs8/">فتح التطبيق</a></article>
+</div></div>
+<div class="group" data-group="الخدمات والحسابات اليومية"><h3><span class="gicon" style="background:#4a7c59">🧾</span>الخدمات والحسابات اليومية <span class="count">6</span></h3><div class="grid">
+<article class="card" data-title="أسعار النفط والغاز والمعادن" data-desc="متابعة أسعار الطاقة والمعادن في الأسواق العالمية." data-subject="خدمات" data-level="عام"><div class="cicon" style="background:#4a7c5922;color:#4a7c59">🧾</div><h4>أسعار النفط والغاز والمعادن</h4><p>متابعة أسعار الطاقة والمعادن في الأسواق العالمية.</p><div class="meta"><span>خدمات</span><span>عام</span></div><a class="open" href="energy-prices/">فتح التطبيق</a></article>
+<article class="card" data-title="دليل الخدمات الحكومية بالجزائر" data-desc="روابط وأدلة الخدمات الحكومية الجزائرية على الإنترنت." data-subject="خدمات" data-level="عام"><div class="cicon" style="background:#4a7c5922;color:#4a7c59">🧾</div><h4>دليل الخدمات الحكومية بالجزائر</h4><p>روابط وأدلة الخدمات الحكومية الجزائرية على الإنترنت.</p><div class="meta"><span>خدمات</span><span>عام</span></div><a class="open" href="dz-services/">فتح التطبيق</a></article>
+<article class="card" data-title="رموز الدول ورموز الجزائر" data-desc="رموز الاتصال والعملات ومعلومات الدول والولايات." data-subject="خدمات" data-level="عام"><div class="cicon" style="background:#4a7c5922;color:#4a7c59">🧾</div><h4>رموز الدول ورموز الجزائر</h4><p>رموز الاتصال والعملات ومعلومات الدول والولايات.</p><div class="meta"><span>خدمات</span><span>عام</span></div><a class="open" href="country-codes/">فتح التطبيق</a></article>
+<article class="card" data-title="حاسبة العمر الدقيقة" data-desc="حساب العمر بالسنوات والأشهر والأيام بدقة." data-subject="حسابات" data-level="عام"><div class="cicon" style="background:#4a7c5922;color:#4a7c59">🧾</div><h4>حاسبة العمر الدقيقة</h4><p>حساب العمر بالسنوات والأشهر والأيام بدقة.</p><div class="meta"><span>حسابات</span><span>عام</span></div><a class="open" href="age-calculator/">فتح التطبيق</a></article>
+<article class="card" data-title="حساب منحة ومعاش التقاعد" data-desc="تقدير منحة ومعاش التقاعد وفق القواعد المعمول بها." data-subject="حسابات" data-level="عام"><div class="cicon" style="background:#4a7c5922;color:#4a7c59">🧾</div><h4>حساب منحة ومعاش التقاعد</h4><p>تقدير منحة ومعاش التقاعد وفق القواعد المعمول بها.</p><div class="meta"><span>حسابات</span><span>عام</span></div><a class="open" href="retirement/">فتح التطبيق</a></article>
+<article class="card" data-title="الحاسبة الصحية المتطورة" data-desc="مؤشر كتلة الجسم وحسابات صحية مساعدة." data-subject="صحة" data-level="عام"><div class="cicon" style="background:#4a7c5922;color:#4a7c59">🧾</div><h4>الحاسبة الصحية المتطورة</h4><p>مؤشر كتلة الجسم وحسابات صحية مساعدة.</p><div class="meta"><span>صحة</span><span>عام</span></div><a class="open" href="health-calculator/">فتح التطبيق</a></article>
+</div></div>
+<div class="group" data-group="المواقع والترفيه والتثقيف"><h3><span class="gicon" style="background:#7a4a8e">📺</span>المواقع والترفيه والتثقيف <span class="count">7</span></h3><div class="grid">
+<article class="card" data-title="قنوات تلفزيونية مباشرة" data-desc="بث مباشر لقنوات تلفزيونية مختارة من موقع الأستاذ." data-subject="ترفيه" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>قنوات تلفزيونية مباشرة</h4><p>بث مباشر لقنوات تلفزيونية مختارة من موقع الأستاذ.</p><div class="meta"><span>ترفيه</span><span>عام</span></div><a class="open" href="tv1/">فتح التطبيق</a></article>
+<article class="card" data-title="اختصارات لوحة مفاتيح ويندوز" data-desc="أهم اختصارات ويندوز لتسريع العمل على الحاسوب." data-subject="تقنية" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>اختصارات لوحة مفاتيح ويندوز</h4><p>أهم اختصارات ويندوز لتسريع العمل على الحاسوب.</p><div class="meta"><span>تقنية</span><span>عام</span></div><a class="open" href="windows-shortcuts/">فتح التطبيق</a></article>
+<article class="card" data-title="دليل المواقع العلمية" data-desc="مواقع علمية موثوقة للفيزياء والعلوم العامة." data-subject="تثقيف" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>دليل المواقع العلمية</h4><p>مواقع علمية موثوقة للفيزياء والعلوم العامة.</p><div class="meta"><span>تثقيف</span><span>عام</span></div><a class="open" href="science-sites/">فتح التطبيق</a></article>
+<article class="card" data-title="دليل المواقع الدينية والتثقيفية" data-desc="مواقع إسلامية وتثقيفية مختارة بعناية." data-subject="تثقيف" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>دليل المواقع الدينية والتثقيفية</h4><p>مواقع إسلامية وتثقيفية مختارة بعناية.</p><div class="meta"><span>تثقيف</span><span>عام</span></div><a class="open" href="islamic-sites/">فتح التطبيق</a></article>
+<article class="card" data-title="أكواد وتنسيقات الألوان" data-desc="أكواد الألوان بصيغها المختلفة وأدوات تنسيقها." data-subject="تقنية" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>أكواد وتنسيقات الألوان</h4><p>أكواد الألوان بصيغها المختلفة وأدوات تنسيقها.</p><div class="meta"><span>تقنية</span><span>عام</span></div><a class="open" href="color-codes/">فتح التطبيق</a></article>
+<article class="card" data-title="لعبة صياح التفاعلية" data-desc="لعبة تفاعلية خفيفة للترفيه." data-subject="ترفيه" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>لعبة صياح التفاعلية</h4><p>لعبة تفاعلية خفيفة للترفيه.</p><div class="meta"><span>ترفيه</span><span>عام</span></div><a class="open" href="sayah-game/">فتح التطبيق</a></article>
+<article class="card" data-title="لعبة سفيان المتميزة" data-desc="لعبة تفاعلية خفيفة للترفيه." data-subject="ترفيه" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>لعبة سفيان المتميزة</h4><p>لعبة تفاعلية خفيفة للترفيه.</p><div class="meta"><span>ترفيه</span><span>عام</span></div><a class="open" href="sufyan-game/">فتح التطبيق</a></article>
+</div></div>
+</section>
+
+<section id="kadripro">
+<h2 class="title">تطبيقات قادري برو</h2>
+<p class="lead">تطبيقات الأستاذ محمد قادري لأجهزة Enigma2 وأندرويد. الإصدارات الرسمية المجرّبة في مستودع الإصدارات العام.</p>
+<div class="grid">
+<article class="card"><div class="cicon gold">⭐</div><h4>سينما قادري برو</h4><p class="latin" dir="ltr">CinemaKadripro</p><p>تطبيق وسائط لأجهزة Enigma2: قنوات وأفلام ومسلسلات وبطاقات منظمة وترجمة عربية.</p><a class="open" href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="cicon gold">⭐</div><h4>مشغّل البوابات المتعددة</h4><p class="latin" dir="ltr">MultiPortalKadripro</p><p>مشغّل حسابات وقوائم IPTV لأجهزة Enigma2 بواجهة عربية واضحة.</p><a class="open" href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="cicon gold">⭐</div><h4>لوحة مفاتيح قادري</h4><p class="latin" dir="ltr">KadriKeyboard</p><p>لوحة مفاتيح عربية/فرنسية/إنجليزية لأجهزة Enigma2 مع ربط بالهاتف عبر QR.</p><a class="open" href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="cicon gold">⭐</div><h4>خزنة قادري IPK</h4><p class="latin" dir="ltr">Kadripro IPK Vault</p><p>نسخ احتياطي لحزم Enigma2 واسترجاعها وتثبيت تطبيقات قادري من الإنترنت.</p><a class="open" href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="cicon gold">⭐</div><h4>فاحص قوائم M3U</h4><p class="latin" dir="ltr">M3UChecker</p><p>تطبيق أندرويد لفحص قوائم M3U وتشغيل قنواتها.</p><a class="open" href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="cicon gold">⭐</div><h4>لوحة مفاتيح قادري برو</h4><p class="latin" dir="ltr">keyboard_kadripro</p><p>لوحة مفاتيح أندرويد عربية غنية بالاقتراحات والقواميس والبحث في الملفات.</p><a class="open" href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+</div>
+</section>
+
+<section id="files">
+<h2 class="title">ملفات ودروس</h2>
+<p class="lead">ملفات الملتقى وموارد تعليمية للتنزيل والمشاركة.</p>
+<div class="files">
+<div class="box"><div class="big">📁</div><h4>ملفات الملتقى</h4><p>ملفات وموارد الملتقى التعليمي على Google Drive.</p><p style="margin-top:14px"><a class="btn" href="https://drive.google.com/drive/folders/12kxfmDW8_sFFkSCfRTAUC7FyqQiy7_XO" target="_blank" rel="noopener">فتح الملفات</a></p></div>
+<div class="box"><img class="qr" src="assets/site-qr.svg" alt="رمز QR للموقع"><h4>امسح الرمز للولوج إلى الموقع</h4><p>شارك الموقع مع تلاميذك وزملائك بمسح الرمز بكاميرا الهاتف.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="title">تواصل</h2>
+<p class="lead">يسعد الأستاذ بملاحظات التلاميذ والأساتذة واقتراحاتهم لتطوير هذه التطبيقات.</p>
+<div class="contact">
+<div class="box"><div class="big">✉️</div><h4>البريد الإلكتروني</h4><p><a href="mailto:kadri68@gmail.com">kadri68@gmail.com</a></p></div>
+<div class="box"><div class="big">🏫</div><h4>المؤسسة</h4><p>ثانوية محمد الأخضر الفيلالي بغرداية</p></div>
+<div class="box"><div class="big">🤝</div><h4>مشاركة الموارد</h4><p>هذه الأدوات متاحة للاستعمال التعليمي؛ تواصل مع الأستاذ للاستفادة والإرشاد.</p></div>
+</div>
+</section>
+</main>
+<footer>
+الموقع الرسمي للأستاذ محمد قادري — أدوات مبتكرة لتعليم الفيزياء والكيمياء<br>
+المطور: الأستاذ محمد قادري · الإيميل للتواصل: <a href="mailto:kadri68@gmail.com">kadri68@gmail.com</a><br>
+© 2026 جميع الحقوق محفوظة · مصمم للأغراض التعليمية
+</footer>
 <script>
-const data = [
-  {
-    "id": "physics",
-    "title": "الميكانيكا والفلك",
-    "icon": "🪐",
-    "color": "#2f80ed",
-    "desc": "محاكيات فيزيائية متقدمة لدراسة حركة الكواكب، السقوط الشاقولي، ومسارات القذائف.",
-    "items": [
-      {
-        "title": "حركة الأقمار وقوانين كبلر",
-        "folder": "kepler",
-        "desc": "محاكاة فيزيائية تفاعلية لدراسة حركة الأقمار الاصطناعية وتطبيق قوانين كبلر وميكانيكا المدارات."
-      },
-      {
-        "title": "محاكي السقوط الشاقولي",
-        "folder": "vertical-fall",
-        "desc": "دراسة حركة سقوط الأجسام الشاقولية في الهواء مع قوى الاحتكاك ودافعة أرخميدس والسقوط الحر."
-      },
-      {
-        "title": "حركة القذائف في مجال الثقالة",
-        "folder": "projectile",
-        "desc": "محاكاة مسار القذيفة وتحديد المدى والذروة والسرعات وتأثير زاوية القذف والسرعة الابتدائية."
-      }
-    ]
-  },
-  {
-    "id": "electricity",
-    "title": "الكهرباء والنووي",
-    "icon": "⚡",
-    "color": "#d99a00",
-    "desc": "تجارب الدارات الكهربائية RC و RL، التناقص الإشعاعي، وحسابات الحصيلة الطاقوية.",
-    "items": [
-      {
-        "title": "دراسة ثنائي القطب RC",
-        "folder": "rc",
-        "desc": "محاكاة تفاعلية لمنحنيات شحن وتفريغ المكثفة مع حساب ثابت الزمن وتغير التوتر والشدة لحظياً."
-      },
-      {
-        "title": "دراسة ثنائي القطب RL",
-        "folder": "rl",
-        "desc": "تتبع ظاهرة التحريض الذاتي في الوشيعة ورسم بياني لتأسيس وانقطاع التيار الكهربائي."
-      },
-      {
-        "title": "قانون التناقص الإشعاعي",
-        "folder": "radioactive-decay",
-        "desc": "نمذجة الانحلال الإشعاعي للأنوية غير المستقرة، حساب زمن نصف العمر وثابت النشاط الإشعاعي."
-      },
-      {
-        "title": "حاسبة الطاقة والحصيلة الطاقوية",
-        "folder": "energy-calculator",
-        "desc": "أداة متقدمة لحساب مختلف أنماط الطاقة وتحويلاتها ورسم مخططات الحصيلة الطاقوية بدقة."
-      }
-    ]
-  },
-  {
-    "id": "chemistry",
-    "title": "الكيمياء والمحاليل",
-    "icon": "🧪",
-    "color": "#1fa77a",
-    "desc": "المعايرة، المتابعة الزمنية، الكشف عن الشوارد، جداول التقدم، والجدول الدوري للعناصر.",
-    "items": [
-      {
-        "title": "الكشف عن الشوارد والمركبات",
-        "folder": "ion-detection",
-        "desc": "دليل تجريبي تفاعلي لاختبارات وترسيب الشوارد المعدنية والمجموعات الوظيفية بالمعاشف الكيميائية."
-      },
-      {
-        "title": "المتابعة الزمنية لتحول كيميائي",
-        "folder": "reaction-kinetics",
-        "desc": "متابعة حركية التفاعل الكيميائي عبر قياس الناقلية، حجم الغاز، ورسم سرعة التفاعل وزمن نصف التفاعل."
-      },
-      {
-        "title": "المعايرة البي إتش مترية pH-Metric",
-        "folder": "ph-titration",
-        "desc": "محاكي منحنى المعايرة الحمضية الأساسية مع الكشف عن نقطة التكافؤ بطريقة المماسات وطريقة المشتقة."
-      },
-      {
-        "title": "جدول تقدم التفاعل المتقدم",
-        "folder": "progress-table",
-        "desc": "إنشاء جداول التقدم آلياً مع تحديد المتفاعل المحد والتقدم الأعظمي والتركيب المولي النهائي."
-      },
-      {
-        "title": "هندسة بعض الأنواع الكيميائية",
-        "folder": "molecular-geometry",
-        "desc": "استكشاف النماذج الجزيئية ثلاثية الأبعاد ونظرية جيليسبي وتمثيل لويس وكرام لمختلف الروابط."
-      },
-      {
-        "title": "الجدول الدوري للعناصر",
-        "folder": "periodic-table",
-        "desc": "جدول دوري تفاعلي يستعرض الخصائص الذرية، التوزيع الإلكتروني، والكتل المولية لكل العناصر."
-      },
-      {
-        "title": "قائمة الثنائيات الإلكترونية",
-        "folder": "redox-couples",
-        "desc": "مرجع علمي شامل للثنائيات (مرجع/مؤكسد) وتفاعلات الأكسدة والإرجاع الكهروكيميائية."
-      }
-    ]
-  },
-  {
-    "id": "tools",
-    "title": "الأدوات والحسابات العلمية",
-    "icon": "🧮",
-    "color": "#8e5bd6",
-    "desc": "حواسب علمية وتعليمية، حل المعادلات، محول الوحدات، وحسابات الرواتب والأعمار.",
-    "items": [
-      {
-        "title": "حاسبة الأستاذ المتقدمة",
-        "folder": "teacher-calculator",
-        "desc": "حاسبة علمية وتربوية متكاملة مخصصة للمعلمين لإجراء العمليات الحسابية والإحصائية المتقدمة."
-      },
-      {
-        "title": "حل المعادلات من الدرجة الثانية",
-        "folder": "quadratic",
-        "desc": "حساب المميز دلتا وإيجاد الحلول الحقيقية والمركبة مع التمثيل البياني لدالة كثير الحدود."
-      },
-      {
-        "title": "محول الوحدات الشامل",
-        "folder": "unit-converter",
-        "desc": "تحويل مباشر ودقيق بين مختلف الواحدات الفيزيائية (الطول، الكتلة، الضغط، الطاقة، والحرارة)."
-      },
-      {
-        "title": "حاسبة العمر الدقيقة",
-        "folder": "age-calculator",
-        "desc": "حساب العمر بالتفصيل الدقيق بالسنوات والأشهر والأيام والساعات مع التواريخ الهجرية والميلادية."
-      },
-      {
-        "title": "حساب منحة ومعاش التقاعد",
-        "folder": "retirement",
-        "desc": "أداة حسابية لمحاكاة رواتب ومنح التقاعد وفقاً لسنوات الخدمة والنسب القانونية المعمول بها."
-      },
-      {
-        "title": "تطبيق الأرقام والعمليات",
-        "folder": "numbers",
-        "desc": "أدوات رياضية للتعامل مع السلاسل الرقمية، الأعداد الأولية، والتحويلات العددية المتنوعة."
-      }
-    ]
-  },
-  {
-    "id": "tech",
-    "title": "التقنية وتطوير الروابط",
-    "icon": "💻",
-    "color": "#5469d4",
-    "desc": "أدوات الذكاء الاصطناعي، محولات الروابط، حزم APK، وتطبيقات الويب.",
-    "items": [
-      {
-        "title": "تطبيقات الذكاء الاصطناعي",
-        "folder": "ai-apps",
-        "desc": "دليل ومحاكي تفاعلي لأدوات ونماذج الذكاء الاصطناعي والتطبيقات الذكية الحديثة."
-      },
-      {
-        "title": "محول الروابط الاحترافي",
-        "folder": "link-converter",
-        "desc": "أداة لتحويل وتوليد الروابط المباشرة وتنسيق مسارات الملفات والمشاريع الرقمية."
-      },
-      {
-        "title": "محول روابط IPTV الاحترافي",
-        "folder": "iptv-converter",
-        "desc": "أداة متخصصة لتحليل وتنسيق قوائم البث ومسارات الوسائط الرقمية M3U و M3U8."
-      },
-      {
-        "title": "منشئ حزم التطبيقات Kadri APK Builder",
-        "folder": "apk-builder",
-        "desc": "منظومة تحويل وبرمجة مواقع الويب التفاعلية إلى حزم وتطبيقات أجهزة الهواتف الذكية."
-      }
-    ]
-  },
-  {
-    "id": "auto",
-    "title": "السيارات والمحركات",
-    "icon": "🚗",
-    "color": "#e5484d",
-    "desc": "تشخيص أكواد OBD، دليل القسيمة، ودليل صيانة المركبة.",
-    "items": [
-      {
-        "title": "أكواد أعطال السيارات OBD",
-        "folder": "obd-codes",
-        "desc": "قاموس تشخيصي شامل للبحث عن معاني رموز الأعطال الإلكترونية OBD-II وحلولها المقترحة."
-      },
-      {
-        "title": "دليل قسيمة السيارات",
-        "folder": "car-voucher",
-        "desc": "دليل حساب أسعار وتسعيرات قسيمة السيارات السنوية حسب فئة المركبة وسنة السير والقوة الجبائية."
-      },
-      {
-        "title": "دليل سيارتي Jetta VS8",
-        "folder": "jetta-vs8",
-        "desc": "دليل تقني للمواصفات الفنية، الصيانة الدورية، وجداول الزيوت والقطع الخاصة بالمركبة."
-      }
-    ]
-  },
-  {
-    "id": "services",
-    "title": "الأدلة والخدمات والاقتصاد",
-    "icon": "🏛️",
-    "color": "#12948a",
-    "desc": "أسعار الطاقة والمعادن، دليل الخدمات الحكومية، ورموز الولايات والبلديات.",
-    "items": [
-      {
-        "title": "أسعار النفط، الغاز والمعادن",
-        "folder": "energy-prices",
-        "desc": "لوحة بيانات لمتابعة أسعار وتحديثات موارد الطاقة والمعادن الأساسية في الأسواق العالمية."
-      },
-      {
-        "title": "دليل الخدمات الحكومية بالجزائر",
-        "folder": "dz-services",
-        "desc": "بوابة رقمية ميسرة للوصول السريع إلى مختلف البوابات والمنصات الإدارية والخدمية الوطنية."
-      },
-      {
-        "title": "رموز الدول ورموز الجزائر",
-        "folder": "country-codes",
-        "desc": "دليل رقمي مفصل لرموز الولايات والبلديات الوطنية، والرموز الهاتفية والبريدية الدولية."
-      }
-    ]
-  },
-  {
-    "id": "entertainment",
-    "title": "المواقع والترفيه والتثقيف",
-    "icon": "🎮",
-    "color": "#d6409f",
-    "desc": "بث القنوات التلفزيونية، المواقع العلمية والدينية، اختصارات ويندوز، والألعاب التفاعلية.",
-    "items": [
-      {
-        "title": "بث القنوات التلفزيونية TV1",
-        "folder": "tv1",
-        "desc": "مشغل وقارئ وسائط مرئية متطور لبث ومشاهدة الباقات الإخبارية والعامة مباشرة."
-      },
-      {
-        "title": "بث القنوات التلفزيونية TV3",
-        "folder": "tv3",
-        "desc": "منصة تشغيل بديلة ومحسنة لمتابعة المحتوى المرئي والقنوات التلفزيونية عبر الويب."
-      },
-      {
-        "title": "بوابة البث التلفزيوني IPTV2",
-        "folder": "iptv2",
-        "desc": "بوابة استعراض وتشغيل البث المباشر المتقدمة مع دعم القوائم المتعددة والجودات المختلفة."
-      },
-      {
-        "title": "اختصارات لوحة مفاتيح ويندوز",
-        "folder": "windows-shortcuts",
-        "desc": "مرجع سريع لأهم الاختصارات وأوامر لوحة المفاتيح لتسريع الإنتاجية والتنقل في Windows."
-      },
-      {
-        "title": "دليل المواقع العلمية",
-        "folder": "science-sites",
-        "desc": "مجموعة منتقاة من أفضل المنصات والمراجع العلمية ومصادر المحاكاة الفيزيائية العالمية."
-      },
-      {
-        "title": "دليل المواقع الدينية والتثقيفية",
-        "folder": "islamic-sites",
-        "desc": "بوابة تضم روابط نافعة لمصادر القرآن الكريم، الحديث، والتطبيقات التثقيفية الهادفة."
-      },
-      {
-        "title": "أكواد وتنسيقات الألوان",
-        "folder": "color-codes",
-        "desc": "منتقي ألوان احترافي ومحول الصيغ اللونية (HEX, RGB, HSL) مع مكتبة تدرجات لونية جاهزة."
-      },
-      {
-        "title": "لعبة صياح التفاعلية",
-        "folder": "sayah-game",
-        "desc": "تطبيق ويب ترفيهي تفاعلي خفيف مصمم بأحدث تقنيات Canvas والرسوميات الحركية."
-      },
-      {
-        "title": "لعبة سفيان المتميزة",
-        "folder": "sufyan-game",
-        "desc": "تطبيق ألعاب وتحديات ذهنية تفاعلية ممتعة ومناسبة لمختلف الفئات العمرية."
-      }
-    ]
-  }
-];
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm = s => String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
-const total = data.reduce((n,c)=>n+c.items.length,0);
-const plural = n => n===1 ? 'تطبيق واحد' : n===2 ? 'تطبيقان' : n<=10 ? n+' تطبيقات' : n+' تطبيقاً';
-const url = i => './' + encodeURIComponent(i.folder) + '/' + encodeURIComponent(i.entry || 'index.html');
-const views = {cats:$('vCats'), cat:$('vCat'), search:$('vSearch')};
-function show(v){ Object.entries(views).forEach(([k,el])=>el.classList.toggle('active',k===v)); }
-
-function hl(text, q){
-  const t = esc(text); if(!q) return t;
-  const i = norm(text).indexOf(q);
-  if(i<0 || norm(text).length!==text.length) return t;
-  return esc(text.slice(0,i)) + '<mark>' + esc(text.slice(i,i+q.length)) + '</mark>' + esc(text.slice(i+q.length));
+const q=document.getElementById('search'),subj=document.getElementById('subject'),lvl=document.getElementById('level');
+function applyFilter(){
+  const t=q.value.trim().toLowerCase();let visible=0;
+  document.querySelectorAll('#eduList .card').forEach(c=>{
+    const ok=(!t||(c.dataset.title+' '+c.dataset.desc).toLowerCase().includes(t))
+      &&(!subj.value||c.dataset.subject===subj.value)
+      &&(!lvl.value||c.dataset.level.includes(lvl.value));
+    c.style.display=ok?'':'none';if(ok)visible++;
+  });
+  document.querySelectorAll('#eduList .group').forEach(g=>{
+    const any=[...g.querySelectorAll('.card')].some(c=>c.style.display!=='none');
+    g.style.display=any?'':'none';
+  });
+  document.getElementById('empty').style.display=visible?'none':'block';
 }
-
-function appCard(item, cat, q){
-  return `<article class="app" style="--c:${cat.color}">
-    <span class="tag">${esc(cat.title)}</span>
-    <h3>${hl(item.title,q)}</h3>
-    <p>${esc(item.desc)}</p>
-    <div class="path" title="${esc(item.folder)}/${esc(item.entry||'index.html')}">${esc(item.folder)}/${esc(item.entry||'index.html')}</div>
-    <div class="acts">
-      <a class="btn main" href="${url(item)}" target="_blank" rel="noopener">تشغيل ↗</a>
-      <button class="btn alt" type="button" data-preview="${esc(url(item))}" data-title="${esc(item.title)}">معاينة</button>
-    </div></article>`;
-}
-
-function renderCats(){
-  $('catsTitle').textContent = `المجموعات (${data.length})`;
-  $('catsCount').textContent = `إجمالي ${total} تطبيقاً ومحاكاة`;
-  $('catsGrid').innerHTML = data.map(c => `
-    <button class="cat" type="button" data-cat="${c.id}" style="--c:${c.color}">
-      <div class="cat-top"><span class="cat-ico" aria-hidden="true">${c.icon}</span><span class="cat-n">${plural(c.items.length)}</span></div>
-      <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
-      <div class="pills">${c.items.slice(0,3).map(i=>`<span>${esc(i.title)}</span>`).join('')}${c.items.length>3?`<span>+${c.items.length-3} أخرى</span>`:''}</div>
-    </button>`).join('');
-}
-
-function openCat(cat){
-  $('dIco').textContent = cat.icon; $('dIco').style.setProperty('--c',cat.color);
-  $('dTitle').textContent = cat.title;
-  $('dDesc').textContent = `${cat.desc} (${plural(cat.items.length)})`;
-  $('catApps').innerHTML = cat.items.map(i=>appCard(i,cat,'')).join('');
-  show('cat'); window.scrollTo(0,0); document.title = cat.title + ' | تجارب تعليمية ومواقع';
-}
-
-function route(){
-  const id = location.hash.slice(1);
-  const cat = data.find(c=>c.id===id);
-  if(cat){ openCat(cat); }
-  else { show($('q').value.trim() ? 'search' : 'cats'); document.title = 'تجارب تعليمية ومواقع'; }
-}
-
-let timer;
-$('q').addEventListener('input', e => {
-  $('searchBox').classList.toggle('has-text', !!e.target.value);
-  clearTimeout(timer);
-  timer = setTimeout(runSearch, 120);
-});
-function runSearch(){
-  const raw = $('q').value.trim(), q = norm(raw);
-  if(!q){ if(location.hash) history.pushState(null,'',location.pathname+location.search); show('cats'); return; }
-  const res = [];
-  data.forEach(c => c.items.forEach(i => {
-    if(norm(i.title+' '+i.folder+' '+i.desc+' '+c.title).includes(q)) res.push({i,c});
-  }));
-  $('sStats').textContent = `${res.length} نتيجة لـ «${raw}»`;
-  $('sApps').innerHTML = res.length ? res.map(r=>appCard(r.i,r.c,q)).join('')
-    : '<div class="empty">لا توجد نتائج. جرّب كلمة أقصر أو اسماً بالإنجليزية.</div>';
-  show('search');
-}
-function clearSearch(){
-  $('q').value=''; $('searchBox').classList.remove('has-text');
-  if(location.hash) history.pushState(null,'',location.pathname+location.search);
-  show('cats'); $('q').focus();
-}
-$('clr').onclick = clearSearch;
-$('back2').onclick = clearSearch;
-$('back').onclick = () => { history.pushState(null,'',location.pathname+location.search); route(); window.scrollTo(0,0); };
-
-document.addEventListener('click', e => {
-  const c = e.target.closest('[data-cat]');
-  if(c){ $('q').value=''; $('searchBox').classList.remove('has-text'); location.hash = c.dataset.cat; return; }
-  const p = e.target.closest('[data-preview]');
-  if(p) openModal(p.dataset.preview, p.dataset.title);
-});
-window.addEventListener('hashchange', route);
-
-const modal = $('modal'), frame = $('frame');
-let lastFocus;
-function openModal(u,t){
-  lastFocus = document.activeElement;
-  $('mTitle').textContent = t; $('mExt').href = u; frame.src = u;
-  modal.classList.add('open'); document.body.style.overflow='hidden'; $('mClose').focus();
-}
-function closeModal(){
-  modal.classList.remove('open'); frame.src='about:blank'; document.body.style.overflow='';
-  if(lastFocus) lastFocus.focus();
-}
-$('mClose').onclick = closeModal;
-document.addEventListener('keydown', e => { if(e.key==='Escape' && modal.classList.contains('open')) closeModal(); });
-
-renderCats(); route();
+[q,subj,lvl].forEach(el=>el.addEventListener('input',applyFilter));
+const btn=document.getElementById('themeBtn');
+function setTheme(d){document.body.classList.toggle('dark',d);btn.textContent=d?'☀️ نهاري':'🌙 ليلي';try{localStorage.setItem('kadri-theme',d?'dark':'light')}catch(e){}}
+let saved=null;try{saved=localStorage.getItem('kadri-theme')}catch(e){}
+setTheme(saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
+btn.onclick=()=>setTheme(!document.body.classList.contains('dark'));
 </script>
 </body>
 </html>

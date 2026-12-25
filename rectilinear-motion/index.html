@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>محاكاة الحركة المستقيمة</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#eef2f3;
+    padding:20px;
+}
+h1,h2,h3{
+    text-align:center;
+    color:#2c3e50;
+}
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+}
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-bottom:15px;
+}
+.control-box{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-weight:bold;
+}
+button{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:8px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+button:hover{background:#2980b9}
+canvas{
+    background:#fafafa;
+    border:2px solid #2c3e50;
+    margin:15px auto;
+    display:block;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    border:1px solid #aaa;
+    padding:6px;
+    text-align:center;
+}
+th{background:#ecf0f1}
+.footer{
+    margin-top:20px;
+    text-align:center;
+    color:#555;
+    font-size:14px;
+    line-height:1.6;
+    padding:10px;
+    background:#f8f9fa;
+    border-radius:5px;
+    border:1px solid #ddd;
+}
+.dev-info{
+    margin-top:5px;
+    font-weight:bold;
+}
+.dev-contact{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:8px;
+    flex-wrap:wrap;
+}
+.dev-contact span{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+</style>
+</head>
+
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+
+
+<h1>تمثيل المواضع المتتالية لجسم متحرك بحركة مستقيمة</h1>
+
+<div class="container">
+
+<div class="controls">
+    <div class="control-box">
+        <label>نوع الحركة</label>
+        <select id="motionType">
+            <option value="uniform">الحركة المستقيمة المنتظمة</option>
+            <option value="accelerated">الحركة المستقيمة المتسارعة</option>
+            <option value="decelerated">الحركة المستقيمة المتباطئة</option>
+        </select>
+    </div>
+
+    <div class="control-box">
+        <label>المجال الزمني Δt (s)</label>
+        <input type="number" id="deltaT" value="1" step="0.5">
+    </div>
+
+    <div class="control-box">
+        <label>السرعة الابتدائية v₀ (m/s)</label>
+        <input type="number" id="v0" value="2">
+    </div>
+
+    <div class="control-box">
+        <label>تسارع الحركة a (m/s²)</label>
+        <input type="number" id="a" value="0.5">
+    </div>
+
+    <button onclick="start()">▶️ بدء</button>
+    <button onclick="pause()">⏸️ إيقاف</button>
+    <button onclick="reset()">🔄 إعادة</button>
+</div>
+
+<canvas id="motionCanvas" width="900" height="250"></canvas>
+
+<table>
+<thead>
+<tr>
+<th>الموضع</th><th>t(s)</th><th>x(m)</th><th>v(m/s)</th><th>Δv</th>
+</tr>
+</thead>
+<tbody id="dataBody"></tbody>
+</table>
+
+<h2>التمثيلات البيانية</h2>
+
+<h3>بيان السرعة بدلالة الزمن v=f(t)</h3>
+<canvas id="graphV" width="900" height="250"></canvas>
+
+<h3>بيان المسافة بدلالة الزمن x=f(t)</h3>
+<canvas id="graphX" width="900" height="250"></canvas>
+
+<h3>بيان تغير السرعة بدلالة الزمن Δv=f(t)</h3>
+<canvas id="graphDV" width="900" height="250"></canvas>
+
+<div class="footer">
+    <div class="dev-info">تطوير وبرمجة: <strong>الأستاذ محمد قادري – أستاذ الفيزياء</strong></div>
+    <div class="dev-contact">
+        <span>📧 الايميل: kadri68@gmail.com</span>
+        <span>📱 الهاتف: </span>
+    </div>
+</div>
+
+</div>
+
+<script>
+const motionCanvas = document.getElementById("motionCanvas");
+const ctxM = motionCanvas.getContext("2d");
+const ctxV = document.getElementById("graphV").getContext("2d");
+const ctxX = document.getElementById("graphX").getContext("2d");
+const ctxDV = document.getElementById("graphDV").getContext("2d");
+
+// إعدادات الرسم
+const CANVAS_WIDTH = 900;
+const CANVAS_HEIGHT = 250;
+const MARGIN_LEFT = 80;
+const MARGIN_RIGHT = 40;
+const MARGIN_TOP = 30;
+const MARGIN_BOTTOM = 40;
+const GRAPH_WIDTH = CANVAS_WIDTH - MARGIN_LEFT - MARGIN_RIGHT;
+const GRAPH_HEIGHT = CANVAS_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM;
+
+// تعريف المتغيرات
+let t = [], x = [], v = [], dv = [];
+let i = 0, interval = null;
+const MAX_POINTS = 10;
+
+/* ===== وظائف الرسم الأساسية ===== */
+
+function drawGrid(ctx) {
+    ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    ctx.strokeStyle = "#e0e0e0";
+    ctx.lineWidth = 0.5;
+    
+    // الشبكة الرأسية
+    for (let i = 0; i <= 10; i++) {
+        const x = MARGIN_LEFT + (i * GRAPH_WIDTH / 10);
+        ctx.beginPath();
+        ctx.moveTo(x, MARGIN_TOP);
+        ctx.lineTo(x, MARGIN_TOP + GRAPH_HEIGHT);
+        ctx.stroke();
+    }
+    
+    // الشبكة الأفقية
+    for (let i = 0; i <= 10; i++) {
+        const y = MARGIN_TOP + (i * GRAPH_HEIGHT / 10);
+        ctx.beginPath();
+        ctx.moveTo(MARGIN_LEFT, y);
+        ctx.lineTo(MARGIN_LEFT + GRAPH_WIDTH, y);
+        ctx.stroke();
+    }
+}
+
+function drawAxes(ctx, xLabel, yLabel) {
+    ctx.strokeStyle = "#000";
+    ctx.lineWidth = 2;
+    ctx.fillStyle = "#000";
+    
+    // محور X (يظهر عند الصفر لمحور Y)
+    const yZeroPos = MARGIN_TOP + GRAPH_HEIGHT / 2;
+    ctx.beginPath();
+    ctx.moveTo(MARGIN_LEFT, yZeroPos);
+    ctx.lineTo(MARGIN_LEFT + GRAPH_WIDTH, yZeroPos);
+    ctx.stroke();
+    
+    // محور Y
+    ctx.beginPath();
+    ctx.moveTo(MARGIN_LEFT, MARGIN_TOP);
+    ctx.lineTo(MARGIN_LEFT, MARGIN_TOP + GRAPH_HEIGHT);
+    ctx.stroke();
+    
+    // تسمية المحاور
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(xLabel, MARGIN_LEFT + GRAPH_WIDTH / 2, CANVAS_HEIGHT - 10);
+    
+    ctx.save();
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText(yLabel, - (MARGIN_TOP + GRAPH_HEIGHT / 2), MARGIN_LEFT - 50);
+    ctx.restore();
+    
+    // وضع التدرجات على المحاور
+    ctx.font = "12px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    
+    // تدرجات محور X (الزمن) - عند الصفر
+    for (let i = 0; i <= MAX_POINTS; i++) {
+        const x = MARGIN_LEFT + (i * GRAPH_WIDTH / MAX_POINTS);
+        const time = i * parseFloat(document.getElementById("deltaT").value);
+        ctx.fillText(time.toFixed(1), x, yZeroPos + 5);
+        
+        // خطوط التدرج الصغيرة
+        ctx.beginPath();
+        ctx.moveTo(x, yZeroPos);
+        ctx.lineTo(x, yZeroPos + 5);
+        ctx.stroke();
+    }
+}
+
+function drawGraph(ctx, data, color) {
+    if (data.length < 2) return;
+    
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.fillStyle = color;
+    
+    // حساب القيم القصوى لتحديد المقياس
+    let maxVal = Math.max(...data);
+    let minVal = Math.min(...data);
+    if (maxVal === minVal) {
+        maxVal = minVal + 1;
+        minVal = minVal - 1;
+    }
+    
+    const range = Math.max(Math.abs(maxVal), Math.abs(minVal)) * 1.1; // هامش 10%
+    const scale = GRAPH_HEIGHT / (2 * range);
+    const yZeroPos = MARGIN_TOP + GRAPH_HEIGHT / 2; // محور X عند الصفر
+    
+    // رسم المنحنى
+    ctx.beginPath();
+    let firstPointDrawn = false;
+    
+    for (let j = 0; j < data.length; j++) {
+        const px = MARGIN_LEFT + (j * GRAPH_WIDTH / MAX_POINTS);
+        const py = yZeroPos - (data[j] * scale);
+        
+        if (!firstPointDrawn) {
+            ctx.moveTo(px, py);
+            firstPointDrawn = true;
+        } else {
+            ctx.lineTo(px, py);
+        }
+    }
+    
+    ctx.stroke();
+    
+    // رسم النقاط
+    for (let j = 0; j < data.length; j++) {
+        const px = MARGIN_LEFT + (j * GRAPH_WIDTH / MAX_POINTS);
+        const py = yZeroPos - (data[j] * scale);
+        
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    // إضافة تدرجات محور Y
+    ctx.strokeStyle = "#666";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#666";
+    ctx.font = "11px Arial";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    
+    // عدد خطوط التدرج
+    const numTicks = 5;
+    for (let i = -numTicks; i <= numTicks; i++) {
+        const value = (i * range) / numTicks;
+        const y = yZeroPos - (value * scale);
+        
+        // خط التدرج الصغير
+        ctx.beginPath();
+        ctx.moveTo(MARGIN_LEFT - 5, y);
+        ctx.lineTo(MARGIN_LEFT, y);
+        ctx.stroke();
+        
+        // قيمة التدرج
+        if (i !== 0) {
+            ctx.fillText(value.toFixed(1), MARGIN_LEFT - 8, y);
+        }
+    }
+    
+    // قيمة الصفر
+    ctx.fillText("0", MARGIN_LEFT - 8, yZeroPos);
+}
+
+/* ===== حساب تغير السرعة Δv ===== */
+function calculateDeltaV() {
+    dv = [];
+    
+    // نبدأ حساب Δv من i=1 إلى i=length-2 (نتجاهل الأولى والأخيرة)
+    // النقطة الأولى والأخيرة نتركها فارغة (null)
+    for (let j = 0; j < v.length; j++) {
+        if (j === 0 || j === v.length - 1) {
+            dv[j] = null; // أول وآخر قيمة تكون فارغة
+        } else {
+            // ∆vj = v_{j+1} - v_{j-1} للنقاط الوسطى
+            dv[j] = v[j+1] - v[j-1];
+        }
+    }
+}
+
+/* ===== تمثيل المواضع ===== */
+function drawMotion() {
+    drawGrid(ctxM);
+    
+    // محاور خاصة بتمثيل المواضع
+    ctxM.strokeStyle = "#000";
+    ctxM.lineWidth = 2;
+    ctxM.fillStyle = "#000";
+    
+    // محور X (الزمن) - أسفل الرسم البياني كما كان
+    ctxM.beginPath();
+    ctxM.moveTo(MARGIN_LEFT, MARGIN_TOP + GRAPH_HEIGHT);
+    ctxM.lineTo(MARGIN_LEFT + GRAPH_WIDTH, MARGIN_TOP + GRAPH_HEIGHT);
+    ctxM.stroke();
+    
+    // محور Y (الموضع) - على اليسار
+    ctxM.beginPath();
+    ctxM.moveTo(MARGIN_LEFT, MARGIN_TOP);
+    ctxM.lineTo(MARGIN_LEFT, MARGIN_TOP + GRAPH_HEIGHT);
+    ctxM.stroke();
+    
+    // تسمية المحاور
+    ctxM.font = "bold 14px Arial";
+    ctxM.textAlign = "center";
+    ctxM.fillText("الزمن (s)", MARGIN_LEFT + GRAPH_WIDTH / 2, CANVAS_HEIGHT - 10);
+    
+    ctxM.save();
+    ctxM.rotate(-Math.PI / 2);
+    ctxM.fillText("الموضع (m)", - (MARGIN_TOP + GRAPH_HEIGHT / 2), MARGIN_LEFT - 50);
+    ctxM.restore();
+    
+    if (x.length === 0) return;
+    
+    // حساب المقياس للمواضع
+    const maxX = Math.max(...x) || 1;
+    const scale = GRAPH_WIDTH / (maxX * 1.2); // نترك هامش 20%
+    
+    // تدرجات محور X (الزمن)
+    ctxM.font = "12px Arial";
+    ctxM.textAlign = "center";
+    ctxM.textBaseline = "top";
+    
+    for (let i = 0; i <= MAX_POINTS; i++) {
+        const px = MARGIN_LEFT + (i * GRAPH_WIDTH / MAX_POINTS);
+        const time = i * parseFloat(document.getElementById("deltaT").value);
+        ctxM.fillText(time.toFixed(1), px, MARGIN_TOP + GRAPH_HEIGHT + 5);
+        
+        // خطوط التدرج الصغيرة
+        ctxM.beginPath();
+        ctxM.moveTo(px, MARGIN_TOP + GRAPH_HEIGHT);
+        ctxM.lineTo(px, MARGIN_TOP + GRAPH_HEIGHT + 5);
+        ctxM.stroke();
+    }
+    
+    // رسم النقاط والمواضع
+    ctxM.fillStyle = "red";
+    ctxM.font = "bold 14px Arial";
+    ctxM.textAlign = "center";
+    ctxM.textBaseline = "bottom";
+    
+    x.forEach((val, j) => {
+        const px = MARGIN_LEFT + (val * scale);
+        const py = MARGIN_TOP + GRAPH_HEIGHT / 2;
+        
+        // رسم النقطة
+        ctxM.beginPath();
+        ctxM.arc(px, py, 6, 0, Math.PI * 2);
+        ctxM.fill();
+        
+        // تسمية النقطة
+        ctxM.fillText(`M${j}`, px, py - 10);
+        
+        // إحداثيات النقطة
+        ctxM.font = "12px Arial";
+        ctxM.fillText(`(${val.toFixed(1)}m)`, px, py + 15);
+        ctxM.font = "bold 14px Arial";
+    });
+}
+
+/* ===== الجدول ===== */
+function updateTable() {
+    const dataBody = document.getElementById("dataBody");
+    dataBody.innerHTML = "";
+    
+    for (let j = 0; j < x.length; j++) {
+        let deltaV = "";
+        
+        // حساب ∆v حسب القاعدة: ∆v1 = v2 - v0
+        // نعرض قيمة Δv فقط للنقاط الوسطى (نتجاهل الأولى والأخيرة)
+        if (dv[j] !== null && dv[j] !== undefined) {
+            deltaV = dv[j].toFixed(2);
+        }
+        // النقطة الأولى والأخيرة تترك فارغة في العمود
+        
+        dataBody.innerHTML += `
+        <tr>
+            <td>M${j}</td>
+            <td>${t[j].toFixed(1)}</td>
+            <td>${x[j].toFixed(2)}</td>
+            <td>${v[j].toFixed(2)}</td>
+            <td>${deltaV}</td>
+        </tr>`;
+    }
+}
+
+/* ===== رسم بيان تغير السرعة ===== */
+function drawDeltaVGraph() {
+    drawGrid(ctxDV);
+    drawAxes(ctxDV, "الزمن (s)", "Δv (m/s)");
+    
+    // إنشاء مصفوفة للرسم بدون القيم الأولى والأخيرة
+    const dvForDrawing = [];
+    const indicesForDrawing = [];
+    
+    // تجاهل القيم الأولى والأخيرة (null)
+    for (let j = 1; j < dv.length - 1; j++) {
+        if (dv[j] !== null && dv[j] !== undefined) {
+            dvForDrawing.push(dv[j]);
+            indicesForDrawing.push(j);
+        }
+    }
+    
+    if (dvForDrawing.length < 2) return;
+    
+    // رسم المنحنى للنقاط المتاحة
+    ctxDV.strokeStyle = "#c0392b";
+    ctxDV.lineWidth = 2;
+    ctxDV.fillStyle = "#c0392b";
+    
+    // حساب القيم القصوى
+    let maxDV = Math.max(...dvForDrawing);
+    let minDV = Math.min(...dvForDrawing);
+    if (maxDV === minDV) {
+        maxDV = minDV + 1;
+        minDV = minDV - 1;
+    }
+    
+    const range = Math.max(Math.abs(maxDV), Math.abs(minDV)) * 1.1;
+    const scale = GRAPH_HEIGHT / (2 * range);
+    const yZeroPos = MARGIN_TOP + GRAPH_HEIGHT / 2; // محور X عند الصفر
+    
+    // رسم المنحنى
+    ctxDV.beginPath();
+    let firstPointDrawn = false;
+    
+    for (let idx = 0; idx < dvForDrawing.length; idx++) {
+        const j = indicesForDrawing[idx];
+        const px = MARGIN_LEFT + (j * GRAPH_WIDTH / MAX_POINTS);
+        const py = yZeroPos - (dvForDrawing[idx] * scale);
+        
+        if (!firstPointDrawn) {
+            ctxDV.moveTo(px, py);
+            firstPointDrawn = true;
+        } else {
+            ctxDV.lineTo(px, py);
+        }
+    }
+    
+    ctxDV.stroke();
+    
+    // رسم النقاط
+    for (let idx = 0; idx < dvForDrawing.length; idx++) {
+        const j = indicesForDrawing[idx];
+        const px = MARGIN_LEFT + (j * GRAPH_WIDTH / MAX_POINTS);
+        const py = yZeroPos - (dvForDrawing[idx] * scale);
+        
+        ctxDV.beginPath();
+        ctxDV.arc(px, py, 4, 0, Math.PI * 2);
+        ctxDV.fill();
+        
+        // كتابة قيمة Δv عند النقطة
+        ctxDV.font = "12px Arial";
+        ctxDV.textAlign = "center";
+        ctxDV.textBaseline = "bottom";
+        ctxDV.fillText(dvForDrawing[idx].toFixed(2), px, py - 8);
+    }
+    
+    // تدرجات محور Y
+    ctxDV.strokeStyle = "#666";
+    ctxDV.lineWidth = 1;
+    ctxDV.fillStyle = "#666";
+    ctxDV.font = "11px Arial";
+    ctxDV.textAlign = "right";
+    ctxDV.textBaseline = "middle";
+    
+    const numTicks = 5;
+    for (let i = -numTicks; i <= numTicks; i++) {
+        const value = (i * range) / numTicks;
+        const y = yZeroPos - (value * scale);
+        
+        ctxDV.beginPath();
+        ctxDV.moveTo(MARGIN_LEFT - 5, y);
+        ctxDV.lineTo(MARGIN_LEFT, y);
+        ctxDV.stroke();
+        
+        if (i !== 0) {
+            ctxDV.fillText(value.toFixed(1), MARGIN_LEFT - 8, y);
+        }
+    }
+    
+    ctxDV.fillText("0", MARGIN_LEFT - 8, yZeroPos);
+}
+
+/* ===== التحكم ===== */
+function start() {
+    if (interval) return;
+    
+    const dt = parseFloat(document.getElementById("deltaT").value);
+    const a = parseFloat(document.getElementById("a").value);
+    const v0 = parseFloat(document.getElementById("v0").value);
+    const type = document.getElementById("motionType").value;
+    
+    interval = setInterval(() => {
+        if (i > MAX_POINTS) {
+            pause();
+            return;
+        }
+        
+        t[i] = i * dt;
+        
+        if (i === 0) {
+            v[i] = v0;
+            x[i] = 0;
+        } else {
+            // حساب السرعة حسب نوع الحركة
+            if (type === "uniform") {
+                v[i] = v0;
+            } else if (type === "accelerated") {
+                v[i] = v[i - 1] + a * dt;
+            } else if (type === "decelerated") {
+                v[i] = v[i - 1] - a * dt;
+                if (v[i] <= 0) {
+                    v[i] = 0;
+                    pause();
+                }
+            }
+            
+            // حساب الموضع
+            x[i] = x[i - 1] + v[i - 1] * dt;
+        }
+        
+        // حساب ∆v بعد أن يكون لدينا نقاط كافية
+        if (v.length >= 3) {
+            calculateDeltaV();
+        }
+        
+        // تحديث الرسومات
+        drawMotion();
+        updateTable();
+        
+        // رسم بيان السرعة
+        drawGrid(ctxV);
+        drawAxes(ctxV, "الزمن (s)", "السرعة (m/s)");
+        if (v.length >= 2) {
+            drawGraph(ctxV, v, "#2980b9");
+        }
+        
+        // رسم بيان المسافة
+        drawGrid(ctxX);
+        drawAxes(ctxX, "الزمن (s)", "المسافة (m)");
+        if (x.length >= 2) {
+            drawGraph(ctxX, x, "#27ae60");
+        }
+        
+        // رسم بيان تغير السرعة
+        // ننتظر حتى يكون لدينا 3 نقاط على الأقل لتكون هناك قيمة وسطى
+        if (dv.length >= 3) {
+            drawDeltaVGraph();
+        } else {
+            drawGrid(ctxDV);
+            drawAxes(ctxDV, "الزمن (s)", "Δv (m/s)");
+        }
+        
+        i++;
+    }, 1000);
+}
+
+function pause() {
+    clearInterval(interval);
+    interval = null;
+}
+
+function reset() {
+    pause();
+    i = 0;
+    t = [];
+    x = [];
+    v = [];
+    dv = [];
+    
+    drawMotion(); // لرسم محاور تمثيل المواضع
+    drawGrid(ctxV);
+    drawAxes(ctxV, "الزمن (s)", "السرعة (m/s)");
+    drawGrid(ctxX);
+    drawAxes(ctxX, "الزمن (s)", "المسافة (m)");
+    drawGrid(ctxDV);
+    drawAxes(ctxDV, "الزمن (s)", "Δv (m/s)");
+    
+    document.getElementById("dataBody").innerHTML = "";
+}
+
+/* ===== تهيئة أولية ===== */
+window.onload = function() {
+    drawMotion(); // لرسم محاور تمثيل المواضع
+    drawGrid(ctxV);
+    drawAxes(ctxV, "الزمن (s)", "السرعة (m/s)");
+    drawGrid(ctxX);
+    drawAxes(ctxX, "الزمن (s)", "المسافة (m)");
+    drawGrid(ctxDV);
+    drawAxes(ctxDV, "الزمن (s)", "Δv (m/s)");
+};
+</script>
+
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>

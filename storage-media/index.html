@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة الشاملة لوسائط التخزين والتهيئة</title>
+    <style>
+        :root {
+            --primary-dark: #1a252f;
+            --accent-blue: #2980b9;
+            --accent-green: #27ae60;
+            --accent-orange: #f39c12;
+            --accent-red: #c0392b;
+            --bg-body: #f0f2f5;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-body);
+            color: #333;
+            margin: 0;
+            padding: 10px;
+            font-size: 18px; /* خط متوسط وواضح جداً للموبايل كما طلبت */
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 4px solid var(--accent-blue);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 1.6rem; color: var(--primary-dark); margin: 0; }
+        h2 { font-size: 1.3rem; color: var(--accent-blue); margin-top: 25px; border-right: 5px solid var(--accent-blue); padding-right: 10px; }
+
+        .search-container {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: var(--white);
+            padding: 10px 0;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Accordion Style */
+        .accordion-item {
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 15px;
+            background: #f8f9fa;
+            border: none;
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover { background: #edf2f7; }
+
+        .accordion-content {
+            display: none;
+            padding: 20px;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            color: white;
+            margin-right: 5px;
+        }
+
+        .tag-win { background: #0078d7; }
+        .tag-lin { background: #f1c40f; color: #000; }
+        .tag-mac { background: #a29bfe; }
+        .tag-hw { background: #e67e22; }
+
+        /* Tables */
+        .table-responsive { overflow-x: auto; margin-top: 15px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: var(--primary-dark); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Developer Footer */
+        .dev-card {
+            margin-top: 50px;
+            background: linear-gradient(135deg, #2c3e50, #2980b9);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1rem;
+        }
+        .dev-card a { color: #f1c40f; text-decoration: none; font-weight: bold; }
+
+        .highlight { color: var(--accent-red); font-weight: bold; }
+    </style>
+</head>
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+
+
+<div class="container">
+    <header>
+        <h1>الموسوعة التقنية لوسائط التخزين والتهيئة</h1>
+        <p>مرجع شامل لكل أنواع الأقراص وأنظمة الملفات</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن (SSD, ext4, GPT, RAID)...">
+    </div>
+
+    <div id="encyclopediaContent">
+        
+        <h2>أولاً: وسائط التخزين (Hardware)</h2>
+        
+        <div class="accordion-item" data-search="HDD قرص صلب ميكانيكي">
+            <button class="accordion-header">HDD - الأقراص الصلبة الميكانيكية <span class="tag tag-hw">Hardware</span></button>
+            <div class="accordion-content">
+                <p><strong>آلية العمل:</strong> تعتمد على رؤوس مغناطيسية تقرأ من أطباق دوارة (RPM).</p>
+                <p><strong>الأنواع:</strong> ساتا (SATA 3.5 للكمبيوتر و 2.5 للابتوب).</p>
+                <p><strong>العمر الافتراضي:</strong> يتأثر بالاحتكاك الميكانيكي والاهتزازات.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-search="SSD قرص جامد سريع">
+            <button class="accordion-header">SSD - الأقراص الجامدة <span class="tag tag-hw">Hardware</span></button>
+            <div class="accordion-content">
+                <p><strong>آلية العمل:</strong> خلايا فلاش (NAND) تخزن الإلكترونات، لا توجد أجزاء متحركة.</p>
+                <p><strong>المميزات:</strong> سرعة وصول (Access Time) شبه فورية، صمت تام، استهلاك طاقة منخفض.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-search="M.2 NVMe SATA">
+            <button class="accordion-header">M.2 (SATA & NVMe) <span class="tag tag-hw">Modern</span></button>
+            <div class="accordion-content">
+                <p><strong>M.2 SATA:</strong> نفس سرعة SSD العادي (6Gb/s) لكن بشكل أصغر.</p>
+                <p><strong>NVMe:</strong> يستخدم مسارات PCIe مباشرة، تصل سرعته إلى <span class="highlight">7500MB/s</span> في الجيل الرابع.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-search="Flash USB SD Card وسائط محمولة">
+            <button class="accordion-header">الوسائط المحمولة (USB, SD, CF) <span class="tag tag-hw">Portable</span></button>
+            <div class="accordion-content">
+                <p><strong>SD Cards:</strong> أنواعها (SDHC, SDXC) وتصنيفات السرعة (Class 10, U3, V90).</p>
+                <p><strong>USB 3.0/3.1/4:</strong> تطور سرعات النقل عبر السنين.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-search="Floppy Tape CD DVD قديم">
+            <button class="accordion-header">الوسائط التاريخية والقديمة <span class="tag tag-hw">Legacy</span></button>
+            <div class="accordion-content">
+                <ul>
+                    <li><strong>Floppy Disk:</strong> 1.44MB (مغناطيسي).</li>
+                    <li><strong>Tape Drive:</strong> لا تزال تستخدم في الأرشفة الضخمة (LTO).</li>
+                    <li><strong>CD/DVD/Blu-ray:</strong> تخزين ضوئي يعتمد على الليزر.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>ثانياً: أنظمة التهيئة (File Systems)</h2>
+
+        <div class="accordion-item" data-search="NTFS FAT32 exFAT ReFS ويندوز">
+            <button class="accordion-header">أنظمة Windows <span class="tag tag-win">Windows</span></button>
+            <div class="accordion-content">
+                <p><strong>NTFS:</strong> يدعم الصلاحيات، ضغط البيانات، والملفات الضخمة.</p>
+                <p><strong>exFAT:</strong> صمم خصيصاً للفلاشات ليعمل على ويندوز وماك بدون قيود الحجم.</p>
+                <p><strong>ReFS:</strong> (Resilient File System) مخصص للسيرفرات، مقاوم للتلف تلقائياً.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-search="ext4 XFS Btrfs ZFS Swap لينكس">
+            <button class="accordion-header">أنظمة Linux (توسع) <span class="tag tag-lin">Linux</span></button>
+            <div class="accordion-content">
+                <ul>
+                    <li><strong>ext4:</strong> النظام الأكثر استقراراً وشيوعاً في أغلب التوزيعات.</li>
+                    <li><strong>XFS:</strong> ممتاز للتعامل مع الملفات الكبيرة جداً وقواعد البيانات.</li>
+                    <li><strong>Btrfs:</strong> نظام حديث يدعم (Snapshots) ودمج عدة أقراص بسهولة.</li>
+                    <li><strong>ZFS:</strong> "ملك الأنظمة" من حيث الحماية وضمان عدم ضياع البيانات (Data Integrity).</li>
+                    <li><strong>SWAP:</strong> ليس نظام ملفات بالمعنى الحرفي، بل مساحة على القرص تستخدم كذاكرة عشوائية (RAM) افتراضية.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-search="APFS HFS ماك">
+            <button class="accordion-header">أنظمة Apple <span class="tag tag-mac">macOS</span></button>
+            <div class="accordion-content">
+                <p><strong>APFS:</strong> محسّن جداً لأقراص الـ SSD، سريع جداً في نسخ الملفات اللحظي.</p>
+                <p><strong>HFS+:</strong> النظام القديم للماك (قبل 2017).</p>
+            </div>
+        </div>
+
+        <h2>ثالثاً: جدول المقارنة الشامل</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>النظام</th>
+                        <th>أقصى حجم ملف</th>
+                        <th>التوافق</th>
+                        <th>أفضل استخدام</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FAT32</td>
+                        <td>4 GB</td>
+                        <td>شامل (كل الأجهزة)</td>
+                        <td>فلاشات قديمة/سيارات</td>
+                    </tr>
+                    <tr>
+                        <td>NTFS</td>
+                        <td>16 TB+</td>
+                        <td>ويندوز فقط</td>
+                        <td>أقراص النظام (C:)</td>
+                    </tr>
+                    <tr>
+                        <td>exFAT</td>
+                        <td>ضخم جداً</td>
+                        <td>ويندوز + ماك</td>
+                        <td>هاردات خارجية</td>
+                    </tr>
+                    <tr>
+                        <td>ext4</td>
+                        <td>16 TB</td>
+                        <td>لينكس</td>
+                        <td>توزيعات لينكس</td>
+                    </tr>
+                    <tr>
+                        <td>APFS</td>
+                        <td>ضخم جداً</td>
+                        <td>ماك فقط</td>
+                        <td>أقراص الماك الحديثة</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>رابعاً: مفاهيم تقنية ضرورية</h2>
+        <div class="accordion-item" data-search="GPT MBR UEFI BIOS تقسيم">
+            <button class="accordion-header">أنواع التقسيم (GPT vs MBR) <span class="tag tag-hw">Boot</span></button>
+            <div class="accordion-content">
+                <p><strong>MBR:</strong> قديم، يدعم حتى 2TB فقط و 4 أقسام رئيسية.</p>
+                <p><strong>GPT:</strong> حديث، يدعم أحجاماً خيالية، ضروري لنظام UEFI وويندوز 11.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dev-card">
+        <p style="font-size: 1.2rem; margin-bottom: 10px;">🛡️ <strong>معلومات المطور</strong></p>
+        <p><strong>الأستاذ محمد قادري</strong></p>
+        <p>أستاذ مادة الفيزياء - ثانوية محمد الأخضر فيلالي</p>
+        <p>ولاية غرداية - الجزائر</p>
+        <p>البريد: <a href="mailto:kadri68@gmail.com">kadri68@gmail.com</a></p>
+        <p>الهاتف: <span dir="ltr"></span></p>
+    </div>
+</div>
+
+<script>
+    // نظام البحث المتقدم
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+        let term = e.target.value.toLowerCase();
+        let items = document.querySelectorAll('.accordion-item');
+        
+        items.forEach(item => {
+            let searchText = item.getAttribute('data-search').toLowerCase();
+            let titleText = item.querySelector('.accordion-header').innerText.toLowerCase();
+            
+            if (searchText.includes(term) || titleText.includes(term)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    // نظام الفتح والإغلاق
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+            const isVisible = content.style.display === 'block';
+            
+            // إغلاق أي قسم مفتوح آخر لتسهيل القراءة على الموبايل
+            document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+            
+            content.style.display = isVisible ? 'none' : 'block';
+        });
+    });
+</script>
+
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>

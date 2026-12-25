@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الأستاذ محمد قادري المتكامل</title>
+    <style>
+        /* الحفاظ على الخط الصغير جداً بناءً على طلبك */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 15px; background-color: #f8fafc; padding: 5px; color: #1e293b; }
+        .container { max-width: 480px; margin: auto; background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        
+        .dev-info { background: #f0f9ff; padding: 8px; border-right: 4px solid #0284c7; border-radius: 4px; margin-bottom: 12px; line-height: 1.4; font-size: 11px; }
+        h2 { text-align: center; color: #0c4a6e; font-size: 16px; margin: 5px 0 12px 0; border-bottom: 2px solid #38bdf8; padding-bottom: 5px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .full-width { grid-column: span 2; }
+        .section-header { font-weight: bold; color: #0369a1; margin-top: 8px; border-bottom: 1px solid #e0e7ff; padding-bottom: 2px; font-size: 12px; }
+        
+        label { display: block; margin-bottom: 2px; font-weight: 600; color: #475569; }
+        
+        input, select { 
+            width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; 
+            box-sizing: border-box; font-size: 12.5px; text-align: left; direction: ltr; 
+        }
+        select { direction: rtl; text-align: right; }
+        input:focus { border-color: #38bdf8; outline: none; background-color: #f0f9ff; }
+        
+        button { width: 100%; padding: 10px; background-color: #059669; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: bold; margin-top: 10px; }
+        button:hover { background-color: #047857; }
+        .clear-btn { background-color: #94a3b8; margin-top: 5px; }
+
+        .result-box { margin-top: 15px; padding: 10px; background: #f1fcf5; border-right: 4px solid #10b981; border-radius: 4px; display: none; }
+        .res-row { display: flex; justify-content: space-between; border-bottom: 1px solid #d1fae5; padding: 4px 0; }
+        .res-val { font-weight: bold; color: #064e3b; direction: ltr; }
+        .perc-tags { margin-top: 8px; font-size: 11px; color: #64748b; background: #fff; padding: 5px; border-radius: 4px; }
+        .footer { text-align: center; margin-top: 15px; font-size: 10.5px; color: #94a3b8; border-top: 1px solid #f1f5f9; padding-top: 8px; }
+        .note { font-size: 12px; color: #d97706; font-weight: bold; margin-bottom: 5px; display: none; }
+    </style>
+</head>
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+
+
+<div class="container">
+    <div class="dev-info">
+        <strong>المطور:</strong> الأستاذ محمد قادري<br>
+        أستاذ مادة الفيزياء ثانوية محمد الأخضر فيلالي<br>
+        ولاية غرداية - الجزائر<br>
+        Email: kadri68@gmail.com | Phone: 
+    </div>
+
+    <h2>حاسبة الكيمياء الفيزيائية المتكاملة</h2>
+
+    <div class="grid">
+        <div class="full-width">
+            <label>صيغة المركب الكيميائي:</label>
+            <input type="text" id="formula" placeholder="مثلاً: H2SO4, Fe, Ethanol" style="text-align: right; direction: rtl;">
+        </div>
+
+        <div class="section-header full-width">خصائص المادة والنقاوة</div>
+        <div>
+            <label>الكتلة الحجمية ρ (g/mL):</label>
+            <input type="number" id="rho" placeholder="mوvتلقائي إذا أدخلت ">
+        </div>
+        <div>
+            <label>درجة النقاوة P (%):</label>
+            <input type="number" id="purity" value="100">
+        </div>
+
+        <div class="section-header full-width">المدخلات (أدخل القيم المعلومة)</div>
+        <div>
+            <label>كتلة العينة m (g):</label>
+            <input type="number" id="m_total" step="any">
+        </div>
+        <div>
+            <label>حجم العينة V_ech (mL):</label>
+            <input type="number" id="v_sample" step="any">
+        </div>
+        <div>
+            <label>كمية المادة n (mol):</label>
+            <input type="number" id="n_mol" step="any">
+        </div>
+        <div>
+            <label>حجم الغاز Vg (mL):</label>
+            <input type="number" id="v_gas" step="any">
+        </div>
+        <div>
+            <label>عدد الأفراد N:</label>
+            <input type="number" id="particles" step="any">
+        </div>
+        <div>
+            <label>حجم المحلول Vs (mL):</label>
+            <input type="number" id="vol_sol" step="any" placeholder="لحساب التركيز">
+        </div>
+    </div>
+
+    <button onclick="calculate()">تحليل وحساب النتائج</button>
+    <button class="clear-btn" onclick="clearFields()">مسح الخانات</button>
+
+    <div id="output" class="result-box">
+        <div id="rho_note" class="note"></div>
+        <div id="results_list"></div>
+        <div id="perc_analysis" class="perc-tags"></div>
+    </div>
+
+    <div class="footer">
+        جميع الحقوق محفوظة للأستاذ محمد قادري - غرداية © 2026
+    </div>
+</div>
+
+<script>
+    // الأوزان الذرية
+    const atomicWeights = {
+        'H': 1.008, 'He': 4.003, 'Li': 6.94, 'Be': 9.01, 'B': 10.81, 'C': 12.01, 'N': 14.01, 'O': 16.00, 'F': 19.00, 'Ne': 20.18,
+        'Na': 22.99, 'Mg': 24.31, 'Al': 26.98, 'Si': 28.09, 'P': 30.97, 'S': 32.06, 'Cl': 35.45, 'K': 39.10, 'Ca': 40.08, 'Fe': 55.85,
+        'Cu': 63.55, 'Zn': 65.38, 'Ag': 107.87, 'I': 126.90, 'Au': 196.97, 'Pb': 207.2, 'Br': 79.90, 'Hg': 200.59
+    };
+
+    // قاعدة بيانات الكتل الحجمية التقريبية لأشهر المركبات (g/mL)
+    const knownDensities = {
+        'H2O': 1.00, 'WATER': 1.00, 'MA': 1.00,
+        'H2SO4': 1.84,
+        'HCL': 1.18,
+        'CH3COOH': 1.05,
+        'C2H5OH': 0.789, 'ETHANOL': 0.789,
+        'C6H6': 0.876, 'BENZENE': 0.876,
+        'CH3OH': 0.792, 'METHANOL': 0.792,
+        'ACETONE': 0.784, 'C3H6O': 0.784,
+        'FE': 7.87, 'IRON': 7.87, 'HADID': 7.87,
+        'CU': 8.96, 'COPPER': 8.96,
+        'AL': 2.70, 'ALUMINIUM': 2.70,
+        'AU': 19.32, 'GOLD': 19.32,
+        'AG': 10.49, 'SILVER': 10.49,
+        'NACL': 2.16,
+        'HG': 13.53, 'MERCURY': 13.53
+    };
+
+    function parseFormula(formula) {
+        let stack = [{}];
+        let i = 0;
+        while (i < formula.length) {
+            let char = formula[i];
+            if (char === '(') { stack.push({}); i++; }
+            else if (char === ')') {
+                i++; let numStr = "";
+                while (i < formula.length && /[0-9]/.test(formula[i])) { numStr += formula[i]; i++; }
+                let mult = parseInt(numStr) || 1;
+                let popped = stack.pop();
+                for (let el in popped) stack[stack.length-1][el] = (stack[stack.length-1][el] || 0) + popped[el] * mult;
+            } else if (/[A-Z]/.test(char)) {
+                let element = char; i++;
+                if (i < formula.length && /[a-z]/.test(formula[i])) { element += formula[i]; i++; }
+                let numStr = "";
+                while (i < formula.length && /[0-9]/.test(formula[i])) { numStr += formula[i]; i++; }
+                let count = parseInt(numStr) || 1;
+                stack[stack.length-1][element] = (stack[stack.length-1][element] || 0) + count;
+            } else i++;
+        }
+        return stack[0];
+    }
+
+    function calculate() {
+        const formulaInput = document.getElementById('formula').value.trim();
+        let rhoInput = parseFloat(document.getElementById('rho').value);
+        const P = (parseFloat(document.getElementById('purity').value) || 100) / 100;
+        const Vs = parseFloat(document.getElementById('vol_sol').value) / 1000;
+
+        const m_in = parseFloat(document.getElementById('m_total').value);
+        const v_ech_in = parseFloat(document.getElementById('v_sample').value);
+        const n_in = parseFloat(document.getElementById('n_mol').value);
+        const vg_in = parseFloat(document.getElementById('v_gas').value);
+        const N_in = parseFloat(document.getElementById('particles').value);
+
+        if (!formulaInput) { alert("أدخل الصيغة أولاً"); return; }
+        
+        // 1. حساب الكتلة المولية M
+        const elements = parseFormula(formulaInput);
+        let M = 0;
+        for (let el in elements) {
+            if (atomicWeights[el]) M += atomicWeights[el] * elements[el];
+            else { alert("عنصر غير معروف: " + el); return; }
+        }
+
+        // 2. تحديد استراتيجية الكتلة الحجمية (حساب، إدخال، أم بحث)
+        let usedRho = null;
+        let rhoNoteText = "";
+
+        if (!isNaN(m_in) && !isNaN(v_ech_in)) {
+            // الحالة 1: حساب الكتلة الحجمية من المعطيات
+            usedRho = m_in / v_ech_in;
+            rhoNoteText = `تم حساب الكتلة الحجمية من الكتلة والحجم المدخلين: ${usedRho.toFixed(3)} g/mL`;
+            document.getElementById('rho').value = usedRho.toFixed(3); // تحديث الخانة
+        } else if (!isNaN(rhoInput)) {
+            // الحالة 2: المستخدم أدخل القيمة يدوياً
+            usedRho = rhoInput;
+        } else {
+            // الحالة 3: البحث في قاعدة البيانات
+            const cleanFormula = formulaInput.toUpperCase().trim();
+            if (knownDensities[cleanFormula]) {
+                usedRho = knownDensities[cleanFormula];
+                rhoNoteText = `تم استخدام الكتلة الحجمية النظامية لـ ${formulaInput}: ${usedRho} g/mL`;
+            }
+        }
+
+        // 3. حساب كمية المادة n
+        let n = 0;
+        const NA = 6.02214e23;
+        const Vm = 22.4;
+
+        if (!isNaN(n_in)) {
+            n = n_in;
+        } else if (!isNaN(m_in)) {
+            // إذا كانت الكتلة معلومة، فهي الأساس (أدق من الحجم)
+            n = (m_in * P) / M;
+        } else if (!isNaN(v_ech_in) && usedRho !== null) {
+            // الحجم معلوم + الكثافة (محسوبة أو مرجعية)
+            n = (v_ech_in * usedRho * P) / M;
+        } else if (!isNaN(vg_in)) {
+            n = (vg_in / 1000) / Vm;
+        } else if (!isNaN(N_in)) {
+            n = N_in / NA;
+        } else { 
+            alert("يرجى إدخال (كتلة) أو (حجم + مركب معروف/كثافة) أو (كمية مادة) للحساب."); return; 
+        }
+
+        // 4. استنتاج باقي القيم بناءً على n
+        let m_pure = n * M;
+        let m_tot_calc = m_pure / P;
+        
+        // حساب حجم العينة المستنتج
+        let v_ech_calc = null;
+        if (usedRho !== null) {
+            v_ech_calc = m_tot_calc / usedRho;
+        }
+
+        let C = !isNaN(Vs) ? (n / Vs) : null;
+
+        // 5. عرض النتائج
+        let resHTML = `
+            <div class="res-row"><span>الكتلة المولية M:</span> <span class="res-val">${M.toFixed(3)} g/mol</span></div>
+            ${usedRho ? `<div class="res-row" style="background:#e0f2fe"><span>الكتلة الحجمية ρ:</span> <span class="res-val">${usedRho.toFixed(3)} g/mL</span></div>` : ''}
+            <div class="res-row"><span>كمية المادة n:</span> <span class="res-val">${n.toExponential(4)} mol</span></div>
+            <div class="res-row"><span>الكتلة النقية:</span> <span class="res-val">${m_pure.toFixed(3)} g</span></div>
+            <div class="res-row"><span>الكتلة الإجمالية:</span> <span class="res-val">${m_tot_calc.toFixed(3)} g</span></div>
+            ${v_ech_calc ? `<div class="res-row"><span>حجم العينة V_ech:</span> <span class="res-val">${v_ech_calc.toFixed(2)} mL</span></div>` : ''}
+            <div class="res-row"><span>حجم الغاز (STP):</span> <span class="res-val">${(n * Vm * 1000).toFixed(2)} mL</span></div>
+            <div class="res-row"><span>عدد الأفراد N:</span> <span class="res-val">${(n * NA).toExponential(3)}</span></div>
+        `;
+
+        if (C !== null) {
+            resHTML += `
+                <div class="res-row" style="color:#0369a1"><span>التركيز المولي C:</span> <span class="res-val">${C.toFixed(4)} mol/L</span></div>
+                <div class="res-row" style="color:#0369a1"><span>التركيز الكتلي Cm:</span> <span class="res-val">${(C * M).toFixed(4)} g/L</span></div>
+            `;
+        }
+
+        let percHTML = "<b>تحليل النسب الكتلية:</b><br>";
+        for (let el in elements) {
+            let p = ((atomicWeights[el] * elements[el]) / M) * 100;
+            percHTML += `${el}: ${p.toFixed(1)}% | `;
+        }
+
+        const noteDiv = document.getElementById('rho_note');
+        if(rhoNoteText) {
+            noteDiv.innerText = rhoNoteText;
+            noteDiv.style.display = 'block';
+        } else {
+            noteDiv.style.display = 'none';
+        }
+
+        document.getElementById('results_list').innerHTML = resHTML;
+        document.getElementById('perc_analysis').innerHTML = percHTML;
+        document.getElementById('output').style.display = 'block';
+    }
+
+    function clearFields() {
+        ['formula','rho','purity','m_total','v_sample','n_mol','v_gas','particles','vol_sol'].forEach(id => {
+            document.getElementById(id).value = (id==='purity'?100:'');
+        });
+        document.getElementById('output').style.display = 'none';
+        document.getElementById('rho_note').style.display = 'none';
+    }
+</script>
+
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>

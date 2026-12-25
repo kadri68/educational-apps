@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الشحوم والوزن المثالي - للذكور والإناث والأطفال</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #4facfe;
+            border-bottom-color: #4facfe;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #4facfe;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .result-label {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .result-value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .status-normal { color: #28a745; }
+        .status-warning { color: #ffc107; }
+        .status-danger { color: #dc3545; }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: 10px;
+            background: rgba(0,0,0,0.05);
+        }
+
+        .info {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-right: 4px solid #2196f3;
+        }
+
+        .health-advice {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-right: 4px solid #ffc107;
+        }
+
+        .health-advice h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .advice-item {
+            margin-bottom: 10px;
+            padding-right: 10px;
+            position: relative;
+        }
+
+        .advice-item:before {
+            content: "•";
+            color: #ffc107;
+            font-size: 1.5em;
+            position: absolute;
+            right: -10px;
+            top: -2px;
+        }
+
+        .measurements-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 25px;
+            background: #ccc;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #4facfe;
+        }
+
+        .toggle-ball {
+            position: absolute;
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            right: 2px;
+            transition: 0.3s;
+        }
+
+        .toggle-switch.active .toggle-ball {
+            right: 27px;
+        }
+
+        .developer-info {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .developer-info h3 {
+            margin-bottom: 15px;
+            color: #4facfe;
+        }
+
+        .developer-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .developer-details div {
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .developer-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🩺 حاسبة الشحوم والوزن المثالي</h1>
+            <p>للذكور والإناث والأطفال - حسابات علمية دقيقة</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('adult')">البالغين</button>
+            <button class="tab-btn" onclick="switchTab('child')">الأطفال</button>
+        </div>
+
+        <!-- تبويب البالغين -->
+        <div id="adult" class="tab-content active">
+            <form id="adultForm">
+                <div class="row">
+                    <div class="form-group">
+                        <label>الجنس</label>
+                        <select id="adultGender" required>
+                            <option value="">اختر الجنس</option>
+                            <option value="male">ذكر</option>
+                            <option value="female">أنثى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>العمر (سنة)</label>
+                        <input type="number" id="adultAge" min="18" max="100" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>الطول (سم)</label>
+                        <input type="number" id="adultHeight" min="100" max="250" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوزن (كجم)</label>
+                        <input type="number" id="adultWeight" min="20" max="300" step="0.1" required>
+                    </div>
+                </div>
+
+                <!-- قياسات الشحوم -->
+                <div class="measurements-toggle">
+                    <label>قياسات الشحوم الدقيقة:</label>
+                    <div class="toggle-switch" id="measurementsToggle" onclick="toggleMeasurements()">
+                        <div class="toggle-ball"></div>
+                    </div>
+                </div>
+
+                <div id="measurementsFields" style="display: none;">
+                    <div class="row">
+                        <div class="form-group">
+                            <label>محيط الرقبة (سم)</label>
+                            <input type="number" id="neck" min="20" max="60" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>محيط الخصر (سم)</label>
+                            <input type="number" id="waist" min="50" max="150" step="0.1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>محيط الورك (سم) - للإناث فقط</label>
+                        <input type="number" id="hip" min="60" max="150" step="0.1">
+                    </div>
+                </div>
+
+                <button type="submit" class="calculate-btn">احسب النتائج 🧮</button>
+            </form>
+
+            <div id="adultResults" class="results" style="display: none;"></div>
+        </div>
+
+        <!-- تبويب الأطفال -->
+        <div id="child" class="tab-content">
+            <form id="childForm">
+                <div class="row">
+                    <div class="form-group">
+                        <label>الجنس</label>
+                        <select id="childGender" required>
+                            <option value="">اختر الجنس</option>
+                            <option value="male">ذكر</option>
+                            <option value="female">أنثى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>العمر (سنة وشهر)</label>
+                        <input type="number" id="childAge" min="2" max="19" step="0.1" required placeholder="مثال: 10.5">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>الطول (سم)</label>
+                        <input type="number" id="childHeight" min="70" max="220" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوزن (كجم)</label>
+                        <input type="number" id="childWeight" min="5" max="150" step="0.1" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="calculate-btn">احسب نمو الطفل 📊</button>
+            </form>
+
+            <div id="childResults" class="results" style="display: none;"></div>
+        </div>
+
+        <!-- معلومات المطور -->
+        <div class="developer-info">
+            <h3>👨‍💻 معلومات المطور</h3>
+            <p>تم تطوير هذا التطبيق بهدف توعية المجتمع بالصحة واللياقة البدنية</p>
+            <div class="developer-details">
+                <div>
+                    <strong>الأستاذ محمد قادري</strong><br>
+                    أستاذ مادة الفيزياء
+                </div>
+                <div>
+                    <strong>المؤسسة:</strong><br>
+                    ثانوية محمد الأخضر فيلالي
+                </div>
+                <div>
+                    <strong>الولاية:</strong><br>
+                    غرداية - الجزائر
+                </div>
+                <div>
+                    <strong>البريد الإلكتروني:</strong><br>
+                    kadri68@gmail.com
+                </div>
+                <div>
+                    <strong>الهاتف:</strong><br>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let measurementsActive = false;
+
+        function switchTab(tabName) {
+            // إخفاء جميع التبويبات
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // إظهار التبويب المختار
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function toggleMeasurements() {
+            measurementsActive = !measurementsActive;
+            const toggle = document.getElementById('measurementsToggle');
+            const fields = document.getElementById('measurementsFields');
+            
+            if (measurementsActive) {
+                toggle.classList.add('active');
+                fields.style.display = 'block';
+            } else {
+                toggle.classList.remove('active');
+                fields.style.display = 'none';
+            }
+        }
+
+        // إرشادات صحية حسب حالة BMI
+        function getHealthAdvice(bmiStatus, bodyFatStatus, gender) {
+            let advice = '';
+            
+            switch(bmiStatus.text) {
+                case 'نحيف':
+                    advice = `
+                        <div class="health-advice">
+                            <h3>🍎 إرشادات صحية للنحافة:</h3>
+                            <div class="advice-item">تناول وجبات صغيرة ومتعددة (5-6 وجبات يومياً)</div>
+                            <div class="advice-item">ركز على الأطعمة الغنية بالعناصر الغذائية والبروتين</div>
+                            <div class="advice-item">تناول المكسرات والفواكه المجففة بين الوجبات</div>
+                            <div class="advice-item">مارس تمارين المقاومة لبناء العضلات</div>
+                            <div class="advice-item">استشر أخصائي تغذية لوضع خطة غذائية مناسبة</div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'طبيعي':
+                    advice = `
+                        <div class="health-advice">
+                            <h3>✅ إرشادات للحفاظ على الوزن الصحي:</h3>
+                            <div class="advice-item">واظب على ممارسة الرياضة 150 دقيقة أسبوعياً</div>
+                            <div class="advice-item">تناول نظام غذائي متوازن غني بالخضروات والفواكه</div>
+                            <div class="advice-item">اشرب 8 أكواب ماء يومياً على الأقل</div>
+                            <div class="advice-item">احصل على قسط كافٍ من النوم (7-8 ساعات)</div>
+                            <div class="advice-item">راقب وزنك بانتظام (مرة شهرياً)</div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'زيادة وزن':
+                    advice = `
+                        <div class="health-advice">
+                            <h3>⚖️ إرشادات لإنقاص الوزن:</h3>
+                            <div class="advice-item">قلل السعرات الحرارية بمقدار 500 سعرة يومياً</div>
+                            <div class="advice-item">زد النشاط البدني إلى 200 دقيقة أسبوعياً</div>
+                            <div class="advice-item">تناول البروتين في كل وجبة للشعور بالشبع</div>
+                            <div class="advice-item">قلل السكريات والأطعمة المصنعة</div>
+                            <div class="advice-item">سجل طعامك اليومي لمتابعة السعرات</div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'سمنة':
+                    advice = `
+                        <div class="health-advice">
+                            <h3>⚠️ إرشادات مهمة للسمنة:</h3>
+                            <div class="advice-item">استشر طبيباً قبل بدء أي برنامج إنقاص وزن</div>
+                            <div class="advice-item">ابدأ بنشاط بدني خفيف وزد تدريجياً</div>
+                            <div class="advice-item">ركز على الأطعمة الكاملة وقليلة السعرات</div>
+                            <div class="advice-item">تجنب المشروبات السكرية والعصائر</div>
+                            <div class="advice-item">فكر في استشارة أخصائي تغذية معتمد</div>
+                            <div class="advice-item">ضع أهدافاً واقعية وقابلة للتحقيق</div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            // إضافة إرشادات خاصة بنسبة الشحوم
+            if (bodyFatStatus.text.includes('خطر')) {
+                advice += `
+                    <div class="health-advice" style="background:#f8d7da; border-color:#dc3545;">
+                        <h3 style="color:#721c24;">🚨 تنبيه نسبة الشحوم:</h3>
+                        <div class="advice-item">نسبة الشحوم مرتفعة بشكل خطر</div>
+                        <div class="advice-item">زيارة الطبيب ضرورية للتقييم الصحي</div>
+                        <div class="advice-item">فحص مستويات الكوليسترول والسكر ضروري</div>
+                        <div class="advice-item">برنامج تدريبي متخصص تحت إشراف خبير</div>
+                    </div>
+                `;
+            }
+            
+            return advice;
+        }
+
+        // إرشادات خاصة بالأطفال
+        function getChildAdvice(status) {
+            switch(status.text) {
+                case 'نحافة شديدة':
+                    return `
+                        <div class="health-advice">
+                            <h3>👶 إرشادات للنحافة الشديدة لدى الأطفال:</h3>
+                            <div class="advice-item">استشارة طبيب أطفال فوراً</div>
+                            <div class="advice-item">زيادة السعرات الحرارية تدريجياً</div>
+                            <div class="advice-item">تناول أطعمة غنية بالبروتين والدهون الصحية</div>
+                            <div class="advice-item">متابعة النمو مع أخصائي تغذية أطفال</div>
+                        </div>
+                    `;
+                    
+                case 'زيادة وزن':
+                    return `
+                        <div class="health-advice">
+                            <h3>👶 إرشادات لزيادة الوزن لدى الأطفال:</h3>
+                            <div class="advice-item">تشجيع النشاط البدني اليومي</div>
+                            <div class="advice-item">تقليل المشروبات السكرية والعصائر</div>
+                            <div class="advice-item">تناول الخضروات والفواكه الطازجة</div>
+                            <div class="advice-item">تحديد وقت الشاشات (تلفاز، ألعاب)</div>
+                        </div>
+                    `;
+                    
+                case 'سمنة':
+                    return `
+                        <div class="health-advice">
+                            <h3>👶 إرشادات للسمنة لدى الأطفال:</h3>
+                            <div class="advice-item">استشارة طبيب أطفال متخصص</div>
+                            <div class="advice-item">برنامج غذائي متوازن تحت الإشراف</div>
+                            <div class="advice-item">أنشطة بدنية ممتعة يومياً</div>
+                            <div class="advice-item">مشاركة الأسرة في التغييرات الصحية</div>
+                        </div>
+                    `;
+                    
+                default:
+                    return `
+                        <div class="health-advice">
+                            <h3>👶 إرشادات للنمو الصحي للأطفال:</h3>
+                            <div class="advice-item">نمو الطفل ضمن المعدلات الطبيعية</div>
+                            <div class="advice-item">استمرار النظام الغذائي المتوازن</div>
+                            <div class="advice-item">ممارسة الرياضة بانتظام</div>
+                            <div class="advice-item">المتابعة الدورية مع طبيب الأطفال</div>
+                        </div>
+                    `;
+            }
+        }
+
+        // حسابات البالغين
+        document.getElementById('adultForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateAdult();
+        });
+
+        function calculateAdult() {
+            const gender = document.getElementById('adultGender').value;
+            const age = parseFloat(document.getElementById('adultAge').value);
+            const height = parseFloat(document.getElementById('adultHeight').value) / 100; // متر
+            const weight = parseFloat(document.getElementById('adultWeight').value);
+            const neck = parseFloat(document.getElementById('neck').value) || 0;
+            const waist = parseFloat(document.getElementById('waist').value) || 0;
+            const hip = parseFloat(document.getElementById('hip').value) || 0;
+
+            // BMI
+            const bmi = weight / (height * height);
+            const bmiStatus = getBMIStatus(bmi, age);
+
+            // الوزن المثالي (Devine formula)
+            let idealWeight;
+            const heightInch = document.getElementById('adultHeight').value / 2.54;
+            if (gender === 'male') {
+                idealWeight = 50 + 2.3 * (heightInch - 60);
+            } else {
+                idealWeight = 45.5 + 2.3 * (heightInch - 60);
+            }
+
+            // نسبة الشحوم
+            const bodyFat = getBodyFatPercentage(bmi, gender, age, neck, waist, hip, height);
+            const bodyFatStatus = getBodyFatStatus(bodyFat, gender);
+
+            // كتلة العضلات
+            const leanMass = weight * (1 - bodyFat / 100);
+
+            // الوزن الزائد/الناقص
+            const weightDifference = weight - idealWeight;
+
+            displayAdultResults(bmi, bmiStatus, idealWeight, bodyFat, bodyFatStatus, leanMass, weightDifference, gender);
+        }
+
+        function getBMIStatus(bmi, age) {
+            if (bmi < 18.5) return { text: 'نحيف', class: 'danger' };
+            if (bmi < 25) return { text: 'طبيعي', class: 'normal' };
+            if (bmi < 30) return { text: 'زيادة وزن', class: 'warning' };
+            return { text: 'سمنة', class: 'danger' };
+        }
+
+        function getBodyFatStatus(fat, gender) {
+            const ranges = {
+                male: { normal: [14, 24], warning: [6, 13], danger: [0, 5] },
+                female: { normal: [21, 33], warning: [14, 20], danger: [34, 100] }
+            };
+            const range = ranges[gender];
+            
+            if (fat >= range.normal[0] && fat <= range.normal[1]) return { text: 'طبيعي', class: 'normal' };
+            if (fat >= range.warning[0] && fat <= range.warning[1]) return { text: 'منخفض/مرتفع قليلاً', class: 'warning' };
+            return { text: 'خطر', class: 'danger' };
+        }
+
+        function getBodyFatPercentage(bmi, gender, age, neckCm, waistCm, hipCm, height) {
+            // Navy method إذا توفرت القياسات
+            if (neckCm > 0 && waistCm > 0) {
+                const neck = neckCm * 0.3937; // إلى إنش
+                const waist = waistCm * 0.3937;
+                const heightInch = height * 39.37;
+                let bf;
+                
+                if (gender === 'male') {
+                    bf = 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(heightInch) + 36.76;
+                } else {
+                    const hip = hipCm * 0.3937;
+                    bf = 163.205 * Math.log10(waist + hip - neck) - 97.684 * Math.log10(heightInch) - 78.387;
+                }
+                return Math.max(0, Math.min(bf, 50));
+            }
+            
+            // تقدير من BMI
+            return gender === 'male' ? 
+                (1.20 * bmi + 0.23 * age - 16.2) : 
+                (1.20 * bmi + 0.23 * age - 5.4);
+        }
+
+        function displayAdultResults(bmi, bmiStatus, idealWeight, bodyFat, bodyFatStatus, leanMass, weightDifference, gender) {
+            const results = document.getElementById('adultResults');
+            const advice = getHealthAdvice(bmiStatus, bodyFatStatus, gender);
+            
+            results.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">مؤشر كتلة الجسم (BMI)</span>
+                    <span class="result-value ${bmiStatus.class}">${bmi.toFixed(1)}</span>
+                    <span class="status-badge ${bmiStatus.class}">${bmiStatus.text}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">نسبة الشحوم في الجسم</span>
+                    <span class="result-value ${bodyFatStatus.class}">${bodyFat.toFixed(1)}%</span>
+                    <span class="status-badge ${bodyFatStatus.class}">${bodyFatStatus.text}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">الوزن المثالي</span>
+                    <span class="result-value">${idealWeight.toFixed(1)} كجم</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">${weightDifference > 0 ? 'الوزن الزائد' : 'الوزن الناقص'}</span>
+                    <span class="result-value ${weightDifference > 0 ? 'status-warning' : 'status-danger'}">
+                        ${Math.abs(weightDifference).toFixed(1)} كجم
+                    </span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">كتلة العضلات التقريبية</span>
+                    <span class="result-value">${leanMass.toFixed(1)} كجم</span>
+                </div>
+                ${advice}
+                <div class="info">
+                    <strong>📋 معلومات هامة:</strong><br>
+                    • BMI طبيعي: 18.5-24.9<br>
+                    • شحوم ذكور طبيعي: 14-24% | إناث: 21-33%<br>
+                    • استشر طبيبك للتقييم الدقيق<br>
+                    • هذه النتائج لأغراض توعية ولا تغني عن الاستشارة الطبية
+                </div>
+            `;
+            results.style.display = 'block';
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // حسابات الأطفال
+        document.getElementById('childForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateChild();
+        });
+
+        function calculateChild() {
+            const gender = document.getElementById('childGender').value;
+            const age = parseFloat(document.getElementById('childAge').value);
+            const height = parseFloat(document.getElementById('childHeight').value) / 100;
+            const weight = parseFloat(document.getElementById('childWeight').value);
+
+            const bmi = weight / (height * height);
+            
+            // تقدير النسبة المئوية للـ BMI للأطفال
+            let percentile = estimateChildPercentile(bmi, age, gender);
+            let status = getChildStatus(percentile);
+
+            // الوزن المثالي للأطفال (تقريبي)
+            const idealWeightChild = weight * (percentile > 50 ? 0.95 : 1.05);
+
+            const advice = getChildAdvice(status);
+            
+            displayChildResults(bmi, percentile, status, idealWeightChild, advice);
+        }
+
+        function estimateChildPercentile(bmi, age, gender) {
+            // تقدير بسيط للنسبة المئوية بناءً على العمر والجنس
+            let avgBMI;
+            if (age < 5) {
+                avgBMI = gender === 'male' ? 15.5 : 15.3;
+            } else if (age < 10) {
+                avgBMI = gender === 'male' ? 16.5 : 16.3;
+            } else if (age < 15) {
+                avgBMI = gender === 'male' ? 19 : 19.5;
+            } else {
+                avgBMI = gender === 'male' ? 21 : 21.5;
+            }
+            
+            return Math.min(99, Math.max(1, 50 + (bmi - avgBMI) * 3));
+        }
+
+        function getChildStatus(percentile) {
+            if (percentile < 5) return { text: 'نحافة شديدة', class: 'danger' };
+            if (percentile < 85) return { text: 'طبيعي', class: 'normal' };
+            if (percentile < 95) return { text: 'زيادة وزن', class: 'warning' };
+            return { text: 'سمنة', class: 'danger' };
+        }
+
+        function displayChildResults(bmi, percentile, status, idealWeight, advice) {
+            const results = document.getElementById('childResults');
+            results.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">مؤشر كتلة الجسم (BMI)</span>
+                    <span class="result-value">${bmi.toFixed(1)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">النسبة المئوية</span>
+                    <span class="result-value ${status.class}">${percentile.toFixed(0)}%</span>
+                    <span class="status-badge ${status.class}">${status.text}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">الوزن المستهدف</span>
+                    <span class="result-value">${idealWeight.toFixed(1)} كجم</span>
+                </div>
+                ${advice}
+                <div class="info">
+                    <strong>👶 نمو الطفل:</strong><br>
+                    • النسبة المئوية 5-85% = نمو طبيعي<br>
+                    • أقل من 5% = نحافة شديدة<br>
+                    • 85-95% = زيادة وزن<br>
+                    • أكثر من 95% = سمنة<br>
+                    • يُفضل متابعة الطبيب المتخصص في الأطفال
+                </div>
+            `;
+            results.style.display = 'block';
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكاة التحولات الفيزيائية - أ. محمد قادري</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #2980b9;
+            --heat-color: #c0392b;
+            --cool-color: #3498db;
+            --mix-color: #8e44ad;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            /* تم تعديل الخط ليكون متوازناً (ليس كبيراً جداً ولا صغيراً) */
+            --base-font-size: 16px; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            font-size: var(--base-font-size);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { color: var(--primary-color); margin-bottom: 10px; font-weight: 800; }
+        h1 { font-size: 1.8em; text-align: center; border-bottom: 3px solid var(--accent-color); padding-bottom: 10px; }
+        h3 { font-size: 1.2em; border-right: 4px solid var(--accent-color); padding-right: 10px; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        /* Tabs */
+        .tabs { display: flex; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 2px solid #ddd; gap: 5px; }
+        .tab-btn {
+            flex: 1; min-width: 150px; padding: 12px; font-size: 1.1em; font-weight: bold;
+            background: #eee; border: none; cursor: pointer; transition: 0.3s; border-radius: 8px 8px 0 0;
+        }
+        .tab-btn.active { background: var(--accent-color); color: white; }
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .tab-content.active { display: block; }
+
+        /* Controls */
+        .controls-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .control-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.95em; }
+        select, input {
+            width: 100%; padding: 10px; font-size: 1em; border: 1px solid #ccc;
+            border-radius: 6px; margin-bottom: 10px; box-sizing: border-box;
+        }
+
+        /* Buttons */
+        .action-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 15px; }
+        button.btn {
+            padding: 12px 24px; font-size: 1em; font-weight: bold; border: none;
+            border-radius: 6px; cursor: pointer; color: white; transition: 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex: 1; min-width: 140px; max-width: 250px;
+        }
+        button.btn:active { transform: translateY(1px); }
+        .btn-heat { background-color: var(--heat-color); }
+        .btn-cool { background-color: var(--cool-color); }
+        .btn-mix { background-color: var(--mix-color); }
+        .btn-reset { background-color: #7f8c8d; }
+        .btn-dev { background-color: #2c3e50; width: 100%; max-width: 100%; margin-top: 30px; }
+
+        /* Display & Canvas */
+        .status-display {
+            background: #ecf0f1; padding: 15px; border-radius: 8px;
+            text-align: center; border-right: 5px solid var(--accent-color); margin-bottom: 15px;
+        }
+        .status-highlight { color: var(--heat-color); font-weight: bold; font-size: 1.2em; }
+        
+        .canvas-container {
+            position: relative; width: 100%; height: 400px; /* ارتفاع مناسب للهاتف */
+            border: 2px solid #444; border-radius: 8px; background: #fff;
+        }
+        canvas { width: 100%; height: 100%; display: block; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); }
+        .modal-content {
+            background-color: #fff; margin: 10% auto; padding: 30px; border: 1px solid #888;
+            width: 80%; max-width: 500px; border-radius: 10px; text-align: center;
+        }
+        .close { float: left; font-size: 28px; font-weight: bold; cursor: pointer; color: #aaa; }
+        .close:hover { color: #000; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.4em; }
+            .canvas-container { height: 300px; }
+            .action-buttons { flex-direction: column; }
+            button.btn { width: 100%; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+
+
+<div class="container">
+    <h1>محاكاة التحولات الفيزيائية</h1>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('heating')">تغير الحالة (تسخين/تبريد)</button>
+        <button class="tab-btn" onclick="switchTab('mixing')">التوازن الحراري (مزج)</button>
+    </div>
+
+    <div id="heating-tab" class="tab-content active">
+        <div class="controls-panel">
+            <div class="control-group">
+                <label>المادة:</label>
+                <select id="materialSelect" onchange="updateMaterialInfo()"></select>
+                <div id="materialProperties" style="font-size: 0.85em; color: #666; margin-top: 5px;"></div>
+            </div>
+            
+            <div class="control-group">
+                <label>الكتلة (kg):</label>
+                <input type="number" id="massInput" value="1" min="0.1" step="0.1">
+                <label>درجة الحرارة الابتدائية (°C):</label>
+                <input type="number" id="tempInput" value="-20">
+            </div>
+
+            <div class="control-group">
+                <label>سرعة التجربة:</label>
+                <select id="speedSelect">
+                    <option value="1">بطيء (شرح)</option>
+                    <option value="5" selected>متوسط</option>
+                    <option value="20">سريع</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-heat" onclick="startSimulation('heat')">🔥 تسخين</button>
+            <button class="btn btn-cool" onclick="startSimulation('cool')">❄️ تبريد</button>
+            <button class="btn" style="background:orange" onclick="pauseSimulation()">⏸ إيقاف</button>
+            <button class="btn btn-reset" onclick="resetSimulation()">🔄 إعادة</button>
+        </div>
+
+        <div class="status-display">
+            <div>الزمن: <span id="timeDisplay" style="font-weight:bold">0</span> ثانية | الحرارة: <span id="currentTempDisplay" class="status-highlight">--</span> °C</div>
+            <div style="margin-top:5px; font-weight:bold;">الحالة: <span id="stateDisplay" style="color:var(--accent-color)">--</span></div>
+            <div id="educationText" style="margin-top:10px; font-size: 0.9em; color:#555; border-top:1px solid #ccc; padding-top:5px;">جاهز للتجربة</div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="heatingCanvas"></canvas>
+        </div>
+    </div>
+
+    <div id="mixing-tab" class="tab-content">
+        <div class="controls-panel">
+            <div class="control-group" style="border-left: 4px solid var(--heat-color); padding-left: 10px;">
+                <h3 style="color:var(--heat-color); margin-top:0;">المادة الساخنة (1)</h3>
+                <label>النوع:</label><select id="mixMat1"></select>
+                <label>الكتلة (kg):</label><input type="number" id="mixMass1" value="1">
+                <label>الحرارة (°C):</label><input type="number" id="mixTemp1" value="80">
+            </div>
+
+            <div class="control-group" style="border-left: 4px solid var(--cool-color); padding-left: 10px;">
+                <h3 style="color:var(--cool-color); margin-top:0;">المادة الباردة (2)</h3>
+                <label>النوع:</label><select id="mixMat2"></select>
+                <label>الكتلة (kg):</label><input type="number" id="mixMass2" value="1">
+                <label>الحرارة (°C):</label><input type="number" id="mixTemp2" value="20">
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-mix" onclick="startMixing()">⚗️ مزج المادتين</button>
+            <button class="btn btn-reset" onclick="resetMixing()">🔄 مسح</button>
+        </div>
+
+        <div class="status-display">
+            <p style="margin:0">حرارة التوازن (Tf): <span id="equilTempDisplay" class="status-highlight">--</span> °C</p>
+            <p id="mixStatusText" style="margin:5px 0 0 0; font-size:0.9em; color:#666;">أدخل القيم واضغط مزج</p>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="mixingCanvas"></canvas>
+        </div>
+    </div>
+
+    <button class="btn btn-dev" onclick="document.getElementById('devModal').style.display='block'">
+        👨‍🏫 معلومات المطور
+    </button>
+
+</div>
+
+<div id="devModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('devModal').style.display='none'">&times;</span>
+        <h2 style="color:var(--primary-color)">مطور التطبيق</h2>
+        <hr>
+        <p style="font-size:1.4em; font-weight:bold; margin:10px 0;">الأستاذ محمد قادري</p>
+        <p>أستاذ مادة الفيزياء</p>
+        <p>ثانوية محمد الأخضر فيلالي - غرداية</p>
+        <hr>
+        <p style="font-family: monospace; direction:ltr;">kadri68@gmail.com</p>
+        <p style="font-family: monospace; direction:ltr;"></p>
+    </div>
+</div>
+
+<script>
+    // ================= DATA =================
+    const materials = {
+        water: { name: "الماء", mp: 0, bp: 100, c: 4180, color: "#3498db", lf: 334000, lv: 2260000 },
+        iron: { name: "الحديد", mp: 1538, bp: 2862, c: 450, color: "#7f8c8d", lf: 247000, lv: 6090000 },
+        wax: { name: "الشمع", mp: 60, bp: 370, c: 2500, color: "#f39c12", lf: 200000, lv: 2000000 },
+        alcohol: { name: "الكحول", mp: -114, bp: 78, c: 2460, color: "#e74c3c", lf: 109000, lv: 841000 }
+    };
+
+    function populateSelects() {
+        ['materialSelect', 'mixMat1', 'mixMat2'].forEach(id => {
+            const el = document.getElementById(id);
+            el.innerHTML = "";
+            for (let key in materials) {
+                let opt = document.createElement("option");
+                opt.value = key; opt.text = materials[key].name;
+                el.appendChild(opt);
+            }
+        });
+        document.getElementById('mixMat2').value = 'iron';
+        updateMaterialInfo();
+    }
+
+    function updateMaterialInfo() {
+        const m = materials[document.getElementById('materialSelect').value];
+        document.getElementById('materialProperties').innerText = `انصهار: ${m.mp}°C | غليان: ${m.bp}°C`;
+    }
+
+    // ================= SIMULATION LOGIC =================
+    let sim = { run: false, pause: false, mode: null, temp: 0, time: 0, mass: 1, mat: null, phase: '', energyBuf: 0, data: [], anim: null };
+    const cvs1 = document.getElementById('heatingCanvas');
+    const ctx1 = cvs1.getContext('2d');
+
+    function resize() {
+        [cvs1, document.getElementById('mixingCanvas')].forEach(c => {
+            c.width = c.parentElement.clientWidth;
+            c.height = c.parentElement.clientHeight;
+        });
+    }
+    window.addEventListener('resize', resize);
+
+    function resetSimulation() {
+        sim.run = false; sim.pause = false; sim.data = []; sim.time = 0;
+        cancelAnimationFrame(sim.anim);
+        ctx1.clearRect(0,0,cvs1.width, cvs1.height);
+        document.getElementById('currentTempDisplay').innerText = "--";
+        document.getElementById('stateDisplay').innerText = "--";
+        document.getElementById('timeDisplay').innerText = "0";
+        document.getElementById('educationText').innerText = "اختر الإعدادات وابدأ.";
+    }
+
+    function startSimulation(mode) {
+        if (sim.run && !sim.pause) return;
+        if (!sim.pause) {
+            sim.mat = materials[document.getElementById('materialSelect').value];
+            sim.mass = parseFloat(document.getElementById('massInput').value);
+            sim.temp = parseFloat(document.getElementById('tempInput').value);
+            sim.mode = mode;
+            sim.run = true;
+            sim.time = 0;
+            sim.data = [{t:0, T:sim.temp}];
+            sim.energyBuf = 0;
+            detPhase();
+        } else {
+            sim.pause = false;
+            if (sim.mode !== mode) sim.mode = mode;
+        }
+        loop();
+    }
+
+    function pauseSimulation() { sim.pause = true; cancelAnimationFrame(sim.anim); }
+
+    function detPhase() {
+        const T = sim.temp, m = sim.mat;
+        if (T < m.mp) sim.phase = 'solid';
+        else if (T >= m.mp && T < m.bp) sim.phase = 'liquid';
+        else sim.phase = 'gas';
+    }
+
+    function loop() {
+        if (!sim.run || sim.pause) return;
+
+        const dt = 0.1 * parseInt(document.getElementById('speedSelect').value);
+        sim.time += dt;
+        
+        // شرط التوقف (Stop Conditions)
+        const ABSOLUTE_ZERO = -273.15;
+        const GAS_BUFFER = 30; // درجة حرارة إضافية بعد الغليان قبل التوقف
+
+        if (sim.mode === 'heat') {
+            // توقف إذا تجاوزنا الغليان بمسافة قصيرة
+            if (sim.phase === 'gas' && sim.temp > sim.mat.bp + GAS_BUFFER) {
+                sim.run = false;
+                document.getElementById('educationText').innerText = "تم إيقاف التجربة: تحولت المادة كلياً إلى غاز.";
+                drawGraph(ctx1, sim.data, sim.mat.color, sim.mat.mp, sim.mat.bp);
+                return;
+            }
+        } else {
+            // توقف عند الصفر المطلق
+            if (sim.temp <= ABSOLUTE_ZERO) {
+                sim.temp = ABSOLUTE_ZERO;
+                sim.run = false;
+                document.getElementById('educationText').innerText = "تم إيقاف التجربة: الوصول إلى الصفر المطلق.";
+                updateUI();
+                sim.data.push({t: sim.time, T: sim.temp});
+                drawGraph(ctx1, sim.data, sim.mat.color, sim.mat.mp, sim.mat.bp);
+                return;
+            }
+        }
+
+        const Power = 2000 * (sim.mode === 'heat' ? 1 : -1);
+        const Q = Math.abs(Power * dt);
+        const m = sim.mat, mass = sim.mass;
+        let T = sim.temp;
+
+        // الفيزياء
+        if (sim.mode === 'heat') {
+            if (sim.phase === 'solid') {
+                if (T < m.mp) { T += Q/(mass*m.c); if (T>=m.mp) { T=m.mp; sim.phase='melting'; } }
+            } else if (sim.phase === 'melting') {
+                sim.energyBuf += Q; if (sim.energyBuf >= mass*m.lf) { sim.phase='liquid'; sim.energyBuf=0; }
+            } else if (sim.phase === 'liquid') {
+                if (T < m.bp) { T += Q/(mass*m.c); if (T>=m.bp) { T=m.bp; sim.phase='boiling'; } }
+            } else if (sim.phase === 'boiling') {
+                sim.energyBuf += Q; if (sim.energyBuf >= mass*m.lv) { sim.phase='gas'; sim.energyBuf=0; }
+            } else if (sim.phase === 'gas') {
+                T += Q/(mass*m.c);
+            }
+        } else {
+            if (sim.phase === 'gas') {
+                if (T > m.bp) { T -= Q/(mass*m.c); if (T<=m.bp) { T=m.bp; sim.phase='boiling'; } }
+            } else if (sim.phase === 'boiling') {
+                sim.energyBuf += Q; if (sim.energyBuf >= mass*m.lv) { sim.phase='liquid'; sim.energyBuf=0; }
+            } else if (sim.phase === 'liquid') {
+                if (T > m.mp) { T -= Q/(mass*m.c); if (T<=m.mp) { T=m.mp; sim.phase='melting'; } }
+            } else if (sim.phase === 'melting') {
+                sim.energyBuf += Q; if (sim.energyBuf >= mass*m.lf) { sim.phase='solid'; sim.energyBuf=0; }
+            } else if (sim.phase === 'solid') {
+                T -= Q/(mass*m.c);
+            }
+        }
+
+        sim.temp = T;
+        if (Math.floor(sim.time) % 1 === 0) sim.data.push({t: sim.time, T: sim.temp});
+        
+        updateUI();
+        drawGraph(ctx1, sim.data, sim.mat.color, sim.mat.mp, sim.mat.bp);
+        sim.anim = requestAnimationFrame(loop);
+    }
+
+    function updateUI() {
+        document.getElementById('currentTempDisplay').innerText = sim.temp.toFixed(1);
+        document.getElementById('timeDisplay').innerText = Math.floor(sim.time);
+        
+        let st = "", edu = "";
+        switch(sim.phase) {
+            case 'solid': st="صلبة"; edu="حالة صلبة: الجزيئات تهتز. الحرارة ترتفع."; break;
+            case 'melting': st="انصهار/تجمد"; edu="تحول الطور: درجة الحرارة ثابتة (حرارة كامنة)."; break;
+            case 'liquid': st="سائلة"; edu="حالة سائلة: الجزيئات حرة الحركة."; break;
+            case 'boiling': st="غليان/تكاثف"; edu="تحول الطور: درجة الحرارة ثابتة حتى اكتمال التحول."; break;
+            case 'gas': st="غازية"; edu="حالة غازية: جزيئات سريعة جداً."; break;
+        }
+        document.getElementById('stateDisplay').innerText = st;
+        if (sim.run) document.getElementById('educationText').innerText = edu;
+    }
+
+    // ================= GRAPHING =================
+    function drawGraph(ctx, data, color, mp, bp) {
+        const w = ctx.canvas.width, h = ctx.canvas.height;
+        ctx.clearRect(0,0,w,h);
+        if (data.length < 1) return;
+
+        const pL=60, pB=40, pR=20, pT=20;
+        let minT = Math.min(...data.map(d=>d.T)), maxT = Math.max(...data.map(d=>d.T)), maxTime = data[data.length-1].t;
+        
+        if (mp) { minT = Math.min(minT, mp-10); maxT = Math.max(maxT, mp+10); }
+        if (bp && maxT > mp) maxT = Math.max(maxT, bp+10);
+        minT -= 5; maxT += 5; if(maxTime<30) maxTime=30;
+
+        const mapX = t => pL + (t/maxTime)*(w-pL-pR);
+        const mapY = tp => h - pB - ((tp-minT)/(maxT-minT))*(h-pB-pT);
+
+        // Axes
+        ctx.strokeStyle = "#444"; ctx.lineWidth = 2; ctx.beginPath();
+        ctx.moveTo(pL,pT); ctx.lineTo(pL,h-pB); ctx.lineTo(w-pR,h-pB); ctx.stroke();
+
+        // Ticks & Labels
+        ctx.fillStyle="#333"; ctx.font="12px Arial"; ctx.textAlign="center";
+        // Time ticks
+        const tStep = Math.ceil(maxTime/6);
+        for(let t=0; t<=maxTime; t+=tStep) {
+            ctx.fillText(t, mapX(t), h-pB+15);
+            ctx.beginPath(); ctx.moveTo(mapX(t), h-pB); ctx.lineTo(mapX(t), h-pB+5); ctx.stroke();
+        }
+        ctx.fillText("الزمن (s)", w/2, h-5);
+        
+        // Temp ticks
+        ctx.textAlign="right"; 
+        ctx.fillText(Math.round(maxT), pL-5, mapY(maxT));
+        ctx.fillText(Math.round(minT), pL-5, mapY(minT));
+
+        ctx.save(); ctx.translate(15, h/2); ctx.rotate(-Math.PI/2); ctx.textAlign="center";
+        ctx.fillText("درجة الحرارة (°C)", 0,0); ctx.restore();
+
+        // Phase Lines
+        const drawLine = (val, txt) => {
+            if(val>=minT && val<=maxT) {
+                const y = mapY(val);
+                ctx.setLineDash([5,3]); ctx.strokeStyle="#27ae60"; ctx.beginPath();
+                ctx.moveTo(pL, y); ctx.lineTo(w-pR, y); ctx.stroke();
+                ctx.fillStyle="#27ae60"; ctx.textAlign="left"; ctx.fillText(`${val}°C`, pL+5, y-5);
+            }
+        };
+        if (mp !== undefined) drawLine(mp, "Mp");
+        if (bp !== undefined) drawLine(bp, "Bp");
+        ctx.setLineDash([]);
+
+        // Plot
+        ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=3;
+        ctx.moveTo(mapX(data[0].t), mapY(data[0].T));
+        for(let i=1; i<data.length; i++) ctx.lineTo(mapX(data[i].t), mapY(data[i].T));
+        ctx.stroke();
+
+        // Dot
+        const last = data[data.length-1];
+        ctx.beginPath(); ctx.fillStyle="red"; ctx.arc(mapX(last.t), mapY(last.T), 4, 0, Math.PI*2); ctx.fill();
+    }
+
+    // ================= MIXING =================
+    let mix = { run: false, time: 0, Tf: 0, d1: [], d2: [], anim: null };
+    const cvs2 = document.getElementById('mixingCanvas');
+    const ctx2 = cvs2.getContext('2d');
+
+    function resetMixing() {
+        mix.run = false; cancelAnimationFrame(mix.anim);
+        ctx2.clearRect(0,0,cvs2.width, cvs2.height);
+        document.getElementById('equilTempDisplay').innerText = "--";
+    }
+
+    function startMixing() {
+        resetMixing();
+        const m1 = materials[document.getElementById('mixMat1').value];
+        const mass1 = parseFloat(document.getElementById('mixMass1').value);
+        const t1 = parseFloat(document.getElementById('mixTemp1').value);
+        const m2 = materials[document.getElementById('mixMat2').value];
+        const mass2 = parseFloat(document.getElementById('mixMass2').value);
+        const t2 = parseFloat(document.getElementById('mixTemp2').value);
+
+        const C1 = mass1*m1.c, C2 = mass2*m2.c;
+        const Tf = (C1*t1 + C2*t2)/(C1+C2);
+
+        document.getElementById('equilTempDisplay').innerText = Tf.toFixed(2);
+        
+        mix.time=0; mix.d1=[{t:0,T:t1}]; mix.d2=[{t:0,T:t2}]; mix.Tf=Tf; mix.run=true;
+        animMix(t1, t2, Tf, m1.color, m2.color);
+    }
+
+    function animMix(S1, S2, F, c1, c2) {
+        function step() {
+            if(!mix.run) return;
+            mix.time += 0.5;
+            const k = 0.05;
+            const cur1 = F + (S1-F)*Math.exp(-k*mix.time);
+            const cur2 = F + (S2-F)*Math.exp(-k*mix.time);
+            mix.d1.push({t:mix.time, T:cur1});
+            mix.d2.push({t:mix.time, T:cur2});
+            drawDual(ctx2, mix.d1, mix.d2, c1, c2, F);
+            if(mix.time<100) mix.anim = requestAnimationFrame(step);
+        }
+        step();
+    }
+
+    function drawDual(ctx, d1, d2, c1, c2, Tf) {
+        const w = ctx.canvas.width, h = ctx.canvas.height;
+        ctx.clearRect(0,0,w,h);
+        const p = 50;
+        const all = [...d1.map(d=>d.T), ...d2.map(d=>d.T)];
+        let minT = Math.min(...all)-5, maxT = Math.max(...all)+5, maxTime = 100;
+        const mapX = t => p + (t/maxTime)*(w-2*p);
+        const mapY = tp => h - p - ((tp-minT)/(maxT-minT))*(h-2*p);
+
+        ctx.strokeStyle="#444"; ctx.lineWidth=2; ctx.beginPath();
+        ctx.moveTo(p,p); ctx.lineTo(p,h-p); ctx.lineTo(w-p,h-p); ctx.stroke();
+        
+        // Time Ticks (Mixing)
+        ctx.fillStyle="#333"; ctx.font="12px Arial"; ctx.textAlign="center";
+        for(let t=0; t<=100; t+=20) ctx.fillText(t, mapX(t), h-p+15);
+        ctx.fillText("الزمن", w/2, h-5);
+
+        // Equilibrium Line
+        ctx.setLineDash([5,5]); ctx.strokeStyle="#27ae60"; ctx.beginPath();
+        ctx.moveTo(p, mapY(Tf)); ctx.lineTo(w-p, mapY(Tf)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillText(`Tf=${Tf.toFixed(1)}`, w-p-40, mapY(Tf)-5);
+
+        const plot = (d,c) => {
+            ctx.beginPath(); ctx.strokeStyle=c; ctx.lineWidth=3;
+            ctx.moveTo(mapX(d[0].t), mapY(d[0].T));
+            for(let i=1; i<d.length; i++) ctx.lineTo(mapX(d[i].t), mapY(d[i].T));
+            ctx.stroke();
+        };
+        plot(d1, c1); plot(d2, c2);
+    }
+
+    function switchTab(t) {
+        document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(e=>e.classList.remove('active'));
+        resetSimulation(); resetMixing();
+        if(t==='heating') { document.getElementById('heating-tab').classList.add('active'); document.querySelectorAll('.tab-btn')[0].classList.add('active'); }
+        else { document.getElementById('mixing-tab').classList.add('active'); document.querySelectorAll('.tab-btn')[1].classList.add('active'); resize(); }
+    }
+    
+    populateSelects(); resize();
+</script>
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>

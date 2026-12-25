@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاكي المتقدم - الأستاذ محمد قادري</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-color: #252525;
+            --text-color: #e0e0e0;
+            --font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0; padding: 5px;
+            font-size: var(--font-size);
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .main-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; max-width: 950px; }
+        
+        .scope-container { background: var(--panel-color); padding: 8px; border-radius: 5px; border: 1px solid #444; position: relative; }
+        canvas { border: 2px solid #555; display: block; border-radius: 2px; max-width: 100%; height: auto; background: #000; }
+
+        .controls { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 5px; }
+        .panel-box { background: var(--panel-color); padding: 6px 10px; border-radius: 4px; border: 1px solid #3d3d3d; }
+        .panel-title { font-weight: bold; color: #90caf9; border-bottom: 1px solid #444; display: block; margin-bottom: 4px; }
+        
+        .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1px; }
+        input[type="range"] { flex: 1; margin: 0 5px; height: 4px; }
+        .val-display { width: 35px; color: #fff; font-family: monospace; }
+
+        select, button { background: #333; color: white; border: 1px solid #555; font-size: 14px; padding: 4px; cursor: pointer; border-radius: 3px; }
+        .btn-download { background: #f57c00 !important; font-weight: bold; }
+        
+        .switch-group { display: flex; background: #111; border-radius: 3px; margin: 4px 0; border: 1px solid #444; }
+        .switch-opt { flex: 1; padding: 5px; text-align: center; cursor: pointer; }
+        .switch-opt.active { background: #1565c0; font-weight: bold; }
+
+        .dev-info { width: 100%; margin-top: 10px; padding: 8px; background: #000; text-align: center; font-size: 12px; color: #888; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+
+
+    <h2 style="font-size:20px; color:#64b5f6; margin:3px;">محاكاة راسم الاهتزاز - RL & RC</h2>
+
+    <div class="main-container">
+        <div class="scope-container">
+            <canvas id="oscCanvas" width="380" height="280"></canvas>
+            <div style="margin-top:6px; display:grid; grid-template-columns: 1fr 1fr; gap:4px;">
+                <button onclick="toggleTheme()">تبديل اللون (أبيض/أسود)</button>
+                <button class="btn-download" onclick="downloadImage()">تحميل الرسم</button>
+                <select id="displayMode" onchange="updateInteractive()">
+                    <option value="both">القناتين (CH1 & CH2)</option>
+                    <option value="ch1">القناة CH1 فقط</option>
+                    <option value="ch2">القناة CH2 فقط</option>
+                </select>
+                <button onclick="startAnimation()" style="background:#2e7d32;">بدء المحاكاة</button>
+            </div>
+
+        </div>
+        <div class="controls">
+            <div class="panel-bo0x">
+                <span class="panel-title"> تحديد التجربة RL & RC </span>
+                <select id="circuitType" onchange="updateLayout()" style="width:100%">
+                    <option value="RC">دارة RC (تطور Uc و Ur)</option>
+                    <option value="RL">دارة RL (تطور Ub و Ur)</option>
+                </select>
+                <div class="switch-group">
+                    <div id="mCharge" class="switch-opt active" onclick="setMode('charge')">غلق (شحن)</div>
+                    <div id="mDischarge" class="switch-opt" onclick="setMode('discharge')">فتح (تفريغ)</div>
+                </div>
+            </div>
+            <div class="panel-box">
+                <span class="panel-title">التحكم بالشاشة</span>
+                <div class="row"><label>T/Div (ms):</label><input type="range" id="tDiv" min="1" max="200" value="20" oninput="updateInteractive()"><span id="txtT" class="val-display">40</span></div>
+                <div class="row"><label>U/Div (V):</label><input type="range" id="vDiv" min="0.5" max="10" step="0.5" value="2" oninput="updateInteractive()"><span id="txtV" class="val-display">1</span></div>
+            </div>  
+            <div class="panel-box">
+                <span class="panel-title">المعطيات و &tau;</span>
+                <div class="row"><label>E (V):</label><input type="number" id="valE" value="6" style="width:40px" onchange="updateInteractive()"></div>
+                <div class="row"><label>R (&Omega;):</label><input type="range" id="sliderR" min="10" max="10000" value="2000" oninput="updateInteractive()"><span id="txtR" class="val-display">1000</span></div>
+                <div id="rowC" class="row"><label>C (&mu;F):</label><input type="range" id="sliderC" min="0.5" max="1000" value="10" oninput="updateInteractive()"><span id="txtC" class="val-display">100</span></div>
+                <div id="rowL" class="row" style="display:none;"><label>L (H):</label><input type="range" id="sliderL" min="0.1" max="3.0" step="0.1" value="1.0" oninput="updateInteractive()"><span id="txtL" class="val-display">1.0</span></div>
+                <div id="rowInternalR" class="row" style="display:none;"><label>r (&Omega;):</label><input type="range" id="sliderSmallR" min="0" max="100" value="20" oninput="updateInteractive()"><span id="txtSmallR" class="val-display">20</span></div>
+                <div class="row" style="color:#64b5f6; font-weight:bold; border-top:1px dashed #444; padding-top:3px;">
+                    <span>ثابت الزمن المحسوب (&tau;):</span>
+                    <span id="resTau">0.100</span> s
+                </div>
+
+    </div>
+
+    <div class="dev-info">
+        <b>المطور: الأستاذ محمد قادري</b> - أستاذ الفيزياء - ثانوية محمد الأخضر فيلالي - ولاية غرداية<br>
+        Email: kadri68@gmail.com | 
+    </div>
+
+    <script>
+        const canvas = document.getElementById('oscCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentMode = 'charge', isWhiteTheme = false, animId;
+
+        function toggleTheme() { isWhiteTheme = !isWhiteTheme; updateInteractive(); }
+        
+        function updateLayout() {
+            const isRL = document.getElementById('circuitType').value === 'RL';
+            document.getElementById('rowC').style.display = isRL ? 'none' : 'flex';
+            document.getElementById('rowL').style.display = isRL ? 'flex' : 'none';
+            document.getElementById('rowInternalR').style.display = isRL ? 'flex' : 'none';
+            updateInteractive();
+        }
+
+        function setMode(m) {
+            currentMode = m;
+            document.getElementById('mCharge').className = (m==='charge'?'switch-opt active':'switch-opt');
+            document.getElementById('mDischarge').className = (m==='discharge'?'switch-opt active':'switch-opt');
+            updateInteractive();
+        }
+
+        function updateInteractive() {
+            if(animId) cancelAnimationFrame(animId);
+            render(parseFloat(document.getElementById('tDiv').value) * 10);
+            const R = parseFloat(document.getElementById('sliderR').value);
+            const r = parseFloat(document.getElementById('sliderSmallR').value);
+            const type = document.getElementById('circuitType').value;
+            let tau = (type==='RC') ? R*(parseFloat(document.getElementById('sliderC').value)*1e-6) : (parseFloat(document.getElementById('sliderL').value)/(R+r));
+            document.getElementById('resTau').innerText = tau.toFixed(3);
+            document.getElementById('txtR').innerText = R;
+            document.getElementById('txtC').innerText = document.getElementById('sliderC').value;
+            document.getElementById('txtL').innerText = document.getElementById('sliderL').value;
+            document.getElementById('txtSmallR').innerText = r;
+            document.getElementById('txtT').innerText = document.getElementById('tDiv').value;
+            document.getElementById('txtV').innerText = document.getElementById('vDiv').value;
+        }
+
+        function render(limitT) {
+            const w = canvas.width, h = canvas.height, tDiv = parseFloat(document.getElementById('tDiv').value), vDiv = parseFloat(document.getElementById('vDiv').value);
+            const type = document.getElementById('circuitType').value, E = parseFloat(document.getElementById('valE').value), R = parseFloat(document.getElementById('sliderR').value), r = parseFloat(document.getElementById('sliderSmallR').value);
+            
+            ctx.fillStyle = isWhiteTheme ? "#FFF" : "#000"; ctx.fillRect(0,0,w,h);
+            ctx.strokeStyle = isWhiteTheme ? "#CCC" : "#AAA"; ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            for(let i=0; i<=10; i++){ ctx.moveTo(i*w/10,0); ctx.lineTo(i*w/10,h); }
+            for(let i=0; i<=8; i++){ ctx.moveTo(0,i*h/8); ctx.lineTo(w,i*h/8); }
+            ctx.stroke();
+
+            ctx.strokeStyle = isWhiteTheme ? "#000" : "#FFF"; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+
+            let tau = (type==='RC') ? R*(parseFloat(document.getElementById('sliderC').value)*1e-6)*1000 : (parseFloat(document.getElementById('sliderL').value)/(R+r))*1000;
+            const pixMs = w/(tDiv*10), pixV = (h/8)/vDiv, display = document.getElementById('displayMode').value;
+
+            ctx.font = "bold 10px Tahoma";
+            if(display==='both' || display==='ch1') {
+                ctx.fillStyle = isWhiteTheme ? "#008000" : "#00ff00"; ctx.fillText((type==='RC'?"CH1: Uc":"CH1: Ub"), 10, 15);
+                drawCurve(tau, E, R, r, type, limitT, pixMs, pixV, true);
+            }
+            if(display==='both' || display==='ch2') {
+                ctx.fillStyle = isWhiteTheme ? "#b8860b" : "#ffff00"; ctx.fillText("CH2: Ur", 10, 28);
+                drawCurve(tau, E, R, r, type, limitT, pixMs, pixV, false);
+            }
+        }
+
+        function drawCurve(tau, E, R, r, type, limitT, pixMs, pixV, isCh1) {
+            ctx.beginPath(); ctx.lineWidth = 2;
+            ctx.strokeStyle = isCh1 ? (isWhiteTheme ? "#008000" : "#00ff00") : (isWhiteTheme ? "#b8860b" : "#ffff00");
+            let y0, slope;
+            const Imax = E/(R+r);
+
+            for(let t=0; t<=limitT; t += limitT/200) {
+                let val = 0, exp = Math.exp(-t/tau);
+                if(type==='RC') {
+                    if(isCh1) { val = (currentMode==='charge')?E*(1-exp):E*exp; if(t===0){ y0=(currentMode==='charge'?0:E); slope=(currentMode==='charge'?E/tau:-E/tau); }}
+                    else { val = (currentMode==='charge')?E*exp:-E*exp; if(t===0){ y0=(currentMode==='charge'?E:-E); slope=(currentMode==='charge'?-E/tau:E/tau); }}
+                } else {
+                    if(isCh1) { val = (currentMode==='charge')?E-R*Imax*(1-exp):-R*Imax*exp; if(t===0){ y0=(currentMode==='charge'?E: -R*Imax); slope=(currentMode==='charge'?-(E-r*Imax)/tau : (R*Imax)/tau); }}
+                    else { val = (currentMode==='charge')?R*Imax*(1-exp):R*Imax*exp; if(t===0){ y0=(currentMode==='charge'?0:R*Imax); slope=(currentMode==='charge'?(R*Imax)/tau : -(R*Imax)/tau); }}
+                }
+                let x = t*pixMs, y = (canvas.height/2) - (val*pixV);
+                if(t===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            }
+            ctx.stroke();
+
+            // رسم المماس
+            ctx.setLineDash([5, 3]); ctx.lineWidth = 1;
+            ctx.strokeStyle = isWhiteTheme ? "#00f" : "#fff";
+            ctx.beginPath();
+            let xStart = 0, yStart = (canvas.height/2) - (y0*pixV);
+            let xEnd = tau * pixMs, yEnd = (canvas.height/2) - ((y0 + slope*tau)*pixV);
+            ctx.moveTo(xStart, yStart); ctx.lineTo(xEnd, yEnd);
+            ctx.stroke(); ctx.setLineDash([]);
+        }
+
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = 'oscilloscope_capture.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        function startAnimation() {
+            if(animId) cancelAnimationFrame(animId);
+            const start = performance.now(), total = parseFloat(document.getElementById('tDiv').value) * 10;
+            function loop() {
+                const elapsed = performance.now() - start;
+                render(Math.min(elapsed, total));
+                if(elapsed < total) animId = requestAnimationFrame(loop);
+            }
+            animId = requestAnimationFrame(loop);
+        }
+        updateLayout();
+    </script>
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>
