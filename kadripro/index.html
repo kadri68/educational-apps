@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>تطبيقات قادري برو — صفحة خاصة</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#12233a;--muted:#5a6b82;--blue:#0b4a6f;--gold:#c99700;--border:#dbe4f0;--shadow:0 8px 28px rgba(11,74,111,.12)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1622;--card:#16222f;--text:#eef4fb;--muted:#a9bccd;--border:#26374a;--shadow:0 8px 28px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:18px;line-height:1.7}
+header{background:var(--blue);color:#fff;padding:18px 20px}header .wrap{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header b{font-size:21px}header a{color:#fff;text-decoration:none;font-weight:700;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 16px}
+main{max-width:1000px;margin:auto;padding:34px 20px 50px}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.lead{color:var(--muted);font-size:20px;margin:0 0 26px}
+.gate{max-width:520px;margin:26px auto;background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:34px 28px;text-align:center}
+.lock{font-size:54px;line-height:1}.gate h2{margin:10px 0 6px;font-size:27px}.gate p{color:var(--muted);margin:0 0 22px}
+.gate input{width:100%;font-size:30px;letter-spacing:10px;text-align:center;padding:14px;border:2px solid var(--border);border-radius:16px;background:var(--bg);color:var(--text);direction:ltr}
+.gate button{width:100%;margin-top:16px;font-size:21px;font-weight:800;padding:15px;border:0;border-radius:16px;background:var(--blue);color:#fff;cursor:pointer}
+.gate button:active{transform:scale(.99)}
+.err{color:#c0392b;font-weight:700;min-height:30px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.card .icon{font-size:34px}.card h3{margin:8px 0 2px;font-size:23px}.latin{color:var(--muted);margin:0 0 8px}
+.card a{display:inline-block;margin-top:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:9px 20px}
+footer{text-align:center;color:var(--muted);padding:26px 20px 40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>الموقع الرسمي للأستاذ محمد قادري</b><a href="../">رجوع إلى الموقع</a></div></header>
+<main>
+<h1>⭐ تطبيقات قادري برو</h1>
+<p class="lead">صفحة خاصة للتجريب في البداية. أدخل الكود الذي وصلك من الأستاذ محمد قادري لفتح التطبيقات.</p>
+
+<section class="gate" id="gate">
+<div class="lock">🔒</div>
+<h2>صفحة مقفلة بالكود</h2>
+<p>أدخل كود التجريب المكوّن من 6 أرقام</p>
+<input id="code" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="كود التجريب">
+<button id="open" type="button">فتح الصفحة</button>
+<div class="err" id="err" role="alert"></div>
+</section>
+
+<section id="apps" hidden>
+<div class="grid">
+<article class="card"><div class="icon">⭐</div><h3>سينما قادري برو</h3><p class="latin" dir="ltr">CinemaKadripro</p><p>تطبيق وسائط لأجهزة Enigma2: قنوات وأفلام ومسلسلات وبطاقات منظمة وترجمة عربية.</p><a href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="icon">⭐</div><h3>مشغّل البوابات المتعددة</h3><p class="latin" dir="ltr">MultiPortalKadripro</p><p>مشغّل حسابات وقوائم IPTV لأجهزة Enigma2 بواجهة عربية واضحة.</p><a href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="icon">⭐</div><h3>لوحة مفاتيح قادري</h3><p class="latin" dir="ltr">KadriKeyboard</p><p>لوحة مفاتيح عربية/فرنسية/إنجليزية لأجهزة Enigma2 مع ربط بالهاتف عبر QR.</p><a href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="icon">⭐</div><h3>خزنة قادري IPK</h3><p class="latin" dir="ltr">Kadripro IPK Vault</p><p>نسخ احتياطي لحزم Enigma2 واسترجاعها وتثبيت تطبيقات قادري من الإنترنت.</p><a href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="icon">⭐</div><h3>فاحص قوائم M3U</h3><p class="latin" dir="ltr">M3UChecker</p><p>تطبيق أندرويد لفحص قوائم M3U وتشغيل قنواتها.</p><a href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+<article class="card"><div class="icon">⭐</div><h3>لوحة مفاتيح قادري برو</h3><p class="latin" dir="ltr">keyboard_kadripro</p><p>لوحة مفاتيح أندرويد عربية غنية بالاقتراحات والقواميس والبحث في الملفات.</p><a href="https://github.com/kadri68/KadriproReleases" target="_blank" rel="noopener">الإصدارات الرسمية</a></article>
+</div>
+</section>
+</main>
+<footer>المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: kadri68@gmail.com</footer>
+<script>
+(function(){
+var HASH="6c368db70c25dffb080743ba79891d806da76a33fd933296dfaaf9cc4231b5dd";
+var gate=document.getElementById("gate"),apps=document.getElementById("apps"),
+input=document.getElementById("code"),err=document.getElementById("err");
+function unlock(){gate.hidden=true;apps.hidden=false;try{sessionStorage.setItem("kadripro-open","1")}catch(e){}}
+try{if(sessionStorage.getItem("kadripro-open")==="1")unlock()}catch(e){}
+async function sha256(text){
+var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+}
+async function tryOpen(){
+var v=input.value.trim();
+if(!/^[0-9]{6}$/.test(v)){err.textContent="أدخل الكود المكوّن من 6 أرقام";input.focus();return}
+err.textContent="";
+if(await sha256(v)===HASH){unlock()}else{err.textContent="الكود غير صحيح، حاول مرة أخرى";input.select()}
+}
+document.getElementById("open").addEventListener("click",tryOpen);
+input.addEventListener("keydown",function(e){if(e.key==="Enter")tryOpen()});
+input.focus();
+})();
+</script>
+</body>
+</html>
