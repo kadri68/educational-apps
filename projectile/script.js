@@ -158,7 +158,7 @@ function closePopup() {
 }
 
 function showAbout() {
-  showPopup(`<h2>👨‍🏫 من أنا</h2><p><strong>الأستاذ محمد قادري</strong><br>أستاذ الفيزياء بثانوية محمد الأخضر فيلالي - ولاية غرداية - الجزائر<br>البريد الإلكتروني: kadri68@gmail.com<br>الهاتف: 0662692987</p>`);
+  showPopup(`<h2>👨‍🏫 من أنا</h2><p><strong>الأستاذ محمد قادري</strong><br>أستاذ الفيزياء بثانوية محمد الأخضر فيلالي - ولاية غرداية - الجزائر<br>البريد الإلكتروني: kadri68@gmail.com</p>`);
 }
 
 function showHelper() {

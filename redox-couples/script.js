@@ -417,8 +417,6 @@ function changeLanguage(lang) {
     document.getElementById('modal-dev-subject-label').textContent = translations[lang].devSubject + ':';
     document.getElementById('modal-dev-contact-label').textContent = translations[lang].devContact + ':';
     document.getElementById('modal-dev-email-label').innerHTML = `${translations[lang].devEmail}: <a href="mailto:kadri68@gmail.com" style="color: #3498db;">kadri68@gmail.com</a>`;
-    document.getElementById('modal-dev-phone-label').innerHTML = `${translations[lang].devPhone}: <a href="tel:0662692987" style="color: #3498db;">0662692987</a>`;
-    
     // تحديث نصوص المساعدة في المودال
     document.getElementById('modal-help-info-title').textContent = translations[lang].modalHelpInfoTitle;
     document.getElementById('help-intro-text').textContent = translations[lang].helpIntroText;
