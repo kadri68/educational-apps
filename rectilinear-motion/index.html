@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>محاكاة الحركة المستقيمة</title>
 
 <style>
@@ -49,6 +50,8 @@ canvas{
     border:2px solid #2c3e50;
     margin:15px auto;
     display:block;
+    width:100%;
+    max-width:900px;
 }
 table{
     width:100%;
@@ -60,38 +63,59 @@ th,td{
     text-align:center;
 }
 th{background:#ecf0f1}
-.footer{
-    margin-top:20px;
-    text-align:center;
-    color:#555;
-    font-size:14px;
-    line-height:1.6;
-    padding:10px;
-    background:#f8f9fa;
-    border-radius:5px;
-    border:1px solid #ddd;
+
+</style>
+<style id="kadri-responsive">
+html,body{overflow-x:hidden;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,canvas,svg{max-width:100%;height:auto}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea,button{max-width:100%;box-sizing:border-box}
+button{white-space:normal;overflow-wrap:break-word}
+pre{max-width:100%;overflow-x:auto}
+.container,.app-container,.main-container,.wrapper,main,section,article,header,footer,nav{max-width:100%}
+[class*="card"]{max-width:100%;overflow-wrap:break-word}
+@media (max-width:640px){
+  body{line-height:1.7}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  h2{font-size:1.3rem;line-height:1.4}
+  button,input,select,textarea{font-size:16px;min-height:40px}
+  table{font-size:14px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
 }
-.dev-info{
-    margin-top:5px;
-    font-weight:bold;
+@media (min-width:641px) and (max-width:1024px){
+  body{line-height:1.7}
+  h1{font-size:1.9rem;line-height:1.4;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  table{font-size:15px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
 }
-.dev-contact{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    margin-top:8px;
-    flex-wrap:wrap;
+@media (min-width:1025px){
+  body{line-height:1.7}
+  h1{font-size:2.1rem;line-height:1.35;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  .container,.app-container,.main-container{max-width:100%}
 }
-.dev-contact span{
-    display:flex;
-    align-items:center;
-    gap:5px;
-}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,1100px)!important}
 </style>
 </head>
 
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 10px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center">الحركات المستقيمة ورسم البيانات الثلاثة</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold">🔍 بحث</a></div>
 
 
 <h1>تمثيل المواضع المتتالية لجسم متحرك بحركة مستقيمة</h1>
@@ -150,37 +174,99 @@ th{background:#ecf0f1}
 <h3>بيان تغير السرعة بدلالة الزمن Δv=f(t)</h3>
 <canvas id="graphDV" width="900" height="250"></canvas>
 
-<div class="footer">
-    <div class="dev-info">تطوير وبرمجة: <strong>الأستاذ محمد قادري – أستاذ الفيزياء</strong></div>
-    <div class="dev-contact">
-        <span>📧 الايميل: kadri68@gmail.com</span>
-        <span>📱 الهاتف: </span>
-    </div>
-</div>
-
 </div>
 
 <script>
 const motionCanvas = document.getElementById("motionCanvas");
+const graphVCanvas = document.getElementById("graphV");
+const graphXCanvas = document.getElementById("graphX");
+const graphDVCanvas = document.getElementById("graphDV");
 const ctxM = motionCanvas.getContext("2d");
-const ctxV = document.getElementById("graphV").getContext("2d");
-const ctxX = document.getElementById("graphX").getContext("2d");
-const ctxDV = document.getElementById("graphDV").getContext("2d");
+const ctxV = graphVCanvas.getContext("2d");
+const ctxX = graphXCanvas.getContext("2d");
+const ctxDV = graphDVCanvas.getContext("2d");
+const allCanvases = [motionCanvas, graphVCanvas, graphXCanvas, graphDVCanvas];
+const allContexts = [ctxM, ctxV, ctxX, ctxDV];
 
-// إعدادات الرسم
-const CANVAS_WIDTH = 900;
-const CANVAS_HEIGHT = 250;
-const MARGIN_LEFT = 80;
-const MARGIN_RIGHT = 40;
-const MARGIN_TOP = 30;
-const MARGIN_BOTTOM = 40;
-const GRAPH_WIDTH = CANVAS_WIDTH - MARGIN_LEFT - MARGIN_RIGHT;
-const GRAPH_HEIGHT = CANVAS_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM;
+// إعدادات الرسم: تتكيّف مع عرض الحاوية الفعلي حتى لا تُصغَّر النصوص على الهاتف.
+// إحداثيات الرسم بوحدة CSS px، والأبعاد الداخلية مضروبة في devicePixelRatio (بحد أقصى 2).
+let CANVAS_WIDTH = 900;
+let CANVAS_HEIGHT = 250;
+let MARGIN_LEFT = 80;
+let MARGIN_RIGHT = 40;
+let MARGIN_TOP = 30;
+let MARGIN_BOTTOM = 40;
+let GRAPH_WIDTH = CANVAS_WIDTH - MARGIN_LEFT - MARGIN_RIGHT;
+let GRAPH_HEIGHT = CANVAS_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM;
+let FONT_LABEL = 14;
+let FONT_TICK = 12;
+let FONT_Y_TICK = 11;
+let Y_LABEL_X = 30;
 
 // تعريف المتغيرات
 let t = [], x = [], v = [], dv = [];
-let i = 0, interval = null;
+let i = 0, interval = null, finished = false;
 const MAX_POINTS = 10;
+
+/* ===== ضبط أبعاد اللوحات على مقياس الشاشة ===== */
+function resizeCanvases(redraw = true) {
+    const parent = motionCanvas.parentElement;
+    if (!parent) return false;
+    const parentStyle = window.getComputedStyle(parent);
+    const contentWidth = parent.clientWidth
+        - (parseFloat(parentStyle.paddingLeft) || 0)
+        - (parseFloat(parentStyle.paddingRight) || 0);
+    if (!(contentWidth > 0)) return false;
+
+    const displayWidth = Math.min(900, Math.floor(contentWidth));
+    // ارتفاع كافٍ على الهاتف بدل تصغير نسبة 900×250، و250px على الشاشات الواسعة.
+    const displayHeight = Math.round(Math.max(230, Math.min(250, displayWidth * 0.55)));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // حدّ اللوحة 2px من كل جهة؛ منطقة الرسم الداخلية هي ما نرسم بإحداثياته.
+    const innerWidth = Math.max(1, displayWidth - 4);
+    const innerHeight = Math.max(1, displayHeight - 4);
+    const pixelWidth = Math.round(innerWidth * dpr);
+    const pixelHeight = Math.round(innerHeight * dpr);
+    const changed = CANVAS_WIDTH !== innerWidth
+        || CANVAS_HEIGHT !== innerHeight
+        || motionCanvas.width !== pixelWidth
+        || motionCanvas.height !== pixelHeight;
+
+    CANVAS_WIDTH = innerWidth;
+    CANVAS_HEIGHT = innerHeight;
+    const compact = CANVAS_WIDTH < 480;
+    MARGIN_LEFT = compact ? 62 : 80;
+    MARGIN_RIGHT = compact ? 14 : 40;
+    MARGIN_TOP = compact ? 26 : 30;
+    MARGIN_BOTTOM = compact ? 38 : 40;
+    GRAPH_WIDTH = Math.max(1, CANVAS_WIDTH - MARGIN_LEFT - MARGIN_RIGHT);
+    GRAPH_HEIGHT = Math.max(1, CANVAS_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM);
+    // أحجام خط ثابتة ظاهرياً (لا تتناسب مع عرض اللوحة) لتبقى مقروءة على الهاتف.
+    FONT_LABEL = compact ? 13 : 14;
+    FONT_TICK = compact ? 11 : 12;
+    FONT_Y_TICK = 11;
+    Y_LABEL_X = compact ? 13 : 30;
+
+    allCanvases.forEach((canvas, index) => {
+        if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+        if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+        canvas.style.width = displayWidth + "px";
+        canvas.style.height = displayHeight + "px";
+        // بعد أي تغيير في الأبعاد الداخلية: الرسم بإحداثيات CSS px مع حدّة DPR.
+        allContexts[index].setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
+
+    if (redraw && changed) drawAll();
+    return changed;
+}
+
+let canvasResizeTimer = null;
+function scheduleCanvasResize() {
+    clearTimeout(canvasResizeTimer);
+    canvasResizeTimer = setTimeout(() => resizeCanvases(true), 80);
+}
+window.addEventListener("resize", scheduleCanvasResize);
+window.addEventListener("orientationchange", scheduleCanvasResize);
 
 /* ===== وظائف الرسم الأساسية ===== */
 
@@ -227,17 +313,17 @@ function drawAxes(ctx, xLabel, yLabel) {
     ctx.stroke();
     
     // تسمية المحاور
-    ctx.font = "bold 14px Arial";
+    ctx.font = `bold ${FONT_LABEL}px Arial`;
     ctx.textAlign = "center";
     ctx.fillText(xLabel, MARGIN_LEFT + GRAPH_WIDTH / 2, CANVAS_HEIGHT - 10);
-    
+
     ctx.save();
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText(yLabel, - (MARGIN_TOP + GRAPH_HEIGHT / 2), MARGIN_LEFT - 50);
+    ctx.fillText(yLabel, - (MARGIN_TOP + GRAPH_HEIGHT / 2), Y_LABEL_X);
     ctx.restore();
-    
+
     // وضع التدرجات على المحاور
-    ctx.font = "12px Arial";
+    ctx.font = `${FONT_TICK}px Arial`;
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     
@@ -245,7 +331,10 @@ function drawAxes(ctx, xLabel, yLabel) {
     for (let i = 0; i <= MAX_POINTS; i++) {
         const x = MARGIN_LEFT + (i * GRAPH_WIDTH / MAX_POINTS);
         const time = i * parseFloat(document.getElementById("deltaT").value);
-        ctx.fillText(time.toFixed(1), x, yZeroPos + 5);
+        // على الشاشات الضيقة جداً تُعرض التسميات بالتناوب حتى لا تتداخل (خطوط التدرج كلها باقية).
+        if (CANVAS_WIDTH >= 270 || i % 2 === 0) {
+            ctx.fillText(time.toFixed(1), x, yZeroPos + 5);
+        }
         
         // خطوط التدرج الصغيرة
         ctx.beginPath();
@@ -306,7 +395,7 @@ function drawGraph(ctx, data, color) {
     ctx.strokeStyle = "#666";
     ctx.lineWidth = 1;
     ctx.fillStyle = "#666";
-    ctx.font = "11px Arial";
+    ctx.font = `${FONT_Y_TICK}px Arial`;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     
@@ -370,13 +459,13 @@ function drawMotion() {
     ctxM.stroke();
     
     // تسمية المحاور
-    ctxM.font = "bold 14px Arial";
+    ctxM.font = `bold ${FONT_LABEL}px Arial`;
     ctxM.textAlign = "center";
     ctxM.fillText("الزمن (s)", MARGIN_LEFT + GRAPH_WIDTH / 2, CANVAS_HEIGHT - 10);
-    
+
     ctxM.save();
     ctxM.rotate(-Math.PI / 2);
-    ctxM.fillText("الموضع (m)", - (MARGIN_TOP + GRAPH_HEIGHT / 2), MARGIN_LEFT - 50);
+    ctxM.fillText("الموضع (m)", - (MARGIN_TOP + GRAPH_HEIGHT / 2), Y_LABEL_X);
     ctxM.restore();
     
     if (x.length === 0) return;
@@ -386,14 +475,16 @@ function drawMotion() {
     const scale = GRAPH_WIDTH / (maxX * 1.2); // نترك هامش 20%
     
     // تدرجات محور X (الزمن)
-    ctxM.font = "12px Arial";
+    ctxM.font = `${FONT_TICK}px Arial`;
     ctxM.textAlign = "center";
     ctxM.textBaseline = "top";
-    
+
     for (let i = 0; i <= MAX_POINTS; i++) {
         const px = MARGIN_LEFT + (i * GRAPH_WIDTH / MAX_POINTS);
         const time = i * parseFloat(document.getElementById("deltaT").value);
-        ctxM.fillText(time.toFixed(1), px, MARGIN_TOP + GRAPH_HEIGHT + 5);
+        if (CANVAS_WIDTH >= 270 || i % 2 === 0) {
+            ctxM.fillText(time.toFixed(1), px, MARGIN_TOP + GRAPH_HEIGHT + 5);
+        }
         
         // خطوط التدرج الصغيرة
         ctxM.beginPath();
@@ -404,26 +495,28 @@ function drawMotion() {
     
     // رسم النقاط والمواضع
     ctxM.fillStyle = "red";
-    ctxM.font = "bold 14px Arial";
+    ctxM.font = `bold ${FONT_LABEL}px Arial`;
     ctxM.textAlign = "center";
     ctxM.textBaseline = "bottom";
-    
+
     x.forEach((val, j) => {
         const px = MARGIN_LEFT + (val * scale);
         const py = MARGIN_TOP + GRAPH_HEIGHT / 2;
-        
+        // على الهاتف تُزاح تسميات النقاط الفردية حتى لا تتداخل مع جاراتها.
+        const stagger = CANVAS_WIDTH < 480 && j % 2 === 1;
+
         // رسم النقطة
         ctxM.beginPath();
         ctxM.arc(px, py, 6, 0, Math.PI * 2);
         ctxM.fill();
-        
+
         // تسمية النقطة
-        ctxM.fillText(`M${j}`, px, py - 10);
-        
+        ctxM.fillText(`M${j}`, px, py - (stagger ? 26 : 10));
+
         // إحداثيات النقطة
-        ctxM.font = "12px Arial";
-        ctxM.fillText(`(${val.toFixed(1)}m)`, px, py + 15);
-        ctxM.font = "bold 14px Arial";
+        ctxM.font = `${FONT_TICK}px Arial`;
+        ctxM.fillText(`(${val.toFixed(1)}m)`, px, py + (stagger ? 32 : 15));
+        ctxM.font = `bold ${FONT_LABEL}px Arial`;
     });
 }
 
@@ -519,7 +612,7 @@ function drawDeltaVGraph() {
         ctxDV.fill();
         
         // كتابة قيمة Δv عند النقطة
-        ctxDV.font = "12px Arial";
+        ctxDV.font = `${FONT_TICK}px Arial`;
         ctxDV.textAlign = "center";
         ctxDV.textBaseline = "bottom";
         ctxDV.fillText(dvForDrawing[idx].toFixed(2), px, py - 8);
@@ -529,7 +622,7 @@ function drawDeltaVGraph() {
     ctxDV.strokeStyle = "#666";
     ctxDV.lineWidth = 1;
     ctxDV.fillStyle = "#666";
-    ctxDV.font = "11px Arial";
+    ctxDV.font = `${FONT_Y_TICK}px Arial`;
     ctxDV.textAlign = "right";
     ctxDV.textBaseline = "middle";
     
@@ -551,17 +644,49 @@ function drawDeltaVGraph() {
     ctxDV.fillText("0", MARGIN_LEFT - 8, yZeroPos);
 }
 
+/* ===== إعادة رسم اللوحات الأربع بالبيانات الحالية (تُستخدم أيضاً عند تغيير الحجم) ===== */
+function drawAll() {
+    drawMotion();
+
+    drawGrid(ctxV);
+    drawAxes(ctxV, "الزمن (s)", "السرعة (m/s)");
+    if (v.length >= 2) {
+        drawGraph(ctxV, v, "#2980b9");
+    }
+
+    drawGrid(ctxX);
+    drawAxes(ctxX, "الزمن (s)", "المسافة (m)");
+    if (x.length >= 2) {
+        drawGraph(ctxX, x, "#27ae60");
+    }
+
+    // ننتظر حتى يكون لدينا 3 نقاط على الأقل لتكون هناك قيمة وسطى
+    if (dv.length >= 3) {
+        drawDeltaVGraph();
+    } else {
+        drawGrid(ctxDV);
+        drawAxes(ctxDV, "الزمن (s)", "Δv (m/s)");
+    }
+}
+
 /* ===== التحكم ===== */
 function start() {
     if (interval) return;
-    
+    if (finished) reset();
+
     const dt = parseFloat(document.getElementById("deltaT").value);
     const a = parseFloat(document.getElementById("a").value);
     const v0 = parseFloat(document.getElementById("v0").value);
     const type = document.getElementById("motionType").value;
+
+    if (![dt, a, v0].every(Number.isFinite) || dt <= 0 || a < 0 || v0 < 0) {
+        alert('الرجاء إدخال قيم صحيحة: المجال الزمني أكبر من الصفر، والسرعة الابتدائية والتسارع غير سالبين.');
+        return;
+    }
     
     interval = setInterval(() => {
         if (i > MAX_POINTS) {
+            finished = true;
             pause();
             return;
         }
@@ -581,12 +706,13 @@ function start() {
                 v[i] = v[i - 1] - a * dt;
                 if (v[i] <= 0) {
                     v[i] = 0;
+                    finished = true;
                     pause();
                 }
             }
             
-            // حساب الموضع
-            x[i] = x[i - 1] + v[i - 1] * dt;
+            // حساب الموضع: متوسط السرعتين (دقيق للحركة المتغيرة بانتظام)
+            x[i] = x[i - 1] + (v[i - 1] + v[i]) / 2 * dt;
         }
         
         // حساب ∆v بعد أن يكون لدينا نقاط كافية
@@ -594,34 +720,12 @@ function start() {
             calculateDeltaV();
         }
         
-        // تحديث الرسومات
-        drawMotion();
+        // تحديث الرسومات والجدول
+        drawAll();
         updateTable();
-        
-        // رسم بيان السرعة
-        drawGrid(ctxV);
-        drawAxes(ctxV, "الزمن (s)", "السرعة (m/s)");
-        if (v.length >= 2) {
-            drawGraph(ctxV, v, "#2980b9");
-        }
-        
-        // رسم بيان المسافة
-        drawGrid(ctxX);
-        drawAxes(ctxX, "الزمن (s)", "المسافة (m)");
-        if (x.length >= 2) {
-            drawGraph(ctxX, x, "#27ae60");
-        }
-        
-        // رسم بيان تغير السرعة
-        // ننتظر حتى يكون لدينا 3 نقاط على الأقل لتكون هناك قيمة وسطى
-        if (dv.length >= 3) {
-            drawDeltaVGraph();
-        } else {
-            drawGrid(ctxDV);
-            drawAxes(ctxDV, "الزمن (s)", "Δv (m/s)");
-        }
-        
+
         i++;
+        if (i > MAX_POINTS) { finished = true; pause(); }
     }, 1000);
 }
 
@@ -632,36 +736,28 @@ function pause() {
 
 function reset() {
     pause();
+    finished = false;
     i = 0;
     t = [];
     x = [];
     v = [];
     dv = [];
     
-    drawMotion(); // لرسم محاور تمثيل المواضع
-    drawGrid(ctxV);
-    drawAxes(ctxV, "الزمن (s)", "السرعة (m/s)");
-    drawGrid(ctxX);
-    drawAxes(ctxX, "الزمن (s)", "المسافة (m)");
-    drawGrid(ctxDV);
-    drawAxes(ctxDV, "الزمن (s)", "Δv (m/s)");
-    
+    drawAll();
+
     document.getElementById("dataBody").innerHTML = "";
 }
 
 /* ===== تهيئة أولية ===== */
-window.onload = function() {
-    drawMotion(); // لرسم محاور تمثيل المواضع
-    drawGrid(ctxV);
-    drawAxes(ctxV, "الزمن (s)", "السرعة (m/s)");
-    drawGrid(ctxX);
-    drawAxes(ctxX, "الزمن (s)", "المسافة (m)");
-    drawGrid(ctxDV);
-    drawAxes(ctxDV, "الزمن (s)", "Δv (m/s)");
-};
+function initCanvases() {
+    resizeCanvases(false);
+    drawAll();
+}
+window.addEventListener("load", initCanvases);
+initCanvases();
 </script>
 
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:16px 12px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

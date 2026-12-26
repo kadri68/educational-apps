@@ -250,10 +250,46 @@
       }
     }
   </style>
+<style id="kadri-responsive">
+html,body{overflow-x:hidden;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,canvas,svg{max-width:100%;height:auto}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea,button{max-width:100%;box-sizing:border-box}
+button{white-space:normal;overflow-wrap:break-word}
+pre{max-width:100%;overflow-x:auto}
+.container,.app-container,.main-container,.wrapper,main,section,article,header,footer,nav{max-width:100%}
+[class*="card"]{max-width:100%;overflow-wrap:break-word}
+@media (max-width:640px){
+  body{line-height:1.7}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  h2{font-size:1.3rem;line-height:1.4}
+  button,input,select,textarea{font-size:16px;min-height:40px}
+  table{font-size:14px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
+}
+@media (min-width:641px) and (max-width:1024px){
+  body{line-height:1.7}
+  h1{font-size:1.9rem;line-height:1.4;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  table{font-size:15px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
+}
+@media (min-width:1025px){
+  body{line-height:1.7}
+  h1{font-size:2.1rem;line-height:1.35;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  .container,.app-container,.main-container{max-width:100%}
+}
+</style>
 </head>
 <body>
 
-<header>💻 Windows Shortcuts Pro</header>
+<header><h1 style="margin:0;font-size:inherit">💻 اختصارات لوحة مفاتيح ويندوز</h1></header>
 
 <div class="container">
   <div class="controls">

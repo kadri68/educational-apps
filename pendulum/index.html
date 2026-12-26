@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النواس البسيط والاهتزازات الميكانيكية</title>
+<style>
+:root{
+  --primary:#667eea; --primary2:#764ba2; --teal:#0b7a75; --orange:#e67e22;
+  --green:#1e9e57; --red:#d64545; --dark:#22304a; --light:#f8f9fa;
+  --border:#d9e1ee; --radius:14px; --shadow:0 5px 16px rgba(20,40,80,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:17px}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:linear-gradient(135deg,#f4f7fb 0%,#e7edf6 100%);
+  color:var(--dark); direction:rtl; line-height:1.7;
+  display:flex; flex-direction:column; min-height:100vh;
+}
+.header{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary2) 100%);
+  color:#fff; padding:22px 16px; text-align:center; box-shadow:var(--shadow);
+}
+.header h1{font-size:2rem;line-height:1.4;margin-bottom:6px}
+.header p{font-size:1.05rem;opacity:.95}
+.container{max-width:1080px;width:100%;margin:20px auto;padding:0 16px;flex:1 0 auto}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.card h2{font-size:1.35rem;margin-bottom:14px;color:#3b4a8f}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.field{background:var(--light);border:1px solid var(--border);border-radius:12px;padding:14px}
+.field label{display:block;font-weight:bold;font-size:1.05rem;margin-bottom:8px}
+.field .row{display:flex;align-items:center;gap:8px}
+.field input[type=number],.field select{
+  width:110px;padding:9px 10px;font-size:1.1rem;border:2px solid #b9c6e4;
+  border-radius:9px;background:#fff;color:var(--dark);text-align:center;direction:ltr}
+.field select{width:100%;direction:rtl;text-align:right;margin-bottom:8px}
+.field input[type=range]{flex:1;accent-color:var(--primary);height:34px;min-width:0}
+.unit{font-weight:bold;color:#5a6b8c;direction:ltr;unicode-bidi:embed}
+.hint{font-size:.92rem;color:#5a6b8c;margin-top:6px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{flex:1 1 150px;border:none;border-radius:11px;padding:14px 18px;cursor:pointer;
+  font-family:inherit;font-size:1.15rem;font-weight:bold;color:#fff;min-height:54px;
+  box-shadow:0 4px 10px rgba(20,40,80,.18);transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.08)} .btn:active{transform:scale(.98)}
+.btn-play{background:linear-gradient(135deg,#1e9e57,#14804a)}
+.btn-pause{background:linear-gradient(135deg,#e67e22,#c95f0e)}
+.btn-reset{background:linear-gradient(135deg,#667eea,#4a5fc9)}
+.btn-mass{background:linear-gradient(135deg,#0b7a75,#08635f)}
+#alert{display:none;background:#fdecec;border:2px solid var(--red);color:#8f1d1d;
+  border-radius:11px;padding:12px 16px;font-weight:bold;font-size:1.05rem;margin-top:16px}
+#alert.show{display:block}
+#warn{display:none;background:#fff6e0;border:2px solid #e0a800;color:#7a5b00;
+  border-radius:11px;padding:10px 16px;font-weight:bold;margin-top:12px}
+#warn.show{display:block}
+canvas{display:block;width:100%;height:auto;background:linear-gradient(180deg,#fdfefe,#eef4fb);
+  border:1px solid var(--border);border-radius:12px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px}
+.result{border-radius:12px;padding:14px 10px;text-align:center;color:#fff;
+  box-shadow:0 4px 10px rgba(20,40,80,.16)}
+.result .name{font-size:1rem;font-weight:bold;opacity:.95}
+.result .value{font-size:1.65rem;font-weight:bold;direction:ltr;unicode-bidi:embed;line-height:1.35}
+.result .unit2{font-size:.95rem;direction:ltr;unicode-bidi:embed}
+.r-t{background:linear-gradient(135deg,#667eea,#764ba2)}
+.r-f{background:linear-gradient(135deg,#0b7a75,#0a5c58)}
+.r-w{background:linear-gradient(135deg,#e67e22,#c95f0e)}
+.r-v{background:linear-gradient(135deg,#1e9e57,#14804a)}
+.r-e{background:linear-gradient(135deg,#c94f7c,#a83a63)}
+.r-now{background:linear-gradient(135deg,#3b4a8f,#22304a)}
+.formula{background:#eef2fd;border:2px dashed #93a7e8;border-radius:12px;
+  padding:14px 18px;text-align:center;font-size:1.3rem;font-weight:bold;margin:12px 0}
+.ltr{direction:ltr;unicode-bidi:embed}
+.note{background:#eaf7f0;border-right:6px solid var(--green);border-radius:10px;
+  padding:14px 18px;font-size:1.08rem;margin-top:12px}
+.note b{color:#0f6b3a}
+#massMsg{display:none;background:#e6f4f3;border:2px solid var(--teal);color:#07514d;
+  border-radius:11px;padding:12px 16px;font-weight:bold;font-size:1.05rem;margin-top:14px}
+#massMsg.show{display:block}
+.graph-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.graph-head select{padding:10px 12px;font-size:1.08rem;font-family:inherit;font-weight:bold;
+  border:2px solid #b9c6e4;border-radius:9px;background:#fff;color:var(--dark)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-weight:bold;margin:10px 2px 4px}
+.legend span::before{content:"";display:inline-block;width:26px;height:5px;border-radius:3px;
+  margin-inline-end:7px;vertical-align:middle;background:var(--c)}
+ul.learn{padding-inline-start:24px;font-size:1.08rem}
+ul.learn li{margin-bottom:8px}
+/* kadri-responsive: phone / tablet / desktop, same pattern as sibling apps */
+html,body{overflow-x:hidden;max-width:100%}
+img,video,iframe,canvas,svg{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;box-sizing:border-box}
+button{white-space:normal;overflow-wrap:break-word}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+@media (max-width:640px){
+  html{font-size:16px}
+  .header h1{font-size:1.5rem}
+  .card{padding:15px 12px}
+  .container{padding:0 10px;margin:14px auto}
+  .btn{flex:1 1 100%;font-size:1.1rem}
+  .result .value{font-size:1.4rem}
+  .formula{font-size:1.1rem}
+  #kadri-backbar{font-size:14px!important;justify-content:center!important;text-align:center}
+  #kadri-footer{font-size:14px!important}
+}
+@media (min-width:641px) and (max-width:1024px){
+  .header h1{font-size:1.8rem}
+  .container{padding:0 14px}
+}
+@media (min-width:1025px){
+  .header h1{font-size:2.1rem}
+}
+</style>
+</head>
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center;flex:1 1 auto">النواس البسيط والاهتزازات الميكانيكية</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">🔍 بحث</a></div>
+
+<header class="header">
+  <h1>🕰️ النواس البسيط والاهتزازات الميكانيكية</h1>
+  <p>غيّر طول الخيط والكتلة والجاذبية وزاوية الانطلاق، ولاحظ كيف يتغيّر الدور والتواتر والطاقة</p>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>⚙️ ضبط التجربة</h2>
+    <div class="controls">
+      <div class="field">
+        <label for="lenNum">طول الخيط <span class="ltr">L</span></label>
+        <div class="row">
+          <input type="range" id="lenRange" min="0.1" max="3" step="0.01" value="1">
+          <input type="number" id="lenNum" min="0.05" max="10" step="0.01" value="1">
+          <span class="unit">m</span>
+        </div>
+        <div class="hint">كلما زاد الطول زاد الدور وبطؤت الاهتزازات.</div>
+      </div>
+
+      <div class="field">
+        <label for="massNum">كتلة الجسم <span class="ltr">m</span></label>
+        <div class="row">
+          <input type="range" id="massRange" min="0.05" max="5" step="0.01" value="0.5">
+          <input type="number" id="massNum" min="0.01" max="100" step="0.01" value="0.5">
+          <span class="unit">kg</span>
+        </div>
+        <div class="hint">جرّب تغييرها: هل يتغيّر الدور؟</div>
+      </div>
+
+      <div class="field">
+        <label for="gravSel">تسارع الجاذبية <span class="ltr">g</span></label>
+        <select id="gravSel">
+          <option value="9.81" selected>🌍 الأرض</option>
+          <option value="1.62">🌕 القمر</option>
+          <option value="3.71">🔴 المريخ</option>
+          <option value="custom">✏️ قيمة مخصصة</option>
+        </select>
+        <div class="row">
+          <input type="number" id="gravNum" min="0.1" max="50" step="0.01" value="9.81">
+          <span class="unit">m/s²</span>
+        </div>
+        <div class="hint">على القمر الجاذبية أضعف، فيطول الدور.</div>
+      </div>
+
+      <div class="field">
+        <label for="angNum">زاوية الانطلاق <span class="ltr">θ<sub>m</sub></span> (سعة الاهتزاز)</label>
+        <div class="row">
+          <input type="range" id="angRange" min="1" max="60" step="1" value="20">
+          <input type="number" id="angNum" min="1" max="80" step="1" value="20">
+          <span class="unit">°</span>
+        </div>
+        <div class="hint">يُحرَّر النواس من السكون عند هذه الزاوية.</div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-play" id="playBtn">▶️ تشغيل</button>
+      <button class="btn btn-reset" id="resetBtn">↺ إعادة من البداية</button>
+      <button class="btn btn-mass" id="doubleMassBtn">⚖️ جرّب: ضاعِف الكتلة</button>
+    </div>
+
+    <div id="alert" role="alert"></div>
+    <div id="warn"></div>
+    <div id="massMsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>👀 مشاهدة التأرجح</h2>
+    <canvas id="scene" width="960" height="540"></canvas>
+  </section>
+
+  <section class="card">
+    <h2>📋 النتائج</h2>
+    <div class="results">
+      <div class="result r-t"><div class="name">الدور الذاتي T₀</div><div class="value" id="outT">—</div><div class="unit2">s</div></div>
+      <div class="result r-f"><div class="name">التواتر f</div><div class="value" id="outF">—</div><div class="unit2">Hz</div></div>
+      <div class="result r-w"><div class="name">النبض الذاتي ω₀</div><div class="value" id="outW">—</div><div class="unit2">rad/s</div></div>
+      <div class="result r-v"><div class="name">السرعة القصوى v<sub>max</sub></div><div class="value" id="outV">—</div><div class="unit2">m/s</div></div>
+      <div class="result r-e"><div class="name">الطاقة الميكانيكية E<sub>m</sub></div><div class="value" id="outE">—</div><div class="unit2">J</div></div>
+      <div class="result r-now"><div class="name">الآن: الزمن t / الزاوية θ</div><div class="value" id="outNow">—</div><div class="unit2">s / °</div></div>
+    </div>
+    <div class="formula"><span class="ltr">T₀ = 2π·√(L / g)</span> &nbsp;،&nbsp; <span class="ltr">f = 1 / T₀</span> &nbsp;،&nbsp; <span class="ltr">ω₀ = √(g / L)</span></div>
+    <div class="formula"><span class="ltr">θ(t) = θ<sub>m</sub>·cos(ω₀·t)</span> &nbsp;،&nbsp; <span class="ltr">E<sub>m</sub> = ½·m·g·L·θ<sub>m</sub>²</span></div>
+    <div class="note">
+      💡 <b>الملاحظة التعليمية:</b> الدور الذاتي <span class="ltr">T₀ = 2π√(L/g)</span> يتعلّق بـ<b>طول الخيط L</b> وبـ<b>الجاذبية g</b> فقط،
+      و<b>لا يتعلّق بكتلة الجسم m</b> ولا بسعة الاهتزاز (في الاهتزازات الصغيرة).
+      جرّب زر «ضاعِف الكتلة» أو حرّك منزلق الكتلة: ستتغيّر الطاقة الميكانيكية وحجم الكرة، لكن الدور يبقى ثابتاً تماماً.
+      أما مضاعفة الطول فتضرب الدور في <span class="ltr">√2 ≈ 1.41</span>، والانتقال إلى القمر يطيل الدور لأن <span class="ltr">g</span> أصغر.
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="graph-head">
+      <h2 style="margin:0">📈 الرسم البياني مع الزمن</h2>
+      <select id="graphSel" aria-label="اختيار المنحنى">
+        <option value="theta" selected>الاستطالة الزاوية θ(t)</option>
+        <option value="omega">السرعة الزاوية θ′(t)</option>
+        <option value="energy">الطاقات: الحركية والكامنة والميكانيكية</option>
+      </select>
+    </div>
+    <div class="legend" id="legend"></div>
+    <canvas id="graph" width="960" height="400"></canvas>
+    <div class="hint">يُرسَم المنحنى على مدى دورين كاملين، والنقطة المتحركة تتبع لحظة التأرجح الحالية.</div>
+  </section>
+
+  <section class="card">
+    <h2>🎓 ماذا نتعلم من هذه التجربة؟</h2>
+    <ul class="learn">
+      <li>النواس البسيط: جسم صغير الكتلة <span class="ltr">m</span> معلّق بخيط طوله <span class="ltr">L</span> مهمل الكتلة وغير قابل للامتداد.</li>
+      <li>في الاهتزازات الصغيرة (زاوية أقل من نحو <span class="ltr">20°</span>) تكون الحركة جيبية: <span class="ltr">θ(t) = θ<sub>m</sub>·cos(ω₀t)</span> عند التحرير من السكون.</li>
+      <li>عند موضع التوازن تكون السرعة قصوى والطاقة الكامنة دنيا، وعند الطرفين تنعدم السرعة وتكون الطاقة الكامنة قصوى، ومجموعهما <span class="ltr">E<sub>m</sub></span> ثابت (إهمال الاحتكاك).</li>
+      <li>الكتلة تؤثر في الطاقة (<span class="ltr">E<sub>m</sub> ∝ m</span>) ولا تؤثر في الدور؛ لهذا لا يصلح تغيير الكتلة لضبط ساعة بندول، بل يُضبط بطول الخيط.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:14px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+
+<script>
+'use strict';
+/* ===== Pure physics (also extractable for tests) ===== */
+function pendulumCompute(L, m, g, thetaDeg) {
+  var thetaM = thetaDeg * Math.PI / 180;          // rad
+  var omega0 = Math.sqrt(g / L);                  // rad/s
+  var T = 2 * Math.PI / omega0;                   // = 2π√(L/g), independent of m
+  return {
+    L: L, m: m, g: g, thetaDeg: thetaDeg, thetaM: thetaM,
+    omega0: omega0, T: T, f: 1 / T,
+    vmax: L * thetaM * omega0,                    // m/s at equilibrium
+    Em: 0.5 * m * g * L * thetaM * thetaM         // J, small-angle
+  };
+}
+function pendulumValidate(L, m, g, thetaDeg) {
+  if (!isFinite(L) || L <= 0) return 'طول الخيط L يجب أن يكون عدداً موجباً أكبر من الصفر.';
+  if (L > 10) return 'طول الخيط L كبير جداً: القيمة القصوى المقبولة هي 10 m.';
+  if (!isFinite(m) || m <= 0) return 'الكتلة m يجب أن تكون عدداً موجباً أكبر من الصفر.';
+  if (m > 100) return 'الكتلة m كبيرة جداً: القيمة القصوى المقبولة هي 100 kg.';
+  if (!isFinite(g) || g <= 0) return 'تسارع الجاذبية g يجب أن يكون عدداً موجباً أكبر من الصفر.';
+  if (g > 50) return 'تسارع الجاذبية g كبير جداً: القيمة القصوى المقبولة هي 50 m/s².';
+  if (!isFinite(thetaDeg) || thetaDeg <= 0) return 'زاوية الانطلاق يجب أن تكون أكبر من الصفر حتى يتأرجح النواس.';
+  if (thetaDeg > 80) return 'زاوية الانطلاق كبيرة جداً: القيمة القصوى المقبولة هي 80°.';
+  return '';
+}
+if (typeof window !== 'undefined') {
+  window.PendulumCalc = { compute: pendulumCompute, validate: pendulumValidate };
+}
+
+/* ===== UI ===== */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lenRange = $('lenRange'), lenNum = $('lenNum'),
+      massRange = $('massRange'), massNum = $('massNum'),
+      gravSel = $('gravSel'), gravNum = $('gravNum'),
+      angRange = $('angRange'), angNum = $('angNum'),
+      playBtn = $('playBtn'), alertBox = $('alert'), warnBox = $('warn'),
+      massMsg = $('massMsg'), graphSel = $('graphSel'), legend = $('legend');
+  var scene = $('scene'), graph = $('graph');
+  var sctx = scene.getContext('2d'), gctx = graph.getContext('2d');
+
+  var state = pendulumCompute(1, 0.5, 9.81, 20); // last valid parameters
+  var simT = 0, playing = false, lastStamp = null;
+
+  function fmt(x, digits) {
+    if (!isFinite(x)) return '—';
+    return x.toFixed(digits === undefined ? 3 : digits);
+  }
+
+  function readInputs() {
+    return {
+      L: parseFloat(lenNum.value), m: parseFloat(massNum.value),
+      g: parseFloat(gravNum.value), thetaDeg: parseFloat(angNum.value)
+    };
+  }
+
+  function refresh(keepTime) {
+    var v = readInputs();
+    var err = pendulumValidate(v.L, v.m, v.g, v.thetaDeg);
+    if (err) {
+      alertBox.textContent = '⚠️ تنبيه: ' + err + ' بقيت التجربة على آخر قيم صحيحة.';
+      alertBox.className = 'show';
+      draw(); return false;
+    }
+    alertBox.className = ''; alertBox.textContent = '';
+    state = pendulumCompute(v.L, v.m, v.g, v.thetaDeg);
+    if (!keepTime) simT = 0;
+    if (v.thetaDeg > 30) {
+      warnBox.textContent = 'ℹ️ ملاحظة: الزاوية أكبر من 30°، وتقريب الاهتزازات الصغيرة '
+        + '(الدور T₀ = 2π√(L/g)) يصبح أقل دقة؛ الدور الحقيقي أطول قليلاً.';
+      warnBox.className = 'show';
+    } else { warnBox.className = ''; warnBox.textContent = ''; }
+    $('outT').textContent = fmt(state.T, 3);
+    $('outF').textContent = fmt(state.f, 3);
+    $('outW').textContent = fmt(state.omega0, 3);
+    $('outV').textContent = fmt(state.vmax, 3);
+    $('outE').textContent = fmt(state.Em, 4);
+    draw();
+    return true;
+  }
+
+  function thetaAt(t) { return state.thetaM * Math.cos(state.omega0 * t); }
+  function omegaAt(t) { return -state.thetaM * state.omega0 * Math.sin(state.omega0 * t); }
+
+  /* ----- pendulum scene ----- */
+  function drawScene() {
+    var W = scene.width, H = scene.height;
+    sctx.clearRect(0, 0, W, H);
+    var px = W / 2, py = 70;
+    // string length on screen grows with L (sqrt scale keeps 0.1..3 m readable)
+    var pix = 150 + 190 * Math.sqrt(state.L / 3);
+    pix = Math.min(pix, H - py - 70);
+    var th = thetaAt(simT);
+    var bx = px + pix * Math.sin(th), by = py + pix * Math.cos(th);
+    var r = 16 + 26 * Math.cbrt(state.m / 5);      // bob size grows with mass
+    r = Math.max(14, Math.min(r, 46));
+
+    // ceiling
+    sctx.fillStyle = '#3b4a8f';
+    sctx.fillRect(px - 190, py - 26, 380, 16);
+    sctx.strokeStyle = '#93a7e8'; sctx.lineWidth = 3;
+    for (var i = -8; i <= 8; i++) {
+      sctx.beginPath();
+      sctx.moveTo(px + i * 22, py - 26); sctx.lineTo(px + i * 22 - 12, py - 44);
+      sctx.stroke();
+    }
+    // swing arc (path of the bob)
+    sctx.strokeStyle = 'rgba(102,126,234,.35)'; sctx.lineWidth = 3; sctx.setLineDash([8, 8]);
+    sctx.beginPath();
+    sctx.arc(px, py, pix, Math.PI / 2 - state.thetaM, Math.PI / 2 + state.thetaM);
+    sctx.stroke(); sctx.setLineDash([]);
+    // equilibrium line
+    sctx.strokeStyle = 'rgba(90,107,140,.55)'; sctx.lineWidth = 2; sctx.setLineDash([6, 7]);
+    sctx.beginPath(); sctx.moveTo(px, py); sctx.lineTo(px, py + pix + r + 26); sctx.stroke();
+    sctx.setLineDash([]);
+    // angle arc + label
+    sctx.strokeStyle = '#e67e22'; sctx.lineWidth = 4;
+    sctx.beginPath();
+    if (th >= 0) sctx.arc(px, py, 86, Math.PI / 2, Math.PI / 2 + th, false);
+    else sctx.arc(px, py, 86, Math.PI / 2 + th, Math.PI / 2, false);
+    sctx.stroke();
+    sctx.fillStyle = '#c95f0e'; sctx.font = 'bold 26px Tahoma, Arial'; sctx.textAlign = 'center';
+    var mid = Math.PI / 2 + th / 2;
+    sctx.fillText('θ = ' + fmt(th * 180 / Math.PI, 1) + '°',
+      px + 140 * Math.cos(mid), py + 140 * Math.sin(mid) + 8);
+    // string
+    sctx.strokeStyle = '#22304a'; sctx.lineWidth = 4;
+    sctx.beginPath(); sctx.moveTo(px, py); sctx.lineTo(bx, by); sctx.stroke();
+    // length label
+    sctx.fillStyle = '#3b4a8f'; sctx.font = 'bold 25px Tahoma, Arial';
+    sctx.fillText('L = ' + fmt(state.L, 2) + ' m',
+      (px + bx) / 2 + (th >= 0 ? 78 : -78), (py + by) / 2);
+    // pivot
+    sctx.fillStyle = '#22304a';
+    sctx.beginPath(); sctx.arc(px, py, 9, 0, 2 * Math.PI); sctx.fill();
+    // bob
+    var grad = sctx.createRadialGradient(bx - r / 3, by - r / 3, r / 5, bx, by, r);
+    grad.addColorStop(0, '#ffd97a'); grad.addColorStop(1, '#e67e22');
+    sctx.fillStyle = grad;
+    sctx.beginPath(); sctx.arc(bx, by, r, 0, 2 * Math.PI); sctx.fill();
+    sctx.strokeStyle = '#a8540a'; sctx.lineWidth = 3; sctx.stroke();
+    sctx.fillStyle = '#5c3203'; sctx.font = 'bold ' + Math.max(17, r * 0.62) + 'px Tahoma, Arial';
+    sctx.fillText('m', bx, by + r * 0.22);
+    sctx.fillStyle = '#22304a'; sctx.font = 'bold 24px Tahoma, Arial';
+    sctx.fillText('m = ' + fmt(state.m, 2) + ' kg', bx, by + r + 34);
+    // time / period banner
+    sctx.textAlign = 'left'; sctx.fillStyle = '#0b4a6f'; sctx.font = 'bold 26px Tahoma, Arial';
+    sctx.fillText('t = ' + fmt(simT, 2) + ' s', 26, 44);
+    sctx.textAlign = 'right';
+    sctx.fillText('T₀ = ' + fmt(state.T, 3) + ' s', W - 26, 44);
+    sctx.textAlign = 'center';
+    $('outNow').textContent = fmt(simT, 2) + ' / ' + fmt(th * 180 / Math.PI, 1);
+  }
+
+  /* ----- graph ----- */
+  var SERIES = {
+    theta:  { unit: 'θ (°)',      items: [{ label: 'الاستطالة الزاوية θ(t)', color: '#667eea',
+              fn: function (t) { return thetaAt(t) * 180 / Math.PI; } }] },
+    omega:  { unit: "θ′ (rad/s)", items: [{ label: 'السرعة الزاوية θ′(t)', color: '#e67e22',
+              fn: function (t) { return omegaAt(t); } }] },
+    energy: { unit: 'E (J)', items: [
+              { label: 'الطاقة الحركية Ec', color: '#1e9e57',
+                fn: function (t) { var w = omegaAt(t); return 0.5 * state.m * state.L * state.L * w * w; } },
+              { label: 'الطاقة الكامنة Ep', color: '#c94f7c',
+                fn: function (t) { var a = thetaAt(t); return 0.5 * state.m * state.g * state.L * a * a; } },
+              { label: 'الطاقة الميكانيكية Em', color: '#3b4a8f',
+                fn: function () { return state.Em; } } ] }
+  };
+
+  function drawGraph() {
+    var W = graph.width, H = graph.height;
+    var padL = 92, padR = 30, padT = 34, padB = 58;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var spec = SERIES[graphSel.value] || SERIES.theta;
+    var tMax = 2 * state.T, N = 260, yMax = 0, i, j, t, y;
+    for (j = 0; j < spec.items.length; j++)
+      for (i = 0; i <= N; i++) {
+        y = Math.abs(spec.items[j].fn(tMax * i / N));
+        if (isFinite(y) && y > yMax) yMax = y;
+      }
+    if (!(yMax > 0)) yMax = 1;
+    yMax *= 1.15;
+    var yMin = graphSel.value === 'energy' ? 0 : -yMax;
+    function X(tt) { return padL + iw * tt / tMax; }
+    function Y(vv) { return padT + ih * (yMax - vv) / (yMax - yMin); }
+
+    gctx.clearRect(0, 0, W, H);
+    // grid + y labels
+    gctx.font = '20px Tahoma, Arial'; gctx.textAlign = 'right';
+    for (i = 0; i <= 4; i++) {
+      var v = yMin + (yMax - yMin) * i / 4, yy = Y(v);
+      gctx.strokeStyle = Math.abs(v) < 1e-12 ? '#8fa3c8' : '#e1e9f5';
+      gctx.lineWidth = Math.abs(v) < 1e-12 ? 2 : 1;
+      gctx.beginPath(); gctx.moveTo(padL, yy); gctx.lineTo(padL + iw, yy); gctx.stroke();
+      gctx.fillStyle = '#5a6b8c';
+      gctx.fillText(fmt(v, Math.abs(v) < 1 && v !== 0 ? 3 : 2), padL - 10, yy + 7);
+    }
+    // x labels every half period
+    gctx.textAlign = 'center';
+    for (i = 0; i <= 4; i++) {
+      t = tMax * i / 4;
+      gctx.strokeStyle = '#e1e9f5'; gctx.lineWidth = 1;
+      gctx.beginPath(); gctx.moveTo(X(t), padT); gctx.lineTo(X(t), padT + ih); gctx.stroke();
+      gctx.fillStyle = '#5a6b8c';
+      gctx.fillText(fmt(t, 2), X(t), padT + ih + 30);
+    }
+    gctx.fillStyle = '#22304a'; gctx.font = 'bold 22px Tahoma, Arial';
+    gctx.textAlign = 'left'; gctx.fillText(spec.unit, 14, 26);
+    gctx.textAlign = 'right'; gctx.fillText('t (s)', W - 16, H - 12);
+    // curves
+    for (j = 0; j < spec.items.length; j++) {
+      gctx.strokeStyle = spec.items[j].color; gctx.lineWidth = 4; gctx.beginPath();
+      for (i = 0; i <= N; i++) {
+        t = tMax * i / N; y = spec.items[j].fn(t);
+        if (!isFinite(y)) continue;
+        if (i === 0) gctx.moveTo(X(t), Y(y)); else gctx.lineTo(X(t), Y(y));
+      }
+      gctx.stroke();
+    }
+    // moving point(s) at current sim time (wrapped into the 2-period window)
+    var tc = ((simT % tMax) + tMax) % tMax;
+    gctx.strokeStyle = 'rgba(34,48,74,.35)'; gctx.lineWidth = 2; gctx.setLineDash([6, 6]);
+    gctx.beginPath(); gctx.moveTo(X(tc), padT); gctx.lineTo(X(tc), padT + ih); gctx.stroke();
+    gctx.setLineDash([]);
+    for (j = 0; j < spec.items.length; j++) {
+      y = spec.items[j].fn(tc);
+      if (!isFinite(y)) continue;
+      gctx.fillStyle = spec.items[j].color;
+      gctx.beginPath(); gctx.arc(X(tc), Y(y), 9, 0, 2 * Math.PI); gctx.fill();
+      gctx.strokeStyle = '#fff'; gctx.lineWidth = 3; gctx.stroke();
+    }
+    // legend (HTML, Arabic labels)
+    var html = '';
+    for (j = 0; j < spec.items.length; j++)
+      html += '<span style="--c:' + spec.items[j].color + '">' + spec.items[j].label + '</span>';
+    if (legend.innerHTML !== html) legend.innerHTML = html;
+  }
+
+  function draw() { drawScene(); drawGraph(); }
+
+  /* ----- animation loop ----- */
+  function frame(stamp) {
+    if (!playing) { lastStamp = null; return; }
+    if (lastStamp !== null) {
+      var dt = Math.min((stamp - lastStamp) / 1000, 0.05); // cap tab-switch jumps
+      if (isFinite(dt) && dt > 0) simT += dt;
+    }
+    lastStamp = stamp;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? '⏸️ إيقاف مؤقت' : '▶️ تشغيل';
+    playBtn.className = 'btn ' + (on ? 'btn-pause' : 'btn-play');
+    if (on) requestAnimationFrame(frame);
+  }
+  playBtn.addEventListener('click', function () { setPlaying(!playing); });
+  $('resetBtn').addEventListener('click', function () {
+    setPlaying(false); simT = 0; massMsg.className = ''; refresh(false);
+  });
+  $('doubleMassBtn').addEventListener('click', function () {
+    var before = state;
+    var newM = Math.round(before.m * 2 * 100) / 100;
+    if (newM > 100) {
+      alertBox.textContent = '⚠️ تنبيه: لا يمكن مضاعفة الكتلة أكثر، فقد بلغت الحد الأقصى المقبول 100 kg.';
+      alertBox.className = 'show'; return;
+    }
+    massNum.value = newM;
+    if (newM <= 5) massRange.value = newM;
+    if (refresh(true)) {
+      massMsg.textContent = '⚖️ ضاعفنا الكتلة من ' + fmt(before.m, 2) + ' kg إلى ' + fmt(state.m, 2)
+        + ' kg: الدور قبل = ' + fmt(before.T, 3) + ' s وبعد = ' + fmt(state.T, 3)
+        + ' s — لم يتغيّر إطلاقاً! الذي تغيّر هو الطاقة الميكانيكية فقط (من '
+        + fmt(before.Em, 4) + ' J إلى ' + fmt(state.Em, 4) + ' J).';
+      massMsg.className = 'show';
+    }
+  });
+
+  /* ----- input wiring ----- */
+  function pair(range, num) {
+    range.addEventListener('input', function () { num.value = range.value; refresh(true); });
+    num.addEventListener('input', function () {
+      var v = parseFloat(num.value);
+      if (isFinite(v)) range.value = Math.max(parseFloat(range.min),
+        Math.min(parseFloat(range.max), v));
+      refresh(true);
+    });
+  }
+  pair(lenRange, lenNum); pair(massRange, massNum); pair(angRange, angNum);
+  gravSel.addEventListener('change', function () {
+    if (gravSel.value !== 'custom') { gravNum.value = gravSel.value; refresh(true); }
+    else gravNum.focus();
+  });
+  gravNum.addEventListener('input', function () {
+    var match = false, i;
+    for (i = 0; i < gravSel.options.length; i++)
+      if (gravSel.options[i].value === gravNum.value) { gravSel.value = gravNum.value; match = true; }
+    if (!match) gravSel.value = 'custom';
+    refresh(true);
+  });
+  graphSel.addEventListener('change', drawGraph);
+
+  refresh(false);
+})();
+</script>
+</body>
+</html>

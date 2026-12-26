@@ -344,7 +344,6 @@
             color: var(--color-text);
         }
 
-        /* زر معلومات المطور */
         .developer-btn {
             width: 100%;
             margin-top: var(--space-16);
@@ -358,7 +357,6 @@
             background-color: rgba(var(--color-brown-600-rgb), 0.2);
         }
 
-        /* نافذة معلومات المطور */
         .modal {
             display: none;
             position: fixed;
@@ -463,9 +461,52 @@
             }
         }
     </style>
+<style id="kadri-responsive">
+/* Kadri responsive: phone / tablet / desktop */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+canvas,svg{height:auto}
+input,select,textarea,button{max-width:100%}
+pre,code{max-width:100%;overflow-x:auto}
+/* desktop over 1024px */
+@media (min-width:1025px){
+  body{overflow-x:hidden}
+  main,.container,.wrap,.wrapper{max-width:100%}
+}
+/* tablet 641px-1024px */
+@media (min-width:641px) and (max-width:1024px){
+  body{overflow-x:hidden;font-size:16px}
+  main,.container,.wrap,.wrapper,[class*="container"],[class*="grid"]{max-width:100%}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+}
+/* phone up to 640px */
+@media (max-width:640px){
+  body{overflow-x:hidden;font-size:16px;line-height:1.6}
+  main,.container,.wrap,.wrapper,[class*="container"]{max-width:100%}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  button,a{overflow-wrap:break-word}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+body>.container,body>.main-container{margin-block:auto}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,600px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center">الكشف عن الشوارد والمركبات</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:8px">🔍 بحث</a></div>
 
     <!-- الحاوية الرئيسية للتطبيق -->
     <div class="container">
@@ -490,30 +531,12 @@
             <button type="submit">🔍 إظهار الكاشف</button>
         </form>
 
-        <!-- زر معلومات المطور -->
-        <button id="developerBtn" class="developer-btn" type="button">👨‍🏫 معلومات المطور</button>
-
         <!-- منطقة عرض النتائج -->
         <div id="resultContainer" class="result-container">
             <!-- سيتم ملء النتائج هنا بواسطة JavaScript -->
         </div>
     </div>
-
-    <!-- نافذة معلومات المطور -->
-    <div id="developerModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" id="closeModal">&times;</span>
-            <h2>👨‍🏫 معلومات المطور</h2>
-            <div class="developer-info">
-                <p><strong>الاسم:</strong> الأستاذ محمد قادري</p>
-                <p><strong>التخصص:</strong> أستاذ مادة الفيزياء</p>
-                <p><strong>المؤسسة:</strong> ثانوية محمد الأخضر فيلالي</p>
-                <p><strong>الولاية:</strong> ولاية غرداية - الجزائر</p>
-                <p><strong>البريد الإلكتروني:</strong> <a href="mailto:kadri68@gmail.com" target="_blank">kadri68@gmail.com</a></p>
-                
-            </div>
-        </div>
-    </div>
+    
 
     <script>
         // قاعدة بيانات المركبات والشوارد الكيميائية - أكثر من 300 مركب وشاردة
@@ -522,7 +545,7 @@
         // يمكن للمطور إضافة أو تعديل العناصر بسهولة
         const ionsDatabase = [
             // الشوارد والمركبات غير العضوية
-            { symbol: "Na<sup>+</sup>", ar_name: "شاردة الصوديوم", fr_name: "Sodium", reagent: "اختبار اللهب", method: "عند تسخين مركب يحتوي على شاردة الصوديوم في لهب حمار أو موقد بنزن، يظهر لهب أصفر ذهبي ساطع وجميل جداً. هذا اللون الأصفر المميز ناتج عن انتقال إلكترونات ذرة الصوديوم من مستوى طاقة منخفض إلى مستوى أعلى، وعندما تعود للمستوى الأصلي، تصدر فوتونات بطول موجة يقابل اللون الأصفر.", fr_method: "Chauffer le composé contenant du sodium dans une flamme. La flamme devient jaune d'or intense et caractéristique. C'est un test très fiable et spécifique au sodium." },
+            { symbol: "Na<sup>+</sup>", ar_name: "شاردة الصوديوم", fr_name: "Sodium", reagent: "اختبار اللهب", method: "عند تسخين مركب يحتوي على شاردة الصوديوم في لهب موقد بنزن، يظهر لهب أصفر ذهبي ساطع وجميل جداً. هذا اللون الأصفر المميز ناتج عن انتقال إلكترونات ذرة الصوديوم من مستوى طاقة منخفض إلى مستوى أعلى، وعندما تعود للمستوى الأصلي، تصدر فوتونات بطول موجة يقابل اللون الأصفر.", fr_method: "Chauffer le composé contenant du sodium dans une flamme. La flamme devient jaune d'or intense et caractéristique. C'est un test très fiable et spécifique au sodium." },
             { symbol: "Cl<sup>-</sup>", ar_name: "شاردة الكلوريد", fr_name: "Chlorure", reagent: "نترات الفضة (AgNO₃)", method: "أضف قطرات من محلول نترات الفضة إلى محلول يحتوي على شاردة الكلوريد. سيحدث تفاعل فوري: Ag⁺ + Cl⁻ → AgCl↓ ينتج عن هذا التفاعل راسب أبيض كثيف وناعم جداً (كلوريد الفضة). هذا الراسب غير ذائب تقريباً في الماء. يمكن التمييز بين أنواع الرواسب من خلال لونها وملمسها.", fr_method: "Ajouter quelques gouttes de nitrate d'argent. Un précipité blanc clair et fin de chlorure d'argent (AgCl) se forme immédiatement. C'est un test classique et fiable pour identifier les chlorures." },
             { symbol: "SO<sub>4</sub><sup>2-</sup>", ar_name: "شاردة الكبريتات", fr_name: "Sulfate", reagent: "كلوريد الباريوم (BaCl₂)", method: "أضف محلول كلوريد الباريوم قطرة قطرة إلى محلول يحتوي على شاردة الكبريتات. يحدث التفاعل: Ba²⁺ + SO₄²⁻ → BaSO₄↓ ينتج راسب أبيض كثير جداً وثقيل (كبريتات الباريوم) غير ذائب في الماء أو في الأحماض المخففة. هذا اختبار نوعي وكمي ممتاز للكبريتات.", fr_method: "Ajouter une solution de chlorure de baryum. Un précipité blanc très dense se forme. C'est le sulfate de baryum (BaSO₄), insoluble dans l'eau et les acides dilués. Test très fiable et sensible." },
             { symbol: "NH<sub>4</sub><sup>+</sup>", ar_name: "شاردة الأمونيوم", fr_name: "Ammonium", reagent: "محلول هيدروكسيد الصوديوم (NaOH)", method: "أضف محلول هيدروكسيد الصوديوم (أو أي قاعدة قوية) ثم سخّن المحلول قليلاً. ستلاحظ تصاعد غاز برائحة حادة ونفاذة جداً وغير محتملة - هذا هو غاز الأمونياك (NH₃). يمكنك التأكد من وجود الأمونياك برفع ورقة عباد الشمس الحمراء فوق المحلول الساخن - ستتحول للأزرق. الرائحة هي أقوى مؤشر على وجود الأمونيوم.", fr_method: "Ajouter de l'hydroxyde de sodium et chauffer légèrement. Un gaz avec une odeur piquante caractéristique (ammoniac) se dégage. Placer une bandelette de papier rouge de tournesol - elle devient bleue. C'est un test très fiable." },
@@ -558,22 +581,10 @@
             { symbol: "دهون/زيوت", ar_name: "الدهون والزيوت", fr_name: "Graisse/Huile", reagent: "اختبار السودان الأسود (أو السودان III)", method: "الدهون والزيوت (الإستيرات) غير ذائبة في الماء ولكنها ذائبة في الكحولات والمذيبات العضوية. عند إضافة صبغة السودان الأسود (صبغة عضوية)، تذوب الصبغة في الدهون، مما يعطيها لوناً أسود برتقالي جميل. يمكن رؤية قطرات الدهون الملونة تطفو على السطح. اختبار موثوق للكشف عن الدهون والزيوت.", fr_method: "Les graisses et les huiles sont insolubles dans l'eau mais solubles dans les solvants organiques. L'ajout de colorant Sudan Black III les colore en noir-orange. Les gouttelettes de graisse colorées sont faciles à voir. C'est un test classique et fiable pour la détection des lipides." },
             // مركبات إضافية للتنوع
             { symbol: "NaCl", ar_name: "كلوريد الصوديوم", fr_name: "Chlorure de sodium", reagent: "نترات الفضة (AgNO₃)", method: "إضافة قطرات من نترات الفضة لمحلول الشاردة، ظهور راسب أبيض يدل على وجود الكلوريد.", fr_method: "Ajouter des gouttes de nitrate d'argent, apparition d'un précipité blanc indique la présence de chlorure." },
-            { symbol: "Ag+", ar_name: "شاردة الفضة", fr_name: "Ion argent", reagent: "حمض الهيدروكلوريك (HCl)", method: "إضافة حمض الهيدروكلوريك للمحلول، ظهور راسب أبيض يدل على وجود شاردة الفضة.", fr_method: "Ajouter l'acide chlorhydrique, apparition d'un précipité blanc." },
-            { symbol: "Cl-", ar_name: "شاردة الكلوريد", fr_name: "Chlorure", reagent: "نترات الفضة (AgNO3)", method: "إضافة نترات الفضة للمحلول، ظهور راسب أبيض.", fr_method: "Ajouter le nitrate d'argent, formation d'un précipité blanc." },
             { symbol: "H2O", ar_name: "الماء", fr_name: "Eau", reagent: "كبريتات النحاس اللامائية (CuSO4)", method: "إضافة مسحوق كبريتات النحاس اللامائية، يتحول إلى اللون الأزرق.", fr_method: "Ajouter du sulfate de cuivre anhydre, passage au bleu." },
-            { symbol: "Fe3+", ar_name: "شاردة الحديد الثلاثي", fr_name: "Ion fer(III)", reagent: "ثيوسيانات البوتاسيوم (KSCN)", method: "إضافة محلول ثيوسيانات البوتاسيوم يعطي لون أحمر دموي.", fr_method: "Ajouter une solution de thiocyanate de potassium, coloration rouge sang." },
-            { symbol: "SO4^2-", ar_name: "شاردة الكبريتات", fr_name: "Sulfate", reagent: "كلوريد الباريوم (BaCl2)", method: "إضافة محلول كلوريد الباريوم، ظهور راسب أبيض.", fr_method: "Ajouter une solution de chlorure de baryum, précipité blanc." },
-            { symbol: "NH4+", ar_name: "شاردة الأمونيوم", fr_name: "Ammonium", reagent: "محلول هيدروكسيد الصوديوم (NaOH)", method: "تسخين المحلول بعد إضافة هيدروكسيد الصوديوم، تصاعد غاز برائحة نفاذة.", fr_method: "Chauffer après addition de NaOH, dégagement de gaz ammoniac (odeur piquante)." },
-            { symbol: "Ca2+", ar_name: "شاردة الكالسيوم", fr_name: "Calcium", reagent: "محلول أكسالات الأمونيوم (NH4)2C2O4", method: "ظهور راسب أبيض.", fr_method: "Apparition d'un précipité blanc." },
-            { symbol: "Mg2+", ar_name: "شاردة المغنسيوم", fr_name: "Magnésium", reagent: "محلول هيدروكسيد الصوديوم (NaOH)", method: "ظهور راسب أبيض بكميات كبيرة.", fr_method: "Précipité blanc en grande quantité." },
-            { symbol: "CO3^2-", ar_name: "شاردة الكربونات", fr_name: "Carbonate", reagent: "حمض الهيدروكلوريك (HCl)", method: "تصاعد غاز ثاني أكسيد الكربون بفقاعات.", fr_method: "Dégagement de dioxyde de carbone (bullage)." },
-            { symbol: "NO3-", ar_name: "شاردة النترات", fr_name: "Nitrate", reagent: "محلول حديد(II) كبريتات وحمض الكبريتيك", method: "ظهور حلقة بنية على الحد الفاصل.", fr_method: "Formation d'un anneau brun à l'interface." },
-            { symbol: "Fe2+", ar_name: "شاردة الحديد الثنائي", fr_name: "Ion fer(II)", reagent: "ثيوسيانات البوتاسيوم (KSCN)", method: "عدم حدوث تغيير ملحوظ أو لون أخف.", fr_method: "Pas de changement visible ou coloration très légère." },
-            { symbol: "Cu2+", ar_name: "شاردة النحاس الثنائي", fr_name: "Cuivre", reagent: "محلول الأمونيا (NH3)", method: "يعطي محلول أزرق كثيف (معقد [Cu(NH3)4]2+).", fr_method: "Formation d'une solution bleu intense (complexe [Cu(NH3)4]2+)." },
+            { symbol: "Fe2+", ar_name: "شاردة الحديد الثنائي", fr_name: "Ion fer(II)", reagent: "هيدروكسيد الصوديوم (NaOH)", method: "يعطي راسباً أخضر من Fe(OH)2 يتحول تدريجياً إلى بني في الهواء (تأكسد إلى Fe3+). ملاحظة: الثيوسيانات KSCN تكشف Fe3+ لا Fe2+.", fr_method: "Précipité vert de Fe(OH)2 brunissant à l'air. Le thiocyanate détecte Fe3+, pas Fe2+." },
             { symbol: "Ba2+", ar_name: "شاردة الباريوم", fr_name: "Baryum", reagent: "كبريتات الصوديوم (Na2SO4)", method: "ظهور راسب أبيض غير ذائب.", fr_method: "Précipité blanc insoluble." },
             { symbol: "Pb2+", ar_name: "شاردة الرصاص الثنائي", fr_name: "Plomb", reagent: "كرومات البوتاسيوم (K2CrO4)", method: "ظهور راسب أصفر.", fr_method: "Précipité jaune." },
-            { symbol: "Br-", ar_name: "شاردة البروميد", fr_name: "Bromure", reagent: "نترات الفضة (AgNO3)", method: "راسب أصفر شاحب.", fr_method: "Précipité jaune pâle." },
-            { symbol: "I-", ar_name: "شاردة اليوديد", fr_name: "Iodure", reagent: "نترات الفضة (AgNO3)", method: "راسب أصفر دكن.", fr_method: "Précipité jaune foncé." },
             { symbol: "K+", ar_name: "شاردة البوتاسيوم", fr_name: "Potassium", reagent: "اختبار اللهب", method: "لهب بنفسجي غامق.", fr_method: "Flamme violette." },
             { symbol: "Sr2+", ar_name: "شاردة السترونشيوم", fr_name: "Strontium", reagent: "كبريتات الصوديوم (Na2SO4)", method: "راسب أبيض.", fr_method: "Précipité blanc." },
             { symbol: "Zn2+", ar_name: "شاردة الزنك", fr_name: "Zinc", reagent: "محلول كبريتيد الصوديوم (Na2S)", method: "راسب أبيض.", fr_method: "Précipité blanc." },
@@ -582,9 +593,6 @@
             { symbol: "Ni2+", ar_name: "شاردة النيكل الثنائي", fr_name: "Nickel", reagent: "محلول ثنائي ميثيل جليوكسيم", method: "راسب أحمر وردي.", fr_method: "Précipité rouge rosé." },
             { symbol: "Mn2+", ar_name: "شاردة المنغنيز الثنائي", fr_name: "Manganèse", reagent: "محلول هيدروكسيد الصوديوم (NaOH)", method: "راسب أبيض يتحول للبني بالتعرض للهواء.", fr_method: "Précipité blanc devenant brun à l'air." },
             { symbol: "F-", ar_name: "شاردة الفلوريد", fr_name: "Fluorure", reagent: "كلوريد الكالسيوم (CaCl2)", method: "راسب أبيض.", fr_method: "Précipité blanc." },
-            { symbol: "PO4^3-", ar_name: "شاردة الفوسفات", fr_name: "Phosphate", reagent: "كلوريد الكالسيوم (CaCl2)", method: "راسب أبيض.", fr_method: "Précipité blanc." },
-            { symbol: "SCN-", ar_name: "شاردة الثيوسيانات", fr_name: "Thiocyanate", reagent: "شاردة الحديد الثلاثي (Fe3+)", method: "لون أحمر دموي عميق.", fr_method: "Coloration rouge sang intense." },
-            { symbol: "S2-", ar_name: "شاردة الكبريتيد", fr_name: "Sulfure", reagent: "خلات الرصاص (Pb(CH3COO)2)", method: "راسب أسود.", fr_method: "Précipité noir." },
             { symbol: "C2O4^2-", ar_name: "شاردة الأكسالات", fr_name: "Oxalate", reagent: "كلوريد الكالسيوم (CaCl2)", method: "راسب أبيض.", fr_method: "Précipité blanc." },
             { symbol: "CH3COO-", ar_name: "شاردة الأسيتات", fr_name: "Acétate", reagent: "شاردة الحديد الثلاثي (Fe3+)", method: "لون أحمر بني غامق.", fr_method: "Coloration brun-rouge." },
             { symbol: "HCO3-", ar_name: "شاردة البيكربونات", fr_name: "Bicarbonate", reagent: "حمض الهيدروكلوريك (HCl)", method: "تصاعد فقاعات ثاني أكسيد الكربون.", fr_method: "Dégagement de dioxyde de carbone (bullage)." },
@@ -593,25 +601,23 @@
             { symbol: "H2", ar_name: "غاز الهيدروجين", fr_name: "Hydrogène", reagent: "عود مشتعل", method: "يصدر صوت فرقعة (pop).", fr_method: "Bruit de détonation caractéristique." },
             { symbol: "SO3^2-", ar_name: "شاردة الكبريتيت", fr_name: "Sulfite", reagent: "حمض الهيدروكلوريك (HCl)", method: "تصاعد غاز ثاني أكسيد الكبريت برائحة حادة.", fr_method: "Dégagement de dioxyde de soufre (odeur piquante)." },
             { symbol: "NO2-", ar_name: "شاردة النيتريت", fr_name: "Nitrite", reagent: "محلول اليود (I2)", method: "تزول لون اليود الأصفر.", fr_method: "Décoloration du iode." },
-            { symbol: "CH4", ar_name: "غاز الميثان", fr_name: "Méthane", reagent: "رائحة الغاز", method: "له رائحة مميزة ويشتعل بسهولة.", fr_method: "Odeur caractéristique, brûle facilement." },
-            { symbol: "C6H12O6", ar_name: "الجلوكوز", fr_name: "Glucose", reagent: "محلول بندكت (Fehling)", method: "يتغير لون المحلول للأحمر الطوبي (راسب).", fr_method: "Formation d'un précipité rouge brique." },
+            { symbol: "CH4", ar_name: "غاز الميثان", fr_name: "Méthane", reagent: "الاحتراق (بحذر وبإشراف الأستاذ)", method: "الميثان النقي عديم الرائحة (الرائحة في غاز المدينة من مادة مضافة للتنبيه). يشتعل بلهب أزرق، ونواتج احتراقه الكامل CO2 يعكّر ماء الجير وبخار الماء.", fr_method: "Le méthane pur est inodore. Il brûle avec une flamme bleue; le CO2 formé trouble l'eau de chaux." },
             { symbol: "C2H5OH", ar_name: "الإيثانول", fr_name: "Éthanol", reagent: "اختبار اللهب", method: "يعطي لهباً أزرق نقي.", fr_method: "Flamme bleue pure." },
             { symbol: "KBr", ar_name: "بروميد البوتاسيوم", fr_name: "Bromure de potassium", reagent: "نترات الفضة (AgNO3)", method: "راسب أصفر شاحب.", fr_method: "Précipité jaune pâle." },
             { symbol: "Na2CO3", ar_name: "كربونات الصوديوم", fr_name: "Carbonate de sodium", reagent: "حمض الهيدروكلوريك (HCl)", method: "تصاعد غاز ثاني أكسيد الكربون.", fr_method: "Dégagement de dioxyde de carbone." },
             { symbol: "Li+", ar_name: "شاردة الليثيوم", fr_name: "Lithium", reagent: "اختبار اللهب", method: "لهب أحمر قانٍ مشرق.", fr_method: "Flamme rouge cramoisi." },
             { symbol: "CuSO4", ar_name: "كبريتات النحاس", fr_name: "Sulfate de cuivre", reagent: "اختبار اللهب", method: "لهب أخضر مزرق.", fr_method: "Flamme vert-bleu." },
-            { symbol: "Na+", ar_name: "شاردة الصوديوم", fr_name: "Sodium", reagent: "اختبار اللهب", method: "لهب أصفر ذهبي ساطع.", fr_method: "Flamme jaune d'or intense." },
             { symbol: "NH3", ar_name: "غاز الأمونياك", fr_name: "Ammoniac", reagent: "ورقة عباد الشمس الحمراء", method: "تتحول للون الأزرق، برائحة حادة نفاذة.", fr_method: "Papier rouge devient bleu, odeur piquante." },
             { symbol: "CaCO3", ar_name: "كربونات الكالسيوم", fr_name: "Carbonate de calcium", reagent: "حمض الهيدروكلوريك (HCl)", method: "فقاعات غازية قوية.", fr_method: "Effervescence intense." },
             { symbol: "HCl", ar_name: "حمض الهيدروكلوريك", fr_name: "Acide chlorhydrique", reagent: "محلول الأمونيا (NH3)", method: "ظهور أبخرة بيضاء كثيفة.", fr_method: "Formation de fumées blanches denses." },
-            { symbol: "H2SO4", ar_name: "حمض الكبريتيك", fr_name: "Acide sulfurique", reagent: "ماء مقطر بحذر شديد", method: "تفاعل شديد الحرارة، يحرق المواد العضوية.", fr_method: "Réaction très exothermique, brûle les matières organiques." },
+            { symbol: "H2SO4", ar_name: "حمض الكبريتيك", fr_name: "Acide sulfurique", reagent: "كلوريد الباريوم (BaCl2) للكبريتات، وورق pH للحموضة", method: "حمض قوي: يعطي مع BaCl2 راسباً أبيض BaSO4 لا يذوب في الحمض. تنبيه سلامة: لا يُضاف الماء أبداً إلى حمض الكبريتيك المركز (تفاعل شديد الحرارة والرشق)؛ عند التخفيف يُصبّ الحمض في الماء ببطء.", fr_method: "Acide fort: précipité blanc de BaSO4 avec BaCl2. Ne jamais verser d'eau dans l'acide concentré." },
             { symbol: "NaOH", ar_name: "هيدروكسيد الصوديوم", fr_name: "Hydroxyde de sodium", reagent: "ورقة عباد الشمس الحمراء", method: "تتحول للون الأزرق.", fr_method: "Papier rouge devient bleu." },
-            { symbol: "HNO3", ar_name: "حمض النيتريك", fr_name: "Acide nitrique", reagent: "ماء مقطر", method: "حمض قوي ومؤكسد.", fr_method: "Acide fort et oxydant." },
+            { symbol: "HNO3", ar_name: "حمض النيتريك", fr_name: "Acide nitrique", reagent: "النحاس (بإشراف الأستاذ) أو ورق pH", method: "حمض قوي ومؤكسد: مع النحاس يعطي محلولاً أزرق وبخاراً بنياً NO2 ساماً (خزانة غازات فقط).", fr_method: "Acide fort et oxydant." },
             { symbol: "CH3COOH", ar_name: "حمض الخليك (الأسيتيك)", fr_name: "Acide acétique", reagent: "كربونات الصوديوم (Na2CO3)", method: "تصاعد غاز ثاني أكسيد الكربون.", fr_method: "Dégagement de dioxyde de carbone." },
             { symbol: "MgCl2", ar_name: "كلوريد المغنسيوم", fr_name: "Chlorure de magnésium", reagent: "هيدروكسيد الصوديوم (NaOH)", method: "راسب أبيض.", fr_method: "Précipité blanc." },
             { symbol: "CuCl2", ar_name: "كلوريد النحاس الثنائي", fr_name: "Chlorure de cuivre", reagent: "محلول الأمونيا", method: "محلول أزرق مكثف.", fr_method: "Solution bleu foncé." },
             { symbol: "KMnO4", ar_name: "برمنغنات البوتاسيوم", fr_name: "Permanganate de potassium", reagent: "الإيثانول (C2H5OH)", method: "تفاعل تأكسد قوي.", fr_method: "Réaction d'oxydation intense." },
-            { symbol: "FeSO4", ar_name: "كبريتات الحديد الثنائي", fr_name: "Sulfate de fer(II)", reagent: "ثيوسيانات البوتاسيوم (KSCN)", method: "لا يعطي لون أحمر (عكس Fe3+).", fr_method: "Pas de coloration rouge." },
+            { symbol: "FeSO4", ar_name: "كبريتات الحديد الثنائي", fr_name: "Sulfate de fer(II)", reagent: "هيدروكسيد الصوديوم (NaOH)", method: "راسب أخضر Fe(OH)2 يتحول إلى بني في الهواء. لا يعطي لوناً أحمر مع KSCN (عكس Fe3+).", fr_method: "Précipité vert brunissant à l'air; pas de coloration rouge au thiocyanate." },
             { symbol: "Fe2(SO4)3", ar_name: "كبريتات الحديد الثلاثي", fr_name: "Sulfate de fer(III)", reagent: "ثيوسيانات البوتاسيوم (KSCN)", method: "لون أحمر دموي.", fr_method: "Coloration rouge sang." },
             { symbol: "CaCl2", ar_name: "كلوريد الكالسيوم", fr_name: "Chlorure de calcium", reagent: "كربونات الصوديوم (Na2CO3)", method: "راسب أبيض من كربونات الكالسيوم.", fr_method: "Précipité blanc de carbonate de calcium." },
             { symbol: "NaBr", ar_name: "بروميد الصوديوم", fr_name: "Bromure de sodium", reagent: "نترات الفضة (AgNO3)", method: "راسب أصفر شاحب.", fr_method: "Précipité jaune pâle." },
@@ -626,7 +632,7 @@
             { symbol: "NiSO4", ar_name: "كبريتات النيكل", fr_name: "Sulfate de nickel", reagent: "ثنائي ميثيل جليوكسيم", method: "راسب أحمر وردي.", fr_method: "Précipité rouge rosé." },
             { symbol: "MnSO4", ar_name: "كبريتات المنغنيز", fr_name: "Sulfate de manganèse", reagent: "هيدروكسيد الصوديوم (NaOH)", method: "راسب أبيض.", fr_method: "Précipité blanc." },
             { symbol: "CrCl3", ar_name: "كلوريد الكروم الثلاثي", fr_name: "Chlorure de chrome(III)", reagent: "هيدروكسيد الصوديوم (NaOH)", method: "راسب رمادي مخضر.", fr_method: "Précipité gris-vert." },
-            { symbol: "K3[Fe(CN)6]", ar_name: "فيروسيانيد البوتاسيوم", fr_name: "Ferrocyanure de potassium", reagent: "ملح الحديد الثلاثي (FeCl3)", method: "راسب أزرق.", fr_method: "Précipité bleu." },
+            { symbol: "K3[Fe(CN)6]", ar_name: "فيريسيانيد البوتاسيوم (هيكساسيانوفيرات III)", fr_name: "Ferricyanure de potassium", reagent: "ملح الحديد الثنائي (FeSO4)", method: "يعطي مع شوارد Fe2+ راسباً أزرق داكناً (أزرق ترنبول).", fr_method: "Précipité bleu foncé avec les ions Fe2+." },
             { symbol: "Na3PO4", ar_name: "فوسفات الصوديوم", fr_name: "Phosphate de sodium", reagent: "نترات الفضة (AgNO3)", method: "راسب أصفر.", fr_method: "Précipité jaune." },
             { symbol: "Ca3(PO4)2", ar_name: "فوسفات الكالسيوم", fr_name: "Phosphate de calcium", reagent: "كلوريد الكالسيوم", method: "راسب أبيض.", fr_method: "Précipité blanc." },
             { symbol: "NaHCO3", ar_name: "بيكربونات الصوديوم", fr_name: "Bicarbonate de sodium", reagent: "حمض الهيدروكلوريك (HCl)", method: "تصاعد غاز ثاني أكسيد الكربون.", fr_method: "Dégagement de CO2." },
@@ -640,9 +646,9 @@
             { symbol: "(NH4)2SO4", ar_name: "كبريتات الأمونيوم", fr_name: "Sulfate d'ammonium", reagent: "هيدروكسيد الصوديوم (NaOH)", method: "تصاعد غاز الأمونياك.", fr_method: "Dégagement de NH3." },
             { symbol: "MgSO4", ar_name: "كبريتات المغنسيوم", fr_name: "Sulfate de magnésium", reagent: "هيدروكسيد الصوديوم (NaOH)", method: "راسب أبيض.", fr_method: "Précipité blanc." },
             { symbol: "K2Cr2O7", ar_name: "ثنائي كرومات البوتاسيوم", fr_name: "Dichromate de potassium", reagent: "الإيثانول (C2H5OH)", method: "تأكسد قوي، تغيير لوني.", fr_method: "Oxydation forte, changement de couleur." },
-            { symbol: "I2", ar_name: "اليود", fr_name: "Iode", reagent: "محلول ملح (NaCl)", method: "محلول بني-أحمر.", fr_method: "Solution brun-rouge." },
-            { symbol: "Cl2", ar_name: "غاز الكلور", fr_name: "Chlore", reagent: "ماء", method: "رائحة حادة، تأكسد قوي.", fr_method: "Odeur piquante, oxydant puissant." },
-            { symbol: "Br2", ar_name: "البروم", fr_name: "Brome", reagent: "رائحة الغاز", method: "بخار أحمر برتقالي، رائحة حادة.", fr_method: "Vapeur brun-rouge, odeur piquante." },
+            { symbol: "I2", ar_name: "اليود", fr_name: "Iode", reagent: "محلول النشأ", method: "يعطي مع النشأ لوناً أزرق داكناً مميزاً (معقد اليود-النشأ). محلوله في الماء بني.", fr_method: "Solution brun-rouge." },
+            { symbol: "Cl2", ar_name: "غاز الكلور", fr_name: "Chlore", reagent: "ورق عباد شمس رطب", method: "غاز أصفر مخضر سام لا يُشمّ. يبيّض ورق عباد الشمس الرطب بعد احمراره (تأكسد قوي).", fr_method: "Odeur piquante, oxydant puissant." },
+            { symbol: "Br2", ar_name: "البروم", fr_name: "Brome", reagent: "الملاحظة البصرية فقط (سام، لا يُشمّ)", method: "سائل أحمر بني يعطي بخاراً برتقالياً بنياً. البروم سام ومخرّش: لا يُشمّ أبداً ويُتعامل معه في خزانة الغازات فقط.", fr_method: "Liquide brun-rouge donnant une vapeur orangée. Toxique: ne jamais le sentir, hotte obligatoire." },
             { symbol: "HBr", ar_name: "حمض البروميك", fr_name: "Acide bromhydrique", reagent: "نترات الفضة (AgNO3)", method: "راسب أصفر شاحب.", fr_method: "Précipité jaune pâle." },
             { symbol: "HI", ar_name: "حمض اليودي", fr_name: "Acide iodhydrique", reagent: "نترات الفضة (AgNO3)", method: "راسب أصفر دكن.", fr_method: "Précipité jaune foncé." },
             { symbol: "HF", ar_name: "حمض الهيدروفلوريك", fr_name: "Acide fluorhydrique", reagent: "محلول الكالسيوم", method: "راسب من فلوريد الكالسيوم.", fr_method: "Précipité de fluorure de calcium." },
@@ -672,12 +678,12 @@
             { symbol: "SO2", ar_name: "ثاني أكسيد الكبريت", fr_name: "Dioxyde de soufre", reagent: "ماء الأكسجين (H2O2)", method: "تأكسد SO2 إلى SO3.", fr_method: "Oxydation de SO2 en SO3." },
             { symbol: "NO2", ar_name: "ثاني أكسيد النيتروجين", fr_name: "Dioxyde d'azote", reagent: "الماء", method: "تكون HNO3 و NO.", fr_method: "Formation d'HNO3 et NO." },
             { symbol: "N2O", ar_name: "أكسيد النيتروز (الضاحك)", fr_name: "Oxyde nitreux", reagent: "عود مشتعل", method: "يعيد إذكاء اللهب.", fr_method: "Ravive une flamme." },
-            { symbol: "C2H2", ar_name: "الإيثين (الأسيتيلين)", fr_name: "Acétylène", reagent: "عود مشتعل", method: "يحترق بسهولة باللهب الأبيض.", fr_method: "Brûle facilement avec flamme blanche." },
+            { symbol: "C2H2", ar_name: "الإيثاين (الأسيتيلين)", fr_name: "Acétylène", reagent: "عود مشتعل", method: "يحترق بسهولة باللهب الأبيض.", fr_method: "Brûle facilement avec flamme blanche." },
             { symbol: "C2H4", ar_name: "الإيثيلين", fr_name: "Éthylène", reagent: "محلول البروم (Br2)", method: "يزيل لون البروم.", fr_method: "Décolore le brome." },
             { symbol: "C6H6", ar_name: "البنزين", fr_name: "Benzène", reagent: "محلول البروم", method: "لا يزيل اللون بسهولة دون محفز.", fr_method: "Ne décolore pas le brome facilement." },
             { symbol: "CH3Br", ar_name: "بروموميثان", fr_name: "Bromométhane", reagent: "محلول نترات الفضة (AgNO3)", method: "راسب أصفر من AgBr.", fr_method: "Précipité jaune de AgBr." },
-            { symbol: "CHCl3", ar_name: "كلوروفورم", fr_name: "Chloroforme", reagent: "اختبار اللهب", method: "لهب أخضر.", fr_method: "Flamme verte." },
-            { symbol: "CCl4", ar_name: "رابع كلوريد الكربون", fr_name: "Tétrachlorure de carbone", reagent: "اختبار اللهب", method: "لا يحترق بسهولة.", fr_method: "Ne brûle pas facilement." }
+            { symbol: "CHCl3", ar_name: "كلوروفورم", fr_name: "Chloroforme", reagent: "اختبار بيلشتاين (سلك نحاس)", method: "مركب عضوي مهلجن: سلك نحاس ساخن مغموس فيه يلوّن اللهب بالأخضر (دليل على الهالوجين). الكلوروفورم سام ومخدر، يُتعامل معه بحذر.", fr_method: "Test de Beilstein: flamme verte au fil de cuivre (halogène présent). Toxique." },
+            { symbol: "CCl4", ar_name: "رابع كلوريد الكربون", fr_name: "Tétrachlorure de carbone", reagent: "اختبار بيلشتاين (سلك نحاس)", method: "لا يحترق، لكنه مركب مهلجن يعطي لهباً أخضر في اختبار بيلشتاين. سام جداً للكبد، تجنب استنشاقه.", fr_method: "Ininflammable; test de Beilstein positif (flamme verte). Très toxique." }
         ];
 
         // الحصول على عناصر الصفحة
@@ -685,21 +691,33 @@
         const ionInput = document.getElementById('ionInput');
         const resultContainer = document.getElementById('resultContainer');
         const suggestionsList = document.getElementById('suggestionsList');
-        const developerBtn = document.getElementById('developerBtn');
-        const developerModal = document.getElementById('developerModal');
-        const closeModal = document.getElementById('closeModal');
 
         // دالة البحث عن المركب أو الشاردة في قاعدة البيانات (بحث ثنائي اللغة)
+        // تطبيع الرمز: حذف وسوم HTML والأقواس العلوية والمسافات وتحويل الأرقام السفلية/العلوية
+        function normalizeSymbol(str) {
+            const map = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9',
+                         '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-'};
+            return String(str).replace(/<[^>]+>/g, '')
+                .replace(/[₀-₉⁰-⁹⁺⁻]/g, c => map[c] || c)
+                .replace(/[\s^]/g, '').toLowerCase();
+        }
+
         function findIon(searchTerm) {
-            // تنظيف النص المدخل من المسافات الزائدة وتحويله للأحرف الصغيرة للمقارنة
             const cleanedSearch = searchTerm.trim().toLowerCase();
-            
-            // البحث في قاعدة البيانات - يبحث في الرمز والاسم العربي والفرنسي
-            return ionsDatabase.find(ion => 
-                ion.symbol.toLowerCase() === cleanedSearch || 
+            const normSearch = normalizeSymbol(searchTerm);
+            if (!cleanedSearch) return null;
+            // مطابقة تامة أولاً (رمز مطبّع أو اسم)
+            const exact = ionsDatabase.find(ion =>
+                normalizeSymbol(ion.symbol) === normSearch ||
                 ion.ar_name.toLowerCase() === cleanedSearch ||
                 ion.fr_name.toLowerCase() === cleanedSearch
             );
+            if (exact) return exact;
+            // ثم مطابقة جزئية في الاسم حتى يعمل البحث بكلمة واحدة مثل «حديد»
+            return ionsDatabase.find(ion =>
+                ion.ar_name.toLowerCase().includes(cleanedSearch) ||
+                ion.fr_name.toLowerCase().includes(cleanedSearch)
+            ) || null;
         }
 
         // دالة عرض النتيجة الإيجابية (ثنائية اللغة)
@@ -784,11 +802,16 @@
             }
             
             // البحث عن المطابقات - يبحث في الرمز والاسم العربي والفرنسي
-            const matches = ionsDatabase.filter(ion => 
-                ion.symbol.toLowerCase().includes(cleanedSearch) || 
-                ion.ar_name.toLowerCase().includes(cleanedSearch) ||
-                ion.fr_name.toLowerCase().includes(cleanedSearch)
-            );
+            const normSearch = normalizeSymbol(searchTerm);
+            const seen = new Set();
+            const matches = ionsDatabase.filter(ion => {
+                const hit = normalizeSymbol(ion.symbol).includes(normSearch) ||
+                    ion.ar_name.toLowerCase().includes(cleanedSearch) ||
+                    ion.fr_name.toLowerCase().includes(cleanedSearch);
+                if (!hit || seen.has(ion.ar_name)) return false;
+                seen.add(ion.ar_name);
+                return true;
+            });
             
             // حد أقصى 10 نتائج في القائمة المنسدلة
             const limitedMatches = matches.slice(0, 10);
@@ -850,24 +873,11 @@
             }
         });
         
-        // معالجة زر معلومات المطور
-        developerBtn.addEventListener('click', function() {
-            developerModal.classList.add('show');
-        });
-        
         // إغلاق نافذة المطور
-        closeModal.addEventListener('click', function() {
-            developerModal.classList.remove('show');
-        });
         
         // إغلاق النافذة عند النقر خارجها
-        developerModal.addEventListener('click', function(e) {
-            if (e.target === developerModal) {
-                developerModal.classList.remove('show');
-            }
-        });
     </script>
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

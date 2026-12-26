@@ -164,10 +164,50 @@ footer h3 {
     margin-bottom: 8px;
 }
 </style>
+<style id="kadri-responsive">
+/* Kadri responsive: phone / tablet / desktop */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+canvas,svg{height:auto}
+input,select,textarea,button{max-width:100%}
+pre,code{max-width:100%;overflow-x:auto}
+/* desktop over 1024px */
+@media (min-width:1025px){
+  body{overflow-x:hidden}
+  main,.container,.wrap,.wrapper{max-width:100%}
+}
+/* tablet 641px-1024px */
+@media (min-width:641px) and (max-width:1024px){
+  body{overflow-x:hidden;font-size:16px}
+  main,.container,.wrap,.wrapper,[class*="container"],[class*="grid"]{max-width:100%}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+}
+/* phone up to 640px */
+@media (max-width:640px){
+  body{overflow-x:hidden;font-size:16px;line-height:1.6}
+  main,.container,.wrap,.wrapper,[class*="container"]{max-width:100%}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  button,a{overflow-wrap:break-word}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+</style>
 </head>
 
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center">أكواد وتنسيقات الألوان</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:8px">🔍 بحث</a></div>
 
 
 <header>
@@ -190,18 +230,7 @@ footer h3 {
 
 <div id="colors"></div>
 
-<footer>
-    <h3>إعداد:</h3>
-    <p>
-        الأستاذ محمد قادري<br>
-        أستاذ مادة الفيزياء<br>
-        ثانوية محمد الأخضر فيلالي<br>
-        ولاية غرداية - الجزائر
-    </p>
-    <p style="direction: ltr; font-weight: bold;">
-        Email: kadri68@gmail.com
-    </p>
-</footer>
+
 
 <script>
 const allColors = [
@@ -278,6 +307,6 @@ document.getElementById("colorPicker").addEventListener("input", function() {
 </script>
 
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

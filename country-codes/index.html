@@ -87,12 +87,54 @@
         @media print{ .header,.tabs,.filter-row,.voice-btn,.fav-star,.code-badge,.stats-bar,.toast{display:none!important;}
             .card{break-inside:avoid;border:1px solid #ccc;} body{background:#fff;color:#000;} }
     </style>
+<style id="kadri-responsive">
+/* Kadri responsive: phone / tablet / desktop */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+canvas,svg{height:auto}
+input,select,textarea,button{max-width:100%}
+pre,code{max-width:100%;overflow-x:auto}
+/* desktop over 1024px */
+@media (min-width:1025px){
+  body{overflow-x:hidden}
+  main,.container,.wrap,.wrapper{max-width:100%}
+}
+/* tablet 641px-1024px */
+@media (min-width:641px) and (max-width:1024px){
+  body{overflow-x:hidden;font-size:16px}
+  main,.container,.wrap,.wrapper,[class*="container"],[class*="grid"]{max-width:100%}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+}
+/* phone up to 640px */
+@media (max-width:640px){
+  body{overflow-x:hidden;font-size:16px;line-height:1.6}
+  main,.container,.wrap,.wrapper,[class*="container"]{max-width:100%}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  button,a{overflow-wrap:break-word}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.main-content{max-width:min(100%,1300px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center">رموز الدول ورموز الجزائر</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:8px">🔍 بحث</a></div>
 
     <header class="header">
-        <div class="logo">🌍 المرجع العالمي الشامل</div>
+        <h1 class="logo">🌍 المرجع العالمي الشامل</h1>
         <div class="search-container">
             <input type="text" id="searchInput" placeholder="🔍 ابحث عن دولة، ولاية، مكتب بريد، رمز..." autocomplete="off">
             <button class="voice-btn" id="voiceBtn" title="بحث صوتي">🎤</button>
@@ -124,9 +166,9 @@
         // ==================== APP CORE ====================
         let DB = null;
         let currentTab = 'countries';
-        let favorites = JSON.parse(localStorage.getItem('fav_v2') || '{"countries":[],"wilayas":[],"postOffices":[]}');
-        let settings = JSON.parse(localStorage.getItem('set_v2') || '{"darkMode":false,"fontSize":"normal","sortOrder":"asc"}');
-        let searchHistory = JSON.parse(localStorage.getItem('sh_v2') || '[]');
+        let favorites = (()=>{try{return JSON.parse(localStorage.getItem('fav_v2'))||{countries:[],wilayas:[],postOffices:[]}}catch(e){return{countries:[],wilayas:[],postOffices:[]}}})();
+        let settings = (()=>{try{return JSON.parse(localStorage.getItem('set_v2'))||{darkMode:false,fontSize:'normal',sortOrder:'asc'}}catch(e){return{darkMode:false,fontSize:'normal',sortOrder:'asc'}}})();
+        let searchHistory = (()=>{try{return JSON.parse(localStorage.getItem('sh_v2'))||[]}catch(e){return[]}})();
         let lastSearch = '';
 
         const $ = s => document.querySelector(s);
@@ -135,17 +177,23 @@
         // Load data from external JSON
         async function loadData() {
             try {
-                const cacheKey = 'app_data_v2';
-                const cached = localStorage.getItem(cacheKey);
-                if (cached) {
-                    DB = JSON.parse(cached);
+                const cacheKey = 'app_data_v3'; // {t: وقت الحفظ, db: البيانات} — تنتهي بعد 7 أيام
+                let cached = null;
+                try { cached = JSON.parse(localStorage.getItem(cacheKey)); } catch(e) {}
+                if (cached && cached.db && Date.now() - cached.t < 7*24*60*60*1000) {
+                    DB = cached.db;
                     console.log('📦 تم تحميل البيانات من التخزين المحلي');
                 } else {
-                    const resp = await fetch('data.json');
-                    if (!resp.ok) throw new Error('فشل تحميل البيانات');
-                    DB = await resp.json();
-                    localStorage.setItem(cacheKey, JSON.stringify(DB));
-                    console.log('🌐 تم تحميل البيانات من الملف الخارجي وتخزينها محلياً');
+                    try {
+                        const resp = await fetch('data.json');
+                        if (!resp.ok) throw new Error('فشل تحميل البيانات');
+                        DB = await resp.json();
+                        try { localStorage.setItem(cacheKey, JSON.stringify({t: Date.now(), db: DB})); } catch(e) {}
+                        console.log('🌐 تم تحميل البيانات من الملف الخارجي وتخزينها محلياً');
+                    } catch(e) {
+                        if (cached && cached.db) { DB = cached.db; console.log('📦 تعذّر التحديث، استُعملت النسخة المحلية القديمة'); }
+                        else throw e;
+                    }
                 }
                 console.log(`✅ ${DB.countries.length} دولة | ${DB.wilayas.length} ولاية | ${DB.postOffices.length} مكتب بريد`);
                 initApp();
@@ -162,12 +210,7 @@
             applySettings();
             switchTab('countries');
             setupEvents();
-            // Service Worker for offline
-            if ('serviceWorker' in navigator) {
-                const swCode = `self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{if(res.ok){const c=res.clone();caches.open('v2').then(cache=>cache.put(e.request,c));}return res;}).catch(()=>caches.match(e.request))));});`;
-                const blob = new Blob([swCode], { type: 'application/javascript' });
-                navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
-            }
+            // لا Service Worker: المتصفحات ترفض تسجيله من Blob، والبيانات محفوظة أصلاً في localStorage أعلاه
         }
 
         function applySettings() {
@@ -427,7 +470,7 @@
                     <div class="setting-item"><label>📥 استيراد المفضلة</label><input type="file" accept=".json" onchange="importFav(event)" style="font-family:inherit;"></div>
                     <div class="setting-item"><label>🗑️ مسح المفضلة</label><button onclick="if(confirm('متأكد؟')){favorites={countries:[],wilayas:[],postOffices:[]};saveFavorites();renderSettings();showToast('تم المسح');}" style="padding:8px 16px;border-radius:20px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-family:inherit;">مسح الكل</button></div>
                     <div class="setting-item"><label>📋 سجل البحث (${searchHistory.length})</label><button onclick="searchHistory=[];localStorage.setItem('sh_v2','[]');renderSettings();showToast('تم مسح السجل');" style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--border);cursor:pointer;background:var(--surface);color:var(--text);font-family:inherit;">مسح السجل</button></div>
-                    <div class="setting-item"><label>🔄 تحديث البيانات من الملف</label><button onclick="localStorage.removeItem('app_data_v2');location.reload();" style="padding:8px 16px;border-radius:20px;border:none;background:var(--success);color:#fff;cursor:pointer;font-family:inherit;">تحديث الآن</button></div>
+                    <div class="setting-item"><label>🔄 تحديث البيانات من الملف</label><button onclick="localStorage.removeItem('app_data_v3');localStorage.removeItem('app_data_v2');location.reload();" style="padding:8px 16px;border-radius:20px;border:none;background:var(--success);color:#fff;cursor:pointer;font-family:inherit;">تحديث الآن</button></div>
                 </div>`;
         }
 
@@ -489,6 +532,6 @@
         loadData();
     </script>
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

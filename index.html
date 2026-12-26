@@ -66,12 +66,46 @@ h2.title{font-size:32px;font-weight:800;margin-bottom:8px}
 .box img.qr{width:170px;height:170px;background:#fff;padding:10px;border-radius:14px}
 footer{background:var(--brand);color:#fff;text-align:center;padding:30px 16px;margin-top:50px;line-height:2}
 footer a{color:#ffd97a}
+
+.topsearch{position:relative;display:flex;align-items:center;gap:8px}
+#topSearchBtn{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer}
+#topSearch{font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:#fff;color:#102a43;width:270px;max-width:62vw}
+#topResults{position:absolute;top:calc(100% + 10px);inset-inline-start:0;width:min(430px,92vw);max-height:70vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 50px rgba(0,0,0,.28);padding:8px;z-index:80}
+#topResults a{display:block;text-decoration:none;padding:11px 12px;border-radius:12px}
+#topResults a:hover{background:var(--bg)}
+#topResults b{display:block;font-size:18px;line-height:1.45}
+#topResults span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:4px 0 0 5px;font-size:14px;font-weight:700;color:var(--muted)}
+#topResults .none{padding:16px;text-align:center;color:var(--muted);font-weight:700}
+@media(max-width:900px){#topSearch{display:none;width:min(78vw,430px)} .topsearch.open #topSearch{display:block} .topsearch.open{order:5;flex-basis:100%} .topsearch.open #topResults{width:min(94vw,520px)}}
 @media(max-width:760px){.hero,.about{grid-template-columns:1fr}body{font-size:17px}nav a{padding:7px 9px;font-size:15.5px}.logo{font-size:18px}}
+
+/* تجاوب الشاشات: هاتف / تابلت / حاسوب */
+img,video,canvas,svg{max-width:100%}
+@media(min-width:1025px){.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+@media(min-width:641px) and (max-width:1024px){
+  .nav{gap:10px}.logo{font-size:19px}nav a{font-size:16px;padding:7px 9px}
+  .hero{grid-template-columns:1.15fr .85fr;gap:20px}.hero h1{font-size:38px}
+  .grid{grid-template-columns:repeat(2,1fr)}#topSearch{width:210px}
+}
+@media(max-width:640px){
+  body{font-size:16.5px}.nav{padding:9px 12px;gap:8px}
+  .logo{order:1;flex-basis:100%;font-size:clamp(16px,5.2vw,20px);white-space:nowrap}
+  .logo .atom{font-size:20px;padding:3px 8px}
+  .topsearch{order:2}#themeBtn{order:3}
+  nav{order:4;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;margin-inline-start:0}nav a{white-space:nowrap;font-size:15.5px;padding:7px 9px}
+  main{padding:0 12px 34px}section{padding:34px 0 6px}.hero{grid-template-columns:1fr;padding-top:28px}
+  .hero h1{font-size:31px}.hero .sub{font-size:18px}.btn{padding:12px 20px;font-size:18px}
+  .grid,.files,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar input,.toolbar select{flex:1 1 100%;min-width:0}h2.title{font-size:27px}
+}
 </style>
 </head>
 <body>
+<div id="kadri-mirror" style="background:#083a57;color:#ffe9a8;text-align:center;padding:6px 10px;font-size:14px;font-family:Tahoma,Arial,sans-serif">رابط بديل دائم للموقع إن تعذر هذا الرابط: <a id="kadri-mirror-link" href="https://kadri68.github.io/educational-apps/" style="color:#fff;font-weight:bold">kadri68.github.io/educational-apps</a> احفظه عندك</div>
+<script>if(location.hostname.endsWith('github.io')){var l=document.getElementById('kadri-mirror-link');l.href='https://kadrimohammed-official-website.netlify.app/';l.textContent='kadrimohammed-official-website.netlify.app';}</script>
 <header><div class="nav">
 <div class="logo"><span class="atom">⚛️</span> الموقع الرسمي للأستاذ محمد قادري</div>
+<div class="topsearch" id="topSearchBox"><button id="topSearchBtn" type="button" aria-label="بحث التطبيقات">🔍 بحث</button><input id="topSearch" type="search" placeholder="ابحث في كل التطبيقات..." autocomplete="off" aria-label="بحث في كل التطبيقات"><div id="topResults" hidden></div></div>
 <nav>
 <a href="#home">الرئيسية</a><a href="#about">عن الأستاذ</a><a href="#apps">التطبيقات التعليمية</a>
 <a href="#tools">أدوات وخدمات</a><a href="#kadripro">تطبيقات قادري برو</a><a href="#files">ملفات ودروس</a><a href="#contact">تواصل</a>
@@ -85,7 +119,7 @@ footer a{color:#ffd97a}
 <p class="sub">أ. محمد قادري — أستاذ الفيزياء بثانوية محمد الأخضر الفيلالي بغرداية. محاكاة وحسابات تفاعلية متوافقة مع المنهاج الجزائري، لتبسيط المفاهيم ودعم التعلم بالفهم والتجربة.</p>
 <div class="btns"><a class="btn" href="#apps">استكشف التطبيقات</a><a class="btn alt" href="#about">عن الأستاذ</a></div>
 <div class="stats">
-<div class="stat"><b>25</b>تطبيقاً تعليمياً</div>
+<div class="stat"><b>28</b>تطبيقاً تعليمياً</div>
 <div class="stat"><b>21</b>أداة وخدمة</div>
 <div class="stat"><b>33+</b>سنة خبرة في التدريس</div>
 <div class="stat"><b>6</b>تطبيقات قادري برو</div>
@@ -100,7 +134,7 @@ footer a{color:#ffd97a}
 <div>
 <p><b>الأستاذ محمد قادري</b>، أستاذ مادة الفيزياء، يتمتع بخبرة تربوية تزيد عن 33 سنة في التدريس بالتعليم الثانوي. يهتم بتبسيط المفاهيم الفيزيائية وتوظيف التقنيات الحديثة والذكاء الاصطناعي في التعليم، من خلال تصميم تطبيقات ومحاكاة تفاعلية متوافقة مع المنهاج الجزائري، تهدف إلى دعم التعلم والفهم العميق لدى التلاميذ.</p>
 <p>يهدف هذا الموقع إلى توفير فضاء تعليمي رقمي يضم تجارب ومحاكاة فيزيائية وكيميائية، يضع خبرة الأستاذ الطويلة في خدمة التلميذ والأستاذ على حد سواء: دعم التعلم الذاتي للتلميذ، وتسهيل فهم الدروس النظرية من خلال التطبيق العملي، وتوفير أدوات رقمية حديثة للأساتذة، وتعزيز التعلم القائم على الفهم والتجربة.</p>
-<div class="quote"><b>فلسفة التعليم:</b> «الفيزياء ليست مجرد مجموعة من الصيغ للحفظ، بل هي طريقة لفهم المبادئ الأساسية التي تحكم كوننا. هدفي هو خلق تجارب تعلم تمكن الطلاب من التفكير كفيزيائيين: طرح الأسئلة، بناء النماذج، واختبار الفرضيات.»</div>
+<div class="quote"><b>فلسفة التعليم:</b> «الفيزياء ليست مجموعة صيغ تُحفظ وتُنسى، بل هي لغة الكون وطريقتنا لفهم القوانين التي تحكم كل ما حولنا، من سقوط حجر إلى حركة الكواكب. لذلك أحرص على إنشاء تجارب تعلّم تفاعلية يلمسها الطالب بيده ويجرّبها بنفسه، فتتحول الصيغة الجامدة إلى مشهد حيّ، ويتعلم أن يفكر كفيزيائي: يطرح السؤال، يبني النموذج، يختبر الفرضية، ويستنتج بنفسه. فالمعرفة التي تُبنى بالتجربة تبقى، والتي تُحفظ وحدها تزول.»</div>
 <p>ويؤمن الأستاذ محمد قادري بأن تطوير التعليم يمر عبر الجمع بين الخبرة التربوية العميقة ومواكبة التطور التكنولوجي، من أجل مدرسة عصرية تُنمّي التفكير العلمي وتخدم المتعلم.</p>
 </div></div>
 </section>
@@ -114,16 +148,21 @@ footer a{color:#ffd97a}
 <select id="level"><option value="">كل المستويات</option><option>ثانوي</option><option>جامعي</option><option>عام</option></select>
 </div>
 <div id="eduList">
-<div class="group" data-group="الميكانيكا والفلك"><h3><span class="gicon" style="background:#2f80ed">🪐</span>الميكانيكا والفلك <span class="count">4</span></h3><div class="grid">
+<div class="group" data-group="الميكانيكا والفلك"><h3><span class="gicon" style="background:#2f80ed">🪐</span>الميكانيكا والفلك <span class="count">5</span></h3><div class="grid">
 <article class="card" data-title="حركة الأقمار الصناعية وقوانين كبلر" data-desc="محاكاة حركة الأقمار الاصطناعية وتطبيق قوانين كبلر وميكانيكا المدارات." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🪐</div><h4>حركة الأقمار الصناعية وقوانين كبلر</h4><p>محاكاة حركة الأقمار الاصطناعية وتطبيق قوانين كبلر وميكانيكا المدارات.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="kepler/">فتح التطبيق</a></article>
 <article class="card" data-title="محاكي السقوط الشاقولي" data-desc="سقوط الأجسام في الهواء مع الاحتكاك ودافعة أرخميدس والسقوط الحر." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🪐</div><h4>محاكي السقوط الشاقولي</h4><p>سقوط الأجسام في الهواء مع الاحتكاك ودافعة أرخميدس والسقوط الحر.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="vertical-fall/">فتح التطبيق</a></article>
 <article class="card" data-title="حركة القذائف في مجال الثقالة" data-desc="مسار القذيفة والمدى والذروة وتأثير زاوية القذف والسرعة الابتدائية." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🪐</div><h4>حركة القذائف في مجال الثقالة</h4><p>مسار القذيفة والمدى والذروة وتأثير زاوية القذف والسرعة الابتدائية.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="projectile/">فتح التطبيق</a></article>
 <article class="card" data-title="الحركات المستقيمة ورسم البيانات الثلاثة" data-desc="الحركات المستقيمة المنتظمة والمتغيرة مع رسم بيانات الموضع والسرعة والتسارع." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🪐</div><h4>الحركات المستقيمة ورسم البيانات الثلاثة</h4><p>الحركات المستقيمة المنتظمة والمتغيرة مع رسم بيانات الموضع والسرعة والتسارع.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="rectilinear-motion/">فتح التطبيق</a></article>
+<article class="card" data-title="النواس البسيط والاهتزازات الميكانيكية" data-desc="تأرجح النواس ودوره وتواتره وتأثير الطول والجاذبية والكتلة مع رسم الاستطالة والسرعة والطاقة." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#2f80ed22;color:#2f80ed">🕰️</div><h4>النواس البسيط والاهتزازات الميكانيكية</h4><p>تأرجح النواس ودوره وتواتره وتأثير الطول والجاذبية والكتلة مع رسم الاستطالة والسرعة والطاقة.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="pendulum/">فتح التطبيق</a></article>
 </div></div>
-<div class="group" data-group="الكهرباء والدوائر"><h3><span class="gicon" style="background:#d99a00">⚡</span>الكهرباء والدوائر <span class="count">3</span></h3><div class="grid">
+<div class="group" data-group="البصريات"><h3><span class="gicon" style="background:#0e7c86">🔍</span>البصريات <span class="count">1</span></h3><div class="grid">
+<article class="card" data-title="العدسات الرقيقة وتكوين الصور" data-desc="عدسة مجمعة ومفرقة ورسم الأشعة الرئيسة وموضع الصورة والتكبير وتصنيفها." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#0e7c8622;color:#0e7c86">🔍</div><h4>العدسات الرقيقة وتكوين الصور</h4><p>عدسة مجمعة ومفرقة ورسم الأشعة الرئيسة وموضع الصورة والتكبير وتصنيفها.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="lenses/">فتح التطبيق</a></article>
+</div></div>
+<div class="group" data-group="الكهرباء والدوائر"><h3><span class="gicon" style="background:#d99a00">⚡</span>الكهرباء والدوائر <span class="count">4</span></h3><div class="grid">
 <article class="card" data-title="راسم الاهتزاز المهبطي — مكثفة ووشيعة" data-desc="دراسة الإشارات الكهربائية في دارات المكثفة والوشيعة وتحليل تغير الجهد والتيار مع الزمن." data-subject="فيزياء" data-level="ثانوي / جامعي"><div class="cicon" style="background:#d99a0022;color:#d99a00">⚡</div><h4>راسم الاهتزاز المهبطي — مكثفة ووشيعة</h4><p>دراسة الإشارات الكهربائية في دارات المكثفة والوشيعة وتحليل تغير الجهد والتيار مع الزمن.</p><div class="meta"><span>فيزياء</span><span>ثانوي / جامعي</span></div><a class="open" href="oscilloscope/">فتح التطبيق</a></article>
 <article class="card" data-title="دراسة ثنائي القطب RC" data-desc="شحن وتفريغ المكثفة وحساب ثابت الزمن وتغير التوتر والشدة لحظياً." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#d99a0022;color:#d99a00">⚡</div><h4>دراسة ثنائي القطب RC</h4><p>شحن وتفريغ المكثفة وحساب ثابت الزمن وتغير التوتر والشدة لحظياً.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="rc/">فتح التطبيق</a></article>
 <article class="card" data-title="دراسة ثنائي القطب RL" data-desc="التحريض الذاتي في الوشيعة وتأسيس وانقطاع التيار الكهربائي." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#d99a0022;color:#d99a00">⚡</div><h4>دراسة ثنائي القطب RL</h4><p>التحريض الذاتي في الوشيعة وتأسيس وانقطاع التيار الكهربائي.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="rl/">فتح التطبيق</a></article>
+<article class="card" data-title="قانون أوم والدارة الكهربائية" data-desc="مولد ومقاومات على التسلسل والتفرع وقياس التوتر والتيار والقدرة في كل فرع." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#d99a0022;color:#d99a00">🔌</div><h4>قانون أوم والدارة الكهربائية</h4><p>مولد ومقاومات على التسلسل والتفرع وقياس التوتر والتيار والقدرة في كل فرع.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="ohm-circuit/">فتح التطبيق</a></article>
 </div></div>
 <div class="group" data-group="النووي والحرارة والطاقة"><h3><span class="gicon" style="background:#c75146">☢️</span>النووي والحرارة والطاقة <span class="count">4</span></h3><div class="grid">
 <article class="card" data-title="قانون التناقص الإشعاعي" data-desc="الانحلال الإشعاعي للأنوية غير المستقرة وزمن نصف العمر وثابت النشاط." data-subject="فيزياء" data-level="ثانوي"><div class="cicon" style="background:#c7514622;color:#c75146">☢️</div><h4>قانون التناقص الإشعاعي</h4><p>الانحلال الإشعاعي للأنوية غير المستقرة وزمن نصف العمر وثابت النشاط.</p><div class="meta"><span>فيزياء</span><span>ثانوي</span></div><a class="open" href="radioactive-decay/">فتح التطبيق</a></article>
@@ -182,7 +221,7 @@ footer a{color:#ffd97a}
 <article class="card" data-title="دليل المواقع العلمية" data-desc="مواقع علمية موثوقة للفيزياء والعلوم العامة." data-subject="تثقيف" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>دليل المواقع العلمية</h4><p>مواقع علمية موثوقة للفيزياء والعلوم العامة.</p><div class="meta"><span>تثقيف</span><span>عام</span></div><a class="open" href="science-sites/">فتح التطبيق</a></article>
 <article class="card" data-title="دليل المواقع الدينية والتثقيفية" data-desc="مواقع إسلامية وتثقيفية مختارة بعناية." data-subject="تثقيف" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>دليل المواقع الدينية والتثقيفية</h4><p>مواقع إسلامية وتثقيفية مختارة بعناية.</p><div class="meta"><span>تثقيف</span><span>عام</span></div><a class="open" href="islamic-sites/">فتح التطبيق</a></article>
 <article class="card" data-title="أكواد وتنسيقات الألوان" data-desc="أكواد الألوان بصيغها المختلفة وأدوات تنسيقها." data-subject="تقنية" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>أكواد وتنسيقات الألوان</h4><p>أكواد الألوان بصيغها المختلفة وأدوات تنسيقها.</p><div class="meta"><span>تقنية</span><span>عام</span></div><a class="open" href="color-codes/">فتح التطبيق</a></article>
-<article class="card" data-title="لعبة صياح التفاعلية" data-desc="لعبة تفاعلية خفيفة للترفيه." data-subject="ترفيه" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>لعبة صياح التفاعلية</h4><p>لعبة تفاعلية خفيفة للترفيه.</p><div class="meta"><span>ترفيه</span><span>عام</span></div><a class="open" href="sayah-game/">فتح التطبيق</a></article>
+<article class="card" data-title="لعبة سايح التفاعلية" data-desc="لعبة تفاعلية خفيفة للترفيه." data-subject="ترفيه" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>لعبة سايح التفاعلية</h4><p>لعبة تفاعلية خفيفة للترفيه.</p><div class="meta"><span>ترفيه</span><span>عام</span></div><a class="open" href="sayah-game/">فتح التطبيق</a></article>
 <article class="card" data-title="لعبة سفيان المتميزة" data-desc="لعبة تفاعلية خفيفة للترفيه." data-subject="ترفيه" data-level="عام"><div class="cicon" style="background:#7a4a8e22;color:#7a4a8e">📺</div><h4>لعبة سفيان المتميزة</h4><p>لعبة تفاعلية خفيفة للترفيه.</p><div class="meta"><span>ترفيه</span><span>عام</span></div><a class="open" href="sufyan-game/">فتح التطبيق</a></article>
 </div></div>
 </section>
@@ -222,9 +261,9 @@ footer a{color:#ffd97a}
 <script>
 const q=document.getElementById('search'),subj=document.getElementById('subject'),lvl=document.getElementById('level');
 function applyFilter(){
-  const t=q.value.trim().toLowerCase();let visible=0;
+  const t=norm(q.value.trim());let visible=0;
   document.querySelectorAll('#eduList .card').forEach(c=>{
-    const ok=(!t||(c.dataset.title+' '+c.dataset.desc).toLowerCase().includes(t))
+    const ok=(!t||norm(c.dataset.title+' '+c.dataset.desc).includes(t))
       &&(!subj.value||c.dataset.subject===subj.value)
       &&(!lvl.value||c.dataset.level.includes(lvl.value));
     c.style.display=ok?'':'none';if(ok)visible++;
@@ -236,6 +275,29 @@ function applyFilter(){
   document.getElementById('empty').style.display=visible?'none':'block';
 }
 [q,subj,lvl].forEach(el=>el.addEventListener('input',applyFilter));
+
+function norm(t){return (t||'').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim()}
+const topBox=document.getElementById('topSearchBox'),topQ=document.getElementById('topSearch'),topBtn=document.getElementById('topSearchBtn'),topRes=document.getElementById('topResults');
+const allApps=[...document.querySelectorAll('#eduList .card[data-title], #tools .card[data-title]')].map(c=>({
+  title:c.dataset.title,desc:c.dataset.desc,subject:c.dataset.subject,level:c.dataset.level,
+  href:c.querySelector('a.open').getAttribute('href'),
+  section:c.closest('#tools')?'أدوات وخدمات':'تعليمي'
+}));
+function esc(t){return t.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function topSearch(){
+  const t=norm(topQ.value);
+  if(!t){topRes.hidden=true;topRes.innerHTML='';return}
+  const hits=allApps.filter(a=>norm(a.title+' '+a.desc+' '+a.subject+' '+a.href).includes(t)).slice(0,14);
+  topRes.innerHTML=hits.length?hits.map(a=>'<a href="'+esc(a.href)+'"><b>'+esc(a.title)+'</b><span>'+esc(a.section)+'</span><span>'+esc(a.subject)+'</span><span>'+esc(a.level)+'</span></a>').join(''):'<div class="none">لا توجد نتائج مطابقة</div>';
+  topRes.hidden=false;
+}
+topQ.addEventListener('input',topSearch);
+topQ.addEventListener('focus',topSearch);
+topBtn.addEventListener('click',()=>{topBox.classList.toggle('open');if(topBox.classList.contains('open')||innerWidth>900)topQ.focus()});
+document.addEventListener('click',e=>{if(!topBox.contains(e.target))topRes.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')topRes.hidden=true});
+if(new URLSearchParams(location.search).get('search')==='1'){topBox.classList.add('open');setTimeout(()=>{scrollTo({top:0});topQ.focus()},60)}
+
 const btn=document.getElementById('themeBtn');
 function setTheme(d){document.body.classList.toggle('dark',d);btn.textContent=d?'☀️ نهاري':'🌙 ليلي';try{localStorage.setItem('kadri-theme',d?'dark':'light')}catch(e){}}
 let saved=null;try{saved=localStorage.getItem('kadri-theme')}catch(e){}

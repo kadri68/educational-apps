@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مختبر الأستاذ محمد قادري المتكامل</title>
+    <title>حاسبة الكتلة المولية</title>
     <style>
         /* الحفاظ على الخط الصغير جداً بناءً على طلبك */
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 15px; background-color: #f8fafc; padding: 5px; color: #1e293b; }
         .container { max-width: 480px; margin: auto; background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
         
-        .dev-info { background: #f0f9ff; padding: 8px; border-right: 4px solid #0284c7; border-radius: 4px; margin-bottom: 12px; line-height: 1.4; font-size: 11px; }
         h2 { text-align: center; color: #0c4a6e; font-size: 16px; margin: 5px 0 12px 0; border-bottom: 2px solid #38bdf8; padding-bottom: 5px; }
         
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -33,23 +32,59 @@
         .res-row { display: flex; justify-content: space-between; border-bottom: 1px solid #d1fae5; padding: 4px 0; }
         .res-val { font-weight: bold; color: #064e3b; direction: ltr; }
         .perc-tags { margin-top: 8px; font-size: 11px; color: #64748b; background: #fff; padding: 5px; border-radius: 4px; }
-        .footer { text-align: center; margin-top: 15px; font-size: 10.5px; color: #94a3b8; border-top: 1px solid #f1f5f9; padding-top: 8px; }
         .note { font-size: 12px; color: #d97706; font-weight: bold; margin-bottom: 5px; display: none; }
     </style>
+<style id="kadri-responsive">
+/* kadri-responsive: phone <=640px, tablet 641-1024px, desktop >1024px */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+div,section,article,main,header,footer,form,fieldset{min-width:0;max-width:100%}
+img,video,canvas,svg{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%}
+button{white-space:normal;overflow-wrap:break-word}
+table{max-width:100%}
+h1,h2,h3{overflow-wrap:break-word}
+.periodic-table-container{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  body{line-height:1.6}
+  h1{font-size:clamp(1.3rem,6vw,1.8rem);line-height:1.4}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  #kadri-backbar{font-size:14px!important;justify-content:center!important;text-align:center}
+  #kadri-footer{font-size:14px!important}
+}
+@media (min-width:641px) and (max-width:1024px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  img,video,canvas,svg{max-width:100%;height:auto}
+  input,select,textarea,button{max-width:100%}
+}
+@media (min-width:1025px){
+  img,video,canvas,svg{max-width:100%;height:auto}
+  table{max-width:100%}
+  input,select,textarea,button{max-width:100%}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,480px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center;flex:1 1 auto">حاسبة الكتلة المولية</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">🔍 بحث</a></div>
 
 
 <div class="container">
-    <div class="dev-info">
-        <strong>المطور:</strong> الأستاذ محمد قادري<br>
-        أستاذ مادة الفيزياء ثانوية محمد الأخضر فيلالي<br>
-        ولاية غرداية - الجزائر<br>
-        Email: kadri68@gmail.com | Phone: 
-    </div>
+    
 
-    <h2>حاسبة الكيمياء الفيزيائية المتكاملة</h2>
+    <h1 style="text-align:center;color:#0c4a6e;font-size:20px;margin:5px 0 12px;border-bottom:2px solid #38bdf8;padding-bottom:5px">حاسبة الكيمياء الفيزيائية المتكاملة</h1>
 
     <div class="grid">
         <div class="full-width">
@@ -102,10 +137,6 @@
         <div id="results_list"></div>
         <div id="perc_analysis" class="perc-tags"></div>
     </div>
-
-    <div class="footer">
-        جميع الحقوق محفوظة للأستاذ محمد قادري - غرداية © 2026
-    </div>
 </div>
 
 <script>
@@ -113,7 +144,9 @@
     const atomicWeights = {
         'H': 1.008, 'He': 4.003, 'Li': 6.94, 'Be': 9.01, 'B': 10.81, 'C': 12.01, 'N': 14.01, 'O': 16.00, 'F': 19.00, 'Ne': 20.18,
         'Na': 22.99, 'Mg': 24.31, 'Al': 26.98, 'Si': 28.09, 'P': 30.97, 'S': 32.06, 'Cl': 35.45, 'K': 39.10, 'Ca': 40.08, 'Fe': 55.85,
-        'Cu': 63.55, 'Zn': 65.38, 'Ag': 107.87, 'I': 126.90, 'Au': 196.97, 'Pb': 207.2, 'Br': 79.90, 'Hg': 200.59
+        'Cu': 63.55, 'Zn': 65.38, 'Ag': 107.87, 'I': 126.90, 'Au': 196.97, 'Pb': 207.2, 'Br': 79.90, 'Hg': 200.59,
+        'Cr': 52.00, 'Mn': 54.94, 'Ni': 58.69, 'Co': 58.93, 'Ba': 137.33, 'Sr': 87.62, 'Sn': 118.71, 'Pt': 195.08,
+        'Cd': 112.41, 'As': 74.92, 'Se': 78.97, 'V': 50.94, 'Ti': 47.87, 'Zr': 91.22, 'Mo': 95.95, 'W': 183.84, 'U': 238.03
     };
 
     // قاعدة بيانات الكتل الحجمية التقريبية لأشهر المركبات (g/mL)
@@ -136,27 +169,46 @@
     };
 
     function parseFormula(formula) {
-        let stack = [{}];
+        // تطبيع: أرقام سفلية يونيكود ومسافات
+        const subs = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+        const f = formula.replace(/[₀-₉]/g, c => subs[c]).replace(/\s+/g, '');
         let i = 0;
-        while (i < formula.length) {
-            let char = formula[i];
-            if (char === '(') { stack.push({}); i++; }
-            else if (char === ')') {
-                i++; let numStr = "";
-                while (i < formula.length && /[0-9]/.test(formula[i])) { numStr += formula[i]; i++; }
-                let mult = parseInt(numStr) || 1;
-                let popped = stack.pop();
-                for (let el in popped) stack[stack.length-1][el] = (stack[stack.length-1][el] || 0) + popped[el] * mult;
-            } else if (/[A-Z]/.test(char)) {
-                let element = char; i++;
-                if (i < formula.length && /[a-z]/.test(formula[i])) { element += formula[i]; i++; }
-                let numStr = "";
-                while (i < formula.length && /[0-9]/.test(formula[i])) { numStr += formula[i]; i++; }
-                let count = parseInt(numStr) || 1;
-                stack[stack.length-1][element] = (stack[stack.length-1][element] || 0) + count;
-            } else i++;
+        function parseNumber() {
+            let n = '';
+            while (i < f.length && /[0-9]/.test(f[i])) { n += f[i]; i++; }
+            return n === '' ? 1 : parseInt(n, 10);
         }
-        return stack[0];
+        function parseGroup(endChar) {
+            const counts = {};
+            while (i < f.length) {
+                const ch = f[i];
+                if (endChar && ch === endChar) { i++; return counts; }
+                if (ch === '(' || ch === '[' || ch === '{') {
+                    i++;
+                    const inner = parseGroup(ch === '(' ? ')' : (ch === '[' ? ']' : '}'));
+                    if (!inner) return null;
+                    const mult = parseNumber();
+                    for (const el in inner) counts[el] = (counts[el] || 0) + inner[el] * mult;
+                } else if (ch === '.' || ch === '·' || ch === '*') {
+                    // هيدرات مثل CuSO4·5H2O : المعامل يضرب بقية الصيغة
+                    i++;
+                    const mult = parseNumber();
+                    const rest = parseGroup(endChar);
+                    if (!rest) return null;
+                    for (const el in rest) counts[el] = (counts[el] || 0) + rest[el] * mult;
+                    return counts;
+                } else if (/[A-Z]/.test(ch)) {
+                    let el = ch; i++;
+                    if (i < f.length && /[a-z]/.test(f[i])) { el += f[i]; i++; }
+                    counts[el] = (counts[el] || 0) + parseNumber();
+                } else {
+                    return null; // رمز غير صالح أو قوس إغلاق زائد
+                }
+            }
+            return endChar ? null : counts; // قوس غير مغلق
+        }
+        const result = parseGroup(null);
+        return (result && Object.keys(result).length) ? result : null;
     }
 
     function calculate() {
@@ -172,9 +224,18 @@
         const N_in = parseFloat(document.getElementById('particles').value);
 
         if (!formulaInput) { alert("أدخل الصيغة أولاً"); return; }
+        const purityRaw = parseFloat(document.getElementById('purity').value);
+        if (!isNaN(purityRaw) && (purityRaw <= 0 || purityRaw > 100)) { alert("النقاوة يجب أن تكون بين 0 و100٪"); return; }
+        if (!isNaN(Vs) && Vs <= 0) { alert("حجم المحلول يجب أن يكون أكبر من الصفر"); return; }
+        if ((!isNaN(rhoInput) && rhoInput <= 0) || (!isNaN(m_in) && m_in < 0) ||
+            (!isNaN(v_ech_in) && v_ech_in <= 0) || (!isNaN(n_in) && n_in < 0) ||
+            (!isNaN(vg_in) && vg_in < 0) || (!isNaN(N_in) && N_in < 0)) {
+            alert("تحقق من القيم المدخلة: لا تقبل قيماً سالبة أو صفرية في الحجوم والكثافة."); return;
+        }
         
         // 1. حساب الكتلة المولية M
         const elements = parseFormula(formulaInput);
+        if (!elements) { alert("صيغة غير صالحة، تحقق من الأقواس والرموز (مثال: Ca(OH)2 أو CuSO4·5H2O)"); return; }
         let M = 0;
         for (let el in elements) {
             if (atomicWeights[el]) M += atomicWeights[el] * elements[el];
@@ -233,7 +294,7 @@
             v_ech_calc = m_tot_calc / usedRho;
         }
 
-        let C = !isNaN(Vs) ? (n / Vs) : null;
+        let C = (!isNaN(Vs) && Vs > 0) ? (n / Vs) : null;
 
         // 5. عرض النتائج
         let resHTML = `
@@ -283,6 +344,6 @@
 </script>
 
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:14px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

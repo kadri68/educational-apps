@@ -78,17 +78,6 @@ header {
   box-shadow: 0 4px 8px rgba(156,39,176,0.4);
 }
 
-.developer-btn {
-  background: var(--teal);
-  color: white;
-  border-color: var(--teal);
-}
-
-.developer-btn:hover {
-  background: #00695c;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0,150,136,0.4);
-}
 
 /* أزرار التحكم العلوية */
 .top-controls {
@@ -599,9 +588,6 @@ header {
   background: var(--purple);
 }
 
-.developer-header {
-  background: var(--teal);
-}
 
 .modal-body {
   line-height: 1.6;
@@ -638,14 +624,6 @@ header {
   transform: translateY(-2px);
 }
 
-.developer-close {
-  background: var(--teal);
-}
-
-.developer-close:hover {
-  background: #00695c;
-  transform: translateY(-2px);
-}
 
 /* أزرار المشاركة بألوان متباينة */
 .share-buttons {

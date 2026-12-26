@@ -9,9 +9,6 @@ const ageCalculatorForm = document.getElementById('ageCalculatorForm');
 const resultsDiv = document.getElementById('results');
 const copyInfoBtn = document.getElementById('copyInfoBtn');
 const printBtn = document.getElementById('printBtn');
-const aboutMeBtn = document.getElementById('aboutMeBtn');
-const aboutMeModal = document.getElementById('aboutMeModal');
-const closeButton = document.querySelector('.close-button');
 const darkModeToggleBtn = document.getElementById('darkModeToggle');
 
 // --- Algerian Gregorian month names (as requested by user) ---
@@ -274,9 +271,9 @@ function calculateAge(event) {
                 alertMessage('اليوم الهجري المدخل غير صالح. الرجاء إدخال يوم بين 1 و 30.');
                 return;
             }
-            // Specific check for Dhul-Hijjah in a common year
-            if (month === 12 && day === 30 && hijriMonthLength(year, 12) === 29) {
-                 alertMessage('اليوم المدخل غير صالح لشهر ذو الحجة في هذه السنة (29 يومًا فقط).');
+            // Day must exist in that Hijri month (29 or 30 days)
+            if (day > hijriMonthLength(year, month)) {
+                 alertMessage('اليوم المدخل غير موجود في هذا الشهر الهجري (29 يومًا فقط في هذه السنة).');
                  return;
             }
 
@@ -396,22 +393,8 @@ printBtn.addEventListener('click', () => {
     window.print();
 });
 
-// Show "About Me" modal
-aboutMeBtn.addEventListener('click', () => {
-    aboutMeModal.style.display = 'flex'; // Use flex to center the modal
-});
 
-// Close "About Me" modal via close button
-closeButton.addEventListener('click', () => {
-    aboutMeModal.style.display = 'none';
-});
 
-// Close "About Me" modal if user clicks outside of it
-window.addEventListener('click', (event) => {
-    if (event.target === aboutMeModal) {
-        aboutMeModal.style.display = 'none';
-    }
-});
 
 // --- Custom Alert Function (replaces window.alert for better UX) ---
 function alertMessage(message) {

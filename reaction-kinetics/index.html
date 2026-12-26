@@ -211,27 +211,6 @@
         .slow-reaction { background: #c8e6c9; }
         .medium-reaction { background: #fff3e0; }
 
-        /* تنسيق قسم المطور */
-        #developer-info {
-            text-align: center;
-        }
-
-        #developer-info .developer-details p {
-            font-size: 1.6rem;
-            margin-bottom: 10px;
-            color: #333;
-        }
-
-        #developer-info .developer-details a {
-            color: #007bff;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        #developer-info .developer-details a:hover {
-            text-decoration: underline;
-        }
-
         /* استجابة التصميم للشاشات الصغيرة */
         @media (max-width: 768px) {
             body {
@@ -288,14 +267,58 @@
                 min-width: unset; /* لإلغاء الحد الأدنى للعرض */
                 width: 100%; /* لجعلها تأخذ العرض الكامل */
             }
-            #developer-info .developer-details p {
-                font-size: 1.4rem;
-            }
         }
     </style>
+<style id="kadri-responsive">
+html,body{overflow-x:hidden;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,canvas,svg{max-width:100%;height:auto}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea,button{max-width:100%;box-sizing:border-box}
+button{white-space:normal;overflow-wrap:break-word}
+pre{max-width:100%;overflow-x:auto}
+.container,.app-container,.main-container,.wrapper,main,section,article,header,footer,nav{max-width:100%}
+[class*="card"]{max-width:100%;overflow-wrap:break-word}
+@media (max-width:640px){
+  body{line-height:1.7}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  h2{font-size:1.3rem;line-height:1.4}
+  button,input,select,textarea{font-size:16px;min-height:40px}
+  table{font-size:14px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
+}
+@media (min-width:641px) and (max-width:1024px){
+  body{line-height:1.7}
+  h1{font-size:1.9rem;line-height:1.4;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  table{font-size:15px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
+}
+@media (min-width:1025px){
+  body{line-height:1.7}
+  h1{font-size:2.1rem;line-height:1.35;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  .container,.app-container,.main-container{max-width:100%}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,1200px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 10px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center">المتابعة الزمنية لتحول كيميائي</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold">🔍 بحث</a></div>
 
     <div class="container">
         <div class="header">
@@ -363,12 +386,6 @@
                 <h3>🔬 التقنيات الحديثة</h3>
                 <p>الليزر والطيف والمحاكاة</p>
             </button>
-
-            <!-- زر معلومات المطور الجديد -->
-            <button class="topic-button" onclick="showContent('developer-info')">
-                <h3>🧑‍💻 معلومات المطور</h3>
-                <p>تعرف على الأستاذ محمد قادري</p>
-            </button>
         </div>
 
         <!-- محتوى حركية التفاعلات -->
@@ -379,9 +396,9 @@
             <p>الحركية الكيميائية هي فرع من الكيمياء الفيزيائية يدرس سرعة التفاعلات الكيميائية (معدل التفاعل) والعوامل التي تؤثر عليها. تهتم بفهم كيفية تغير تراكيز المواد المتفاعلة والناتجة مع الزمن، وكيفية حدوث التفاعلات على المستوى الجزيئي.</p>
 
             <div class="formula">
-                معدل التفاعل = $ - \frac{1}{a} \frac{d[A]}{dt} = - \frac{1}{b} \frac{d[B]}{dt} = + \frac{1}{c} \frac{d[C]}{dt} = + \frac{1}{d} \frac{d[D]}{dt} $
+                معدل التفاعل = <span dir="ltr">−(1/a)·d[A]/dt = −(1/b)·d[B]/dt = +(1/c)·d[C]/dt = +(1/d)·d[D]/dt</span>
                 <br>
-                حيث: $aA + bB \to cC + dD$
+                حيث: <span dir="ltr">aA + bB → cC + dD</span>
             </div>
 
             <h3>أهمية دراسة الحركية</h3>
@@ -415,11 +432,11 @@
 
             <div class="example-box">
                 <h4>أمثلة على التفاعلات السريعة:</h4>
-                <p><strong>التفاعلات الأيونية في المحاليل:</strong> تفاعل الأحماض القوية مع القواعد القوية هو مثال كلاسيكي، حيث تتحد أيونات $H^+$ و $OH^-$ لتكوين الماء فوراً.</p>
-                <div class="formula">HCl(aq) + NaOH(aq) $\to$ NaCl(aq) + H₂O(l)</div>
+                <p><strong>التفاعلات الأيونية في المحاليل:</strong> تفاعل الأحماض القوية مع القواعد القوية هو مثال كلاسيكي، حيث تتحد أيونات <span dir="ltr">H<sup>+</sup></span> و <span dir="ltr">OH<sup>-</sup></span> لتكوين الماء فوراً.</p>
+                <div class="formula">HCl(aq) + NaOH(aq) <span dir="ltr">→</span> NaCl(aq) + H₂O(l)</div>
                 
                 <p><strong>الاحتراق:</strong> احتراق الغازات مثل الميثان أو البروبان في الهواء.</p>
-                <div class="formula">CH₄(g) + 2O₂(g) $\to$ CO₂(g) + 2H₂O(g)</div>
+                <div class="formula">CH₄(g) + 2O₂(g) <span dir="ltr">→</span> CO₂(g) + 2H₂O(g)</div>
                 
                 <p><strong>الانفجارات:</strong> تفكك المتفجرات مثل ثلاثي نيترو التولوين (TNT).</p>
                 <p><strong>التفاعلات الضوئية:</strong> العمليات الأولية في التصوير الفوتوغرافي أو الرؤية في العين.</p>
@@ -447,10 +464,10 @@
                 <h4>أمثلة على التفاعلات البطيئة:</h4>
                 
                 <p><strong>التآكل (الصدأ):</strong> أكسدة المعادن مثل الحديد في وجود الأكسجين والماء لتكوين الصدأ.</p>
-                <div class="formula">4Fe(s) + 3O₂(g) + nH₂O(l) $\to$ 2Fe₂O₃·nH₂O(s) (الصدأ)</div>
+                <div class="formula">4Fe(s) + 3O₂(g) + nH₂O(l) <span dir="ltr">→</span> 2Fe₂O₃·nH₂O(s) (الصدأ)</div>
                 
                 <p><strong>التخمر:</strong> تحويل السكر إلى كحول وثاني أكسيد الكربون بواسطة الخميرة، وهي عملية بيولوجية بطيئة.</p>
-                <div class="formula">C₆H₁₂O₆(aq) $\to$ 2C₂H₅OH(aq) + 2CO₂(g)</div>
+                <div class="formula">C₆H₁₂O₆(aq) <span dir="ltr">→</span> 2C₂H₅OH(aq) + 2CO₂(g)</div>
                 
                 <p><strong>التحلل الطبيعي للمواد العضوية:</strong> مثل تحلل الأوراق والنباتات الميتة في التربة.</p>
                 <p><strong>التفاعلات الجيولوجية:</strong> مثل تكون النفط والغاز الطبيعي أو تشكل المعادن في الصخور، والتي تستغرق ملايين السنين.</p>
@@ -497,11 +514,11 @@
             <p>تتأثر سرعة التفاعل الكيميائي بعدة عوامل رئيسية، يمكن التحكم بها لزيادة أو تقليل معدل التفاعل.</p>
             
             <h3>درجة الحرارة</h3>
-            <p>زيادة درجة الحرارة تزيد من الطاقة الحركية للجزيئات، مما يؤدي إلى زيادة عدد التصادمات الفعالة بينها وبالتالي زيادة سرعة التفاعل بشكل كبير. القاعدة العامة هي أن كل زيادة بمقدار $10^\circ C$ في درجة الحرارة تضاعف سرعة التفاعل تقريباً.</p>
+            <p>زيادة درجة الحرارة تزيد من الطاقة الحركية للجزيئات، مما يؤدي إلى زيادة عدد التصادمات الفعالة بينها وبالتالي زيادة سرعة التفاعل بشكل كبير. القاعدة العامة هي أن كل زيادة بمقدار <span dir="ltr">10°C</span> في درجة الحرارة تضاعف سرعة التفاعل تقريباً.</p>
             <div class="formula">
-                قانون أرهينيوس: $k = A \cdot e^{-E_a/RT}$
+                قانون أرهينيوس: <span dir="ltr">k = A·e<sup>−E<sub>a</sub>/RT</sup></span>
                 <br>
-                حيث: $k$ ثابت السرعة، $A$ عامل التردد، $E_a$ طاقة التفعيل، $R$ ثابت الغازات، $T$ درجة الحرارة المطلقة.
+                حيث: <span dir="ltr">k</span> ثابت السرعة، <span dir="ltr">A</span> عامل التردد، <span dir="ltr">E<sub>a</sub></span> طاقة التفعيل، <span dir="ltr">R</span> ثابت الغازات، <span dir="ltr">T</span> درجة الحرارة المطلقة.
             </div>
 
             <h3>التركيز</h3>
@@ -530,22 +547,22 @@
             <h3>الرتبة الصفرية</h3>
             <div class="example-box">
                 <p>في التفاعل من الرتبة الصفرية، تكون سرعة التفاعل مستقلة عن تركيز المادة المتفاعلة. هذا يعني أن التفاعل يحدث بمعدل ثابت بغض النظر عن كمية المادة المتفاعلة.</p>
-                <div class="formula">السرعة = $k[A]^0 = k$</div>
-                <p><strong>مثال:</strong> تحلل الأمونيا ($NH_3$) على سطح معدني ساخن (مثل البلاتين) عند درجة حرارة عالية، حيث يكون السطح المشغول بالمادة المتفاعلة هو العامل المحدد للسرعة.</p>
+                <div class="formula">السرعة = <span dir="ltr">k[A]<sup>0</sup> = k</span></div>
+                <p><strong>مثال:</strong> تحلل الأمونيا (<span dir="ltr">NH<sub>3</sub></span>) على سطح معدني ساخن (مثل البلاتين) عند درجة حرارة عالية، حيث يكون السطح المشغول بالمادة المتفاعلة هو العامل المحدد للسرعة.</p>
             </div>
 
             <h3>الرتبة الأولى</h3>
             <div class="example-box">
                 <p>في التفاعل من الرتبة الأولى، تتناسب السرعة طردياً مع تركيز المادة المتفاعلة المرفوع للقوة واحد.</p>
-                <div class="formula">السرعة = $k[A]^1 = k[A]$</div>
-                <p><strong>مثال:</strong> التحلل الإشعاعي للنظائر المشعة (مثل $C^{14}$)، حيث يتناسب معدل التحلل مع كمية المادة المشعة المتبقية. أيضاً، تحلل بعض المركبات العضوية مثل تحلل $N_2O_5$ إلى $NO_2$ و $O_2$.</p>
+                <div class="formula">السرعة = <span dir="ltr">k[A]<sup>1</sup> = k[A]</span></div>
+                <p><strong>مثال:</strong> التحلل الإشعاعي للنظائر المشعة (مثل <span dir="ltr">C<sup>14</sup></span>)، حيث يتناسب معدل التحلل مع كمية المادة المشعة المتبقية. أيضاً، تحلل بعض المركبات العضوية مثل تحلل <span dir="ltr">N<sub>2</sub>O<sub>5</sub></span> إلى <span dir="ltr">NO<sub>2</sub></span> و <span dir="ltr">O<sub>2</sub></span>.</p>
             </div>
 
             <h3>الرتبة الثانية</h3>
             <div class="example-box">
                 <p>في التفاعل من الرتبة الثانية، تتناسب السرعة مع مربع تركيز مادة متفاعلة واحدة، أو مع حاصل ضرب تركيزين لمادتين متفاعلتين مختلفتين.</p>
-                <div class="formula">السرعة = $k[A]^2$ أو السرعة = $k[A][B]$</div>
-                <p><strong>مثال:</strong> تفاعلات البلمرة التي تتضمن خطوتين، وبعض التفاعلات الأيونية مثل تفاعل $NO_2$ مع $CO$ لتكوين $NO$ و $CO_2$.</p>
+                <div class="formula">السرعة = <span dir="ltr">k[A]<sup>2</sup></span> أو السرعة = <span dir="ltr">k[A][B]</span></div>
+                <p><strong>مثال:</strong> تفاعلات البلمرة التي تتضمن خطوتين، وبعض التفاعلات الأيونية مثل تفاعل <span dir="ltr">NO<sub>2</sub></span> مع <span dir="ltr">CO</span> لتكوين <span dir="ltr">NO</span> و <span dir="ltr">CO<sub>2</sub></span>.</p>
             </div>
             <p><strong>ملاحظة هامة:</strong> رتبة التفاعل لا يمكن تحديدها من المعادلة الكيميائية الموزونة، بل يجب تحديدها تجريبياً من خلال دراسة كيفية تغير السرعة مع تغير التراكيز.</p>
 
@@ -554,25 +571,25 @@
 
         <!-- محتوى عمر النصف -->
         <div id="half-life" class="content-area">
-            <h2>عمر النصف ($t_{1/2}$)</h2>
+            <h2>عمر النصف (<span dir="ltr">t<sub>1/2</sub></span>)</h2>
             
             <h3>مفهوم عمر النصف</h3>
-            <p>عمر النصف ($t_{1/2}$) هو الزمن اللازم لتحويل نصف كمية المادة المتفاعلة الأولية إلى نواتج، أو الزمن اللازم لانخفاض تركيز المادة المتفاعلة إلى النصف من قيمتها الأولية. يختلف عمر النصف باختلاف رتبة التفاعل.</p>
+            <p>عمر النصف (<span dir="ltr">t<sub>1/2</sub></span>) هو الزمن اللازم لتحويل نصف كمية المادة المتفاعلة الأولية إلى نواتج، أو الزمن اللازم لانخفاض تركيز المادة المتفاعلة إلى النصف من قيمتها الأولية. يختلف عمر النصف باختلاف رتبة التفاعل.</p>
 
             <div class="example-box">
                 <h4>عمر النصف للرتب المختلفة:</h4>
                 
                 <p><strong>الرتبة الأولى:</strong></p>
-                <div class="formula">$t_{1/2} = \frac{0.693}{k}$</div>
+                <div class="formula"><span dir="ltr">t<sub>1/2</sub> = 0.693/k</span></div>
                 <p>في تفاعلات الرتبة الأولى، يكون عمر النصف <strong>ثابتاً ومستقلاً عن التركيز الابتدائي</strong> للمادة المتفاعلة. هذا يعني أن الوقت اللازم لانخفاض التركيز إلى النصف هو نفسه بغض النظر عن الكمية التي بدأت بها.</p>
                 
                 <p><strong>الرتبة الثانية:</strong></p>
-                <div class="formula">$t_{1/2} = \frac{1}{k[A]_0}$</div>
-                <p>في تفاعلات الرتبة الثانية، يتناسب عمر النصف <strong>عكسياً مع التركيز الابتدائي</strong> للمادة المتفاعلة ($[A]_0$). كلما زاد التركيز الابتدائي، قل عمر النصف.</p>
+                <div class="formula"><span dir="ltr">t<sub>1/2</sub> = 1/(k[A]<sub>0</sub>)</span></div>
+                <p>في تفاعلات الرتبة الثانية، يتناسب عمر النصف <strong>عكسياً مع التركيز الابتدائي</strong> للمادة المتفاعلة (<span dir="ltr">[A]<sub>0</sub></span>). كلما زاد التركيز الابتدائي، قل عمر النصف.</p>
                 
                 <p><strong>الرتبة الصفرية:</strong></p>
-                <div class="formula">$t_{1/2} = \frac{[A]_0}{2k}$</div>
-                <p>في تفاعلات الرتبة الصفرية، يتناسب عمر النصف <strong>طردياً مع التركيز الابتدائي</strong> للمادة المتفاعلة ($[A]_0$). كلما زاد التركيز الابتدائي، زاد عمر النصف.</p>
+                <div class="formula"><span dir="ltr">t<sub>1/2</sub> = [A]<sub>0</sub>/(2k)</span></div>
+                <p>في تفاعلات الرتبة الصفرية، يتناسب عمر النصف <strong>طردياً مع التركيز الابتدائي</strong> للمادة المتفاعلة (<span dir="ltr">[A]<sub>0</sub></span>). كلما زاد التركيز الابتدائي، زاد عمر النصف.</p>
             </div>
 
             <h3>التطبيقات العملية لعمر النصف</h3>
@@ -604,14 +621,14 @@
             <p>هي مواد تتكون في خطوة أولية واحدة وتستهلك في خطوة أولية لاحقة ضمن آلية التفاعل. لها أعمار قصيرة جداً وتراكيز منخفضة، ولا تظهر في المعادلة الكيميائية الإجمالية. ومع ذلك، فإن وجودها ضروري لفهم مسار التفاعل.</p>
 
             <div class="example-box">
-                <h4>مثال: تحلل الأوزون ($O_3$)</h4>
-                <p>التفاعل الإجمالي: $2O_3(g) \to 3O_2(g)$</p>
+                <h4>مثال: تحلل الأوزون (<span dir="ltr">O<sub>3</sub></span>)</h4>
+                <p>التفاعل الإجمالي: <span dir="ltr">2O<sub>3</sub>(g) → 3O<sub>2</sub>(g)</span></p>
                 <p>الآلية المقترحة:</p>
                 <div class="formula">
-                    الخطوة 1: $O_3(g) \to O_2(g) + O(g)$ (بطيئة - خطوة تحديد السرعة)<br>
-                    الخطوة 2: $O(g) + O_3(g) \to 2O_2(g)$ (سريعة)
+                    الخطوة 1: <span dir="ltr">O<sub>3</sub>(g) → O<sub>2</sub>(g) + O(g)</span> (بطيئة - خطوة تحديد السرعة)<br>
+                    الخطوة 2: <span dir="ltr">O(g) + O<sub>3</sub>(g) → 2O<sub>2</sub>(g)</span> (سريعة)
                 </div>
-                <p>في هذه الآلية، ذرة الأكسجين الحرة ($O$) هي متوسط تفاعلي. تتكون في الخطوة الأولى وتستهلك في الخطوة الثانية.</p>
+                <p>في هذه الآلية، ذرة الأكسجين الحرة (<span dir="ltr">O</span>) هي متوسط تفاعلي. تتكون في الخطوة الأولى وتستهلك في الخطوة الثانية.</p>
             </div>
 
             <h3>الخطوة المحددة للسرعة (Rate-Determining Step)</h3>
@@ -633,7 +650,7 @@
                 <p>في الحفز المتجانس، يكون المحفز والمواد المتفاعلة في نفس الطور (عادةً طور سائل أو غازي).</p>
                 <p><strong>مثال:</strong> حفز حمض الكبريتيك لتفاعل الأسترة (تكوين الإستر من حمض وكحول).</p>
                 <div class="formula">
-                    $CH_3COOH(aq) + C_2H_5OH(aq) \xrightarrow{H_2SO_4(aq)} CH_3COOC_2H_5(aq) + H_2O(l)$
+                    <span dir="ltr">CH<sub>3</sub>COOH(aq) + C<sub>2</sub>H<sub>5</sub>OH(aq) —H<sub>2</sub>SO<sub>4</sub>→ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>(aq) + H<sub>2</sub>O(l)</span>
                 </div>
                 <p><strong>المزايا:</strong> سهولة خلط المحفز مع المتفاعلات، توزيع متجانس للمحفز، مما يؤدي إلى سرعة تفاعل عالية.</p>
                 <p><strong>العيوب:</strong> صعوبة فصل المحفز عن المنتجات بعد انتهاء التفاعل، مما قد يزيد من تكلفة العملية.</p>
@@ -644,7 +661,7 @@
                 <p>في الحفز غير المتجانس، يكون المحفز في طور مختلف عن المواد المتفاعلة (عادة محفز صلب والمواد المتفاعلة غازات أو سوائل).</p>
                 <p><strong>مثال:</strong> استخدام النيكل (Ni) أو البلاتين (Pt) في هدرجة الزيوت النباتية (تحويل الزيوت السائلة إلى دهون صلبة).</p>
                 <div class="formula">
-                    $C_nH_{2n}(l) + H_2(g) \xrightarrow{Ni(s)} C_nH_{2n+2}(l)$
+                    <span dir="ltr">C<sub>n</sub>H<sub>2n</sub>(l) + H<sub>2</sub>(g) —Ni→ C<sub>n</sub>H<sub>2n+2</sub>(l)</span>
                 </div>
                 <p><strong>المزايا:</strong> سهولة فصل المحفز الصلب عن المنتجات السائلة أو الغازية، وإعادة استخدامه لمرات عديدة.</p>
                 <p><strong>العيوب:</strong> قد تحدث عمليات انتشار بطيئة للمتفاعلات إلى سطح المحفز، وقد يتلوث سطح المحفز بمرور الوقت.</p>
@@ -704,15 +721,15 @@
 
             <div class="formula">
                 عند التوازن: السرعة الأمامية = السرعة العكسية<br>
-                إذا كان التفاعل: $aA + bB \rightleftharpoons cC + dD$<br>
-                فإن: $k_f[A]^x[B]^y = k_r[C]^z[D]^w$
+                إذا كان التفاعل: <span dir="ltr">aA + bB ⇌ cC + dD</span><br>
+                فإن: <span dir="ltr">k<sub>f</sub>[A]^x[B]^y = k<sub>r</sub>[C]^z[D]^w</span>
             </div>
 
             <h3>ثابت التوازن والحركية</h3>
             <div class="example-box">
-                <p>ثابت التوازن ($K_{eq}$) هو مقياس لمدى اكتمال التفاعل عند التوازن. يرتبط ثابت التوازن بثوابت سرعة التفاعلين الأمامي ($k_f$) والعكسي ($k_r$) بالمعادلة التالية:</p>
+                <p>ثابت التوازن (<span dir="ltr">K<sub>eq</sub></span>) هو مقياس لمدى اكتمال التفاعل عند التوازن. يرتبط ثابت التوازن بثوابت سرعة التفاعلين الأمامي (<span dir="ltr">k<sub>f</sub></span>) والعكسي (<span dir="ltr">k<sub>r</sub></span>) بالمعادلة التالية:</p>
                 <div class="formula">
-                    $K_{eq} = \frac{k_f}{k_r}$
+                    <span dir="ltr">K<sub>eq</sub> = k<sub>f</sub>/k<sub>r</sub></span>
                 </div>
                 <p>هذه العلاقة توضح أن التوازن الكيميائي هو نتيجة لتوازن ديناميكي بين التفاعلين الأمامي والعكسي، وأن سرعة كل منهما تحدد موضع التوازن.</p>
             </div>
@@ -759,20 +776,6 @@
             <h3>الذكاء الاصطناعي في الحركية</h3>
             <p>يتم استخدام خوارزميات التعلم الآلي والشبكات العصبية لتحليل البيانات الحركية المعقدة، التنبؤ بسلوك التفاعلات في ظروف مختلفة، وتصميم وتطوير محفزات جديدة، وحتى تحسين الظروف التفاعلية بشكل تلقائي في المختبرات الذكية.</p>
 
-            <button class="back-button" onclick="showMainMenu()">العودة للقائمة الرئيسية</button>
-        </div>
-
-        <!-- قسم معلومات المطور الجديد -->
-        <div id="developer-info" class="content-area">
-            <h2>معلومات المطور</h2>
-            <div class="developer-details">
-                <p><strong>الاسم:</strong> الأستاذ محمد قادري</p>
-                <p><strong>المهنة:</strong> أستاذ مادة الفيزياء</p>
-                <p><strong>المؤسسة:</strong> ثانوية محمد الأخضر فيلالي</p>
-                <p><strong>الولاية:</strong> غرداية، الجزائر</p>
-                <p><strong>البريد الإلكتروني:</strong> <a href="mailto:kadri68@gmail.com">kadri68@gmail.com</a></p>
-                
-            </div>
             <button class="back-button" onclick="showMainMenu()">العودة للقائمة الرئيسية</button>
         </div>
 
@@ -840,15 +843,18 @@
 
         // وظيفة تأثير الكتابة (Typewriter Effect)
         function typeWriter(element, text, speed = 50) {
+            // الاحتفاظ بالنص الكامل حتى لا يُقتطع العنوان عند التنقل السريع
+            if (!element.dataset.fullText) element.dataset.fullText = text;
+            text = element.dataset.fullText;
+            clearTimeout(element._typeTimer);
             let i = 0;
-            // مسح المحتوى الحالي قبل البدء بالكتابة
-            element.innerHTML = '';
-            
+            element.textContent = '';
+
             function type() {
                 if (i < text.length) {
-                    element.innerHTML += text.charAt(i);
+                    element.textContent += text.charAt(i);
                     i++;
-                    setTimeout(type, speed);
+                    element._typeTimer = setTimeout(type, speed);
                 }
             }
             type();
@@ -862,6 +868,6 @@
         });
     </script>
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:16px 12px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

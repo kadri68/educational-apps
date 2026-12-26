@@ -2,7 +2,12 @@ let charts = {};
 let summaryData = [];
 let colors = [];
 
+function fmtVal(v) {
+  return (v !== 0 && Math.abs(v) < 0.001) ? v.toExponential(2) : v.toFixed(3);
+}
+
 function plot() {
+  if (typeof Chart === 'undefined') { alert('تعذّر تحميل مكتبة الرسم البياني (Chart.js). تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة.'); return; }
   const E = parseFloat(document.getElementById('E').value);
   const R = parseFloat(document.getElementById('R').value);
   const r = parseFloat(document.getElementById('r').value);
@@ -10,10 +15,15 @@ function plot() {
   const T = parseFloat(document.getElementById('T').value);
   const N = parseInt(document.getElementById('N').value);
 
+  if (![E, R, r, L, T, N].every(Number.isFinite) || E <= 0 || R < 0 || r < 0 || (R + r) <= 0 || L <= 0 || T <= 0 || N < 10 || N > 2000) {
+    alert('الرجاء إدخال قيم صحيحة: E وL والزمن أكبر من الصفر، والمقاومة الكلية أكبر من الصفر، وعدد النقاط بين 10 و2000.');
+    return;
+  }
+
   const Req = R + r;
   const tau = L / Req;
 
-  const t = Array.from({ length: N }, (_, i) => i * T / N);
+  const t = Array.from({ length: N + 1 }, (_, i) => i * T / N);
 
   const I_on = t.map(time => (E / Req) * (1 - Math.exp(-time / tau)));
   const I_off = t.map(time => (E / Req) * Math.exp(-time / tau));
@@ -41,11 +51,11 @@ function plot() {
 
   const result = {
     E, R, r, L,
-    I_max: (E / Req).toFixed(3),
-    VR_max: (E * R / Req).toFixed(3),
+    I_max: fmtVal(E / Req),
+    VR_max: fmtVal(E * R / Req),
     VL_max: E.toFixed(3),
-    W_max: (0.5 * L * Math.pow(E/Req,2)).toFixed(3),
-    tau: tau.toFixed(3)
+    W_max: fmtVal(0.5 * L * Math.pow(E/Req,2)),
+    tau: fmtVal(tau)
   };
   summaryData.push(result);
 }
@@ -119,6 +129,7 @@ function showSummary() {
 
 function copySummary() {
   const table = document.querySelector("#summaryContent table");
+  if (!table) { alert('ارسم المنحنيات ثم اعرض الملخص أولاً.'); return; }
   let text = "";
   table.querySelectorAll("tr").forEach(row => {
     let rowData = [];
@@ -127,8 +138,14 @@ function copySummary() {
     });
     text += rowData.join("\t") + "\n";
   });
+  if (!navigator.clipboard || !navigator.clipboard.writeText) {
+    alert('النسخ التلقائي غير متاح في هذا المتصفح. حدّد الجدول وانسخه يدوياً.');
+    return;
+  }
   navigator.clipboard.writeText(text).then(() => {
     alert("✅ تم نسخ الجدول بنجاح!");
+  }).catch(() => {
+    alert('تعذّر النسخ التلقائي. حدّد الجدول وانسخه يدوياً.');
   });
 }
 
@@ -143,9 +160,6 @@ function showHelp() {
   document.getElementById('helpModal').style.display = 'block';
 }
 
-function showAbout() {
-  document.getElementById('aboutModal').style.display = 'block';
-}
 
 function closeModal(id) {
   document.getElementById(id).style.display = 'none';

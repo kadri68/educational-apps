@@ -127,12 +127,59 @@ footer{
   margin-top:20px;
 }
 </style>
+<style id="kadri-responsive">
+html,body{overflow-x:hidden;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,canvas,svg{max-width:100%;height:auto}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea,button{max-width:100%;box-sizing:border-box}
+button{white-space:normal;overflow-wrap:break-word}
+pre{max-width:100%;overflow-x:auto}
+.container,.app-container,.main-container,.wrapper,main,section,article,header,footer,nav{max-width:100%}
+[class*="card"]{max-width:100%;overflow-wrap:break-word}
+@media (max-width:640px){
+  body{line-height:1.7}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  h2{font-size:1.3rem;line-height:1.4}
+  button,input,select,textarea{font-size:16px;min-height:40px}
+  table{font-size:14px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
+}
+@media (min-width:641px) and (max-width:1024px){
+  body{line-height:1.7}
+  h1{font-size:1.9rem;line-height:1.4;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  table{font-size:15px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
+}
+@media (min-width:1025px){
+  body{line-height:1.7}
+  h1{font-size:2.1rem;line-height:1.35;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  .container,.app-container,.main-container{max-width:100%}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,1100px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 10px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center">اختصارات لوحة مفاتيح ويندوز</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold">🔍 بحث</a></div>
 
 
-<header>💻 Windows Shortcuts </header>
+<header><h1 style="margin:0;font-size:inherit">💻 اختصارات لوحة مفاتيح ويندوز</h1></header>
 
 <div class="container">
 
@@ -149,10 +196,6 @@ footer{
 <div id="list"></div>
 
 </div>
-
-<footer>
-Professional Edition - Ready for GitHub 🚀
-</footer>
 
 <script>
 let shortcuts = [];
@@ -179,12 +222,13 @@ const categoryColors = {
 
 // تحميل JSON
 fetch('shortcuts.json')
-.then(res => res.json())
+.then(res => { if(!res.ok) throw new Error(res.status); return res.json(); })
 .then(data => {
   shortcuts = data;
   loadCustom();
   render();
-});
+})
+.catch(() => { document.getElementById('list').innerHTML = '<p>⚠️ تعذّر تحميل الاختصارات. حدّث الصفحة أو تحقق من الاتصال.</p>'; });
 
 function render(filter="", categoryFilter=null){
   const list = document.getElementById('list');
@@ -276,12 +320,12 @@ function saveCustom(){
 }
 
 function loadCustom(){
-  const custom=JSON.parse(localStorage.getItem('customShortcuts'))||[];
+  let custom=[]; try{custom=JSON.parse(localStorage.getItem('customShortcuts'))||[]}catch(e){custom=[]}
   shortcuts=[...shortcuts,...custom];
 }
 </script>
 
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:16px 12px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

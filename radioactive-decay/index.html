@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>محاكي التناقص الإشعاعي التفاعلي</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/chart.umd.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
@@ -344,45 +344,12 @@
             padding: 35px;
         }
 
-        .developer-info {
-            display: flex;
-            gap: 25px;
-            align-items: center;
-        }
 
-        .dev-photo i {
-            font-size: 5rem;
-            color: #4a69bd;
-        }
 
-        .dev-details h3 {
-            color: #2b3a62;
-            margin-bottom: 18px;
-            font-size: 1.6rem;
-        }
 
-        .dev-details p {
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.1rem;
-        }
 
-        .dev-details p i {
-            color: #666;
-            width: 25px;
-            font-size: 1.2rem;
-        }
 
-        .dev-details a {
-            color: #4a69bd;
-            text-decoration: none;
-        }
 
-        .dev-details a:hover {
-            text-decoration: underline;
-        }
 
         .hidden {
             display: none !important;
@@ -505,10 +472,6 @@
                 align-items: stretch;
             }
 
-            .developer-info {
-                flex-direction: column;
-                text-align: center;
-            }
 
             .modal-content {
                 width: 95%;
@@ -525,13 +488,7 @@
                 text-align: center;
             }
 
-            .dev-photo i {
-                font-size: 4rem;
-            }
 
-            .dev-details p {
-                justify-content: center;
-            }
         }
 
         @media (max-width: 480px) {
@@ -592,13 +549,7 @@
                 padding: 25px;
             }
 
-            .dev-details h3 {
-                font-size: 1.3rem;
-            }
 
-            .dev-details p {
-                font-size: 0.95rem;
-            }
         }
 
         @media print {
@@ -618,9 +569,51 @@
             }
         }
     </style>
+<style id="kadri-responsive">
+/* kadri-responsive: phone <=640px, tablet 641-1024px, desktop >1024px */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+div,section,article,main,header,footer,form,fieldset{min-width:0;max-width:100%}
+img,video,canvas,svg{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%}
+button{white-space:normal;overflow-wrap:break-word}
+table{max-width:100%}
+h1,h2,h3{overflow-wrap:break-word}
+.periodic-table-container{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  body{line-height:1.6}
+  h1{font-size:clamp(1.3rem,6vw,1.8rem);line-height:1.4}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  #kadri-backbar{font-size:14px!important;justify-content:center!important;text-align:center}
+  #kadri-footer{font-size:14px!important}
+}
+@media (min-width:641px) and (max-width:1024px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  img,video,canvas,svg{max-width:100%;height:auto}
+  input,select,textarea,button{max-width:100%}
+}
+@media (min-width:1025px){
+  img,video,canvas,svg{max-width:100%;height:auto}
+  table{max-width:100%}
+  input,select,textarea,button{max-width:100%}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,1400px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center;flex:1 1 auto">قانون التناقص الإشعاعي</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">🔍 بحث</a></div>
 
     <div class="container">
         <header>
@@ -681,10 +674,6 @@
                     <button onclick="showNucleusInfo()">
                         <i class="fas fa-info-circle"></i>
                         معلومات النواة
-                    </button>
-                    <button onclick="showDeveloperInfo()">
-                        <i class="fas fa-user"></i>
-                        عن المطور
                     </button>
                 </div>
             </section>
@@ -785,30 +774,7 @@
         </div>
     </div>
 
-    <!-- Modal للمطور -->
-    <div id="devModal" class="modal hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>عن المطور</h2>
-                <span class="close" onclick="closeModal('devModal')">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="developer-info">
-                    <div class="dev-photo">
-                        <i class="fas fa-user-circle"></i>
-                    </div>
-                    <div class="dev-details">
-                        <h3>الأستاذ محمد قادري</h3>
-                        <p><i class="fas fa-chalkboard-teacher"></i> أستاذ مادة الفيزياء</p>
-                        <p><i class="fas fa-school"></i> ثانوية محمد الأخضر فيلالي</p>
-                        <p><i class="fas fa-map-marker-alt"></i> ولاية غرداية، الجزائر</p>
-                        <p><i class="fas fa-envelope"></i> <a href="mailto:kadri68@gmail.com">kadri68@gmail.com</a></p>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <script>
         const NA = 6.02214076e23;
@@ -905,7 +871,7 @@
                 name: 'نيتروجين-13', symbol: 'N-13', halfLife: 9.965 * 60, atomicMass: 13.001, decayMode: 'بيتا موجب', description: 'نظير قصير العمر يستخدم في تصوير PET للقلب والدماغ.', applications: ['PET Scan للقلب والدماغ', 'دراسات تدفق الدم']
             },
             'O-15': {
-                name: 'أكسجين-15', symbol: 'O-15', halfLife: 122.24 * 24 * 3600, atomicMass: 15.003, decayMode: 'بيتا موجب', description: 'نظير قصير العمر يستخدم في تصوير PET لدراسة وظائف الرئة والدماغ.', applications: ['PET Scan لوظائف الرئة والدماغ', 'دراسات الأوكسجين في الأنسجة']
+                name: 'أكسجين-15', symbol: 'O-15', halfLife: 122.24, atomicMass: 15.003, decayMode: 'بيتا موجب', description: 'نظير قصير العمر يستخدم في تصوير PET لدراسة وظائف الرئة والدماغ.', applications: ['PET Scan لوظائف الرئة والدماغ', 'دراسات الأوكسجين في الأنسجة']
             },
             'C-11': {
                 name: 'كربون-11', symbol: 'C-11', halfLife: 20.36 * 60, atomicMass: 11.011, decayMode: 'بيتا موجب', description: 'نظير قصير العمر يستخدم في تصوير PET لدراسة وظائف الدماغ والأيض.', applications: ['PET Scan للدماغ والأيض', 'دراسات المستقبلات العصبية']
@@ -926,7 +892,7 @@
                 name: 'زينون-133', symbol: 'Xe-133', halfLife: 5.247 * 24 * 3600, atomicMass: 132.905, decayMode: 'بيتا سالب', description: 'غاز خامل مشع، يستخدم لدراسة وظائف الرئة وتدفق الدم الدماغي.', applications: ['دراسات وظائف الرئة', 'قياس تدفق الدم الدماغي']
             },
             'Kr-81m': {
-                name: 'كريبتون-81m', symbol: 'Kr-81m', halfLife: 13.1 * 60, atomicMass: 80.916, decayMode: 'انتقال داخلي', description: 'غاز خامل مشع، يستخدم في تصوير تهوية الرئة بسبب عمر النصف القصير جداً.', applications: ['تصوير تهوية الرئة']
+                name: 'كريبتون-81m', symbol: 'Kr-81m', halfLife: 13.1, atomicMass: 80.916, decayMode: 'انتقال داخلي', description: 'غاز خامل مشع، يستخدم في تصوير تهوية الرئة بسبب عمر النصف القصير جداً.', applications: ['تصوير تهوية الرئة']
             },
             'Lu-177': {
                 name: 'لوتيشيوم-177', symbol: 'Lu-177', halfLife: 6.7 * 24 * 3600, atomicMass: 176.949, decayMode: 'بيتا سالب', description: 'نظير علاجي واعد يستخدم في علاج بعض أنواع السرطان (Theranostics).', applications: ['علاج الأورام العصبية الصماوية (PRRT)', 'علاج سرطان البروستاتا (PSMA)']
@@ -1005,6 +971,10 @@
         }
 
         function drawAllCharts(t, N, lnN, ratio, A, m, negLnRatio, T12) {
+            if (typeof Chart === 'undefined') {
+                alert('تعذّر تحميل مكتبة الرسم البياني (Chart.js)، لكن الملخص العددي أعلاه صحيح. تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة لرؤية المنحنيات.');
+                return;
+            }
             const commonOptions = {
                 responsive: true,
                 maintainAspectRatio: false,
@@ -1014,7 +984,8 @@
                 scales: {
                     x: {
                         type: 'linear',
-                        title: { display: true, text: 'الزمن (ثانية)' }
+                        title: { display: true, text: 'الزمن' },
+                        ticks: { callback: function(value) { return value === 0 ? '0' : formatTime(value); } }
                     }
                 }
             };
@@ -1158,7 +1129,7 @@
             const initialValue = parseFloat(document.getElementById('initialValue').value);
             const multiple = parseInt(document.getElementById('halfLifeMultiple').value, 10);
 
-            if (!key || isNaN(initialValue) || initialValue <= 0 || isNaN(multiple) || multiple <= 0) {
+            if (!key || !Number.isFinite(initialValue) || initialValue <= 0 || isNaN(multiple) || multiple <= 0 || multiple > 100) {
                 alert('الرجاء اختيار نواة مشعة وإدخال قيم صحيحة.');
                 return;
             }
@@ -1225,6 +1196,9 @@
         }
 
         function resetAll() {
+            document.getElementById('isotope').value = '';
+            document.getElementById('inputType').value = 'count';
+            document.getElementById('unitDisplay').textContent = 'نواة';
             document.getElementById('initialValue').value = '';
             document.getElementById('halfLifeMultiple').value = 6;
             document.getElementById('results').classList.add('hidden');
@@ -1301,24 +1275,18 @@
             document.getElementById('infoModal').classList.remove('hidden');
         }
 
-        function showDeveloperInfo() {
-            document.getElementById('devModal').classList.remove('hidden');
-        }
-
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
         }
 
         window.addEventListener('click', (e) => {
             const infoModal = document.getElementById('infoModal');
-            const devModal = document.getElementById('devModal');
             if (e.target === infoModal) infoModal.classList.add('hidden');
-            if (e.target === devModal) devModal.classList.add('hidden');
         });
 
         document.addEventListener('DOMContentLoaded', populateIsotopes);
     </script>
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:14px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

@@ -14,6 +14,47 @@
             /* الأحجام الافتراضية لـ Tailwind (text-base, text-lg, etc.) هي الآن الحجم القياسي */
         }
         
+
+        /* بديل مضغوط لأصناف Tailwind الأساسية حتى يبقى التخطيط مقروءاً عند فشل CDN */
+        .flex{display:flex}.inline-block{display:inline-block}.block{display:block}
+        .items-center{align-items:center}.justify-between{justify-content:space-between}
+        .justify-center{justify-content:center}.justify-start{justify-content:flex-start}
+        .w-full{width:100%}.min-w-full{min-width:100%}.max-w-5xl{max-width:64rem}
+        .w-12{width:3rem}.w-20{width:5rem}.w-24{width:6rem}.h-2{height:.5rem}.h-20{height:5rem}
+        .min-h-screen{min-height:100vh}.mx-auto{margin-left:auto;margin-right:auto}
+        .p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
+        .px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}
+        .py-2{padding-top:.5rem;padding-bottom:.5rem}.pt-6{padding-top:1.5rem}
+        .mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-8{margin-bottom:2rem}
+        .mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-10{margin-top:2.5rem}
+        .mr-6{margin-right:1.5rem}.mr-8{margin-right:2rem}
+        .space-y-2>*+*{margin-top:.5rem}.space-y-3>*+*{margin-top:.75rem}.space-y-6>*+*{margin-top:1.5rem}
+        .space-x-4>*+*{margin-left:1rem}
+        .text-sm{font-size:.875rem}.text-base{font-size:1rem}.text-lg{font-size:1.125rem}
+        .text-xl{font-size:1.25rem}.text-2xl{font-size:1.5rem}.font-bold{font-weight:700}
+        .font-mono{font-family:ui-monospace,monospace}.leading-relaxed{line-height:1.625}
+        .text-center{text-align:center}.text-right{text-align:right}
+        .text-white{color:#fff}.text-gray-700{color:#374151}.text-gray-900{color:#111827}
+        .text-blue-600{color:#2563eb}.text-blue-700{color:#1d4ed8}.text-blue-800{color:#1e40af}
+        .text-green-700{color:#15803d}
+        .bg-white{background:#fff}.bg-gray-50{background:#f9fafb}.bg-gray-100{background:#f3f4f6}
+        .bg-blue-50{background:#eff6ff}.bg-blue-200{background:#bfdbfe}.bg-blue-600{background:#2563eb}
+        .bg-blue-700{background:#1d4ed8}.bg-green-50{background:#f0fdf4}.bg-green-600{background:#16a34a}
+        .bg-red-50{background:#fef2f2}
+        .border{border:1px solid #e5e7eb}.border-2{border:2px solid #e5e7eb}.border-4{border:4px solid #e5e7eb}
+        .border-t{border-top:1px solid #e5e7eb}
+        .border-gray-200{border-color:#e5e7eb}.border-gray-300{border-color:#d1d5db}
+        .border-blue-200{border-color:#bfdbfe}.border-blue-300{border-color:#93c5fd}
+        .border-blue-500{border-color:#3b82f6}.border-green-200{border-color:#bbf7d0}
+        .border-green-500{border-color:#22c55e}.border-red-500{border-color:#ef4444}
+        .rounded{border-radius:.25rem}.rounded-lg{border-radius:.5rem}.rounded-full{border-radius:9999px}
+        .shadow-md{box-shadow:0 4px 6px rgba(0,0,0,.1)}
+        .overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}
+        .list-disc{list-style:disc}.list-decimal{list-style:decimal}.list-inside{list-style-position:inside}
+        .cursor-pointer{cursor:pointer}.appearance-none{appearance:none}
+        .transition-all{transition:all .15s ease}
+        @media(min-width:768px){.md\:text-3xl{font-size:1.875rem}.md\:space-x-8>*+*{margin-left:2rem}}
+
         .topic-content {
             display: none;
         }
@@ -48,9 +89,49 @@
             border-radius: 0.5rem; 
         }
     </style>
+<style id="kadri-responsive">
+/* kadri-responsive: phone <=640px, tablet 641-1024px, desktop >1024px */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+div,section,article,main,header,footer,form,fieldset{min-width:0;max-width:100%}
+img,video,canvas,svg{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%}
+button{white-space:normal;overflow-wrap:break-word}
+table{max-width:100%}
+h1,h2,h3{overflow-wrap:break-word}
+.periodic-table-container{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  body{line-height:1.6}
+  h1{font-size:clamp(1.3rem,6vw,1.8rem);line-height:1.4}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  #kadri-backbar{font-size:14px!important;justify-content:center!important;text-align:center}
+  #kadri-footer{font-size:14px!important}
+}
+@media (min-width:641px) and (max-width:1024px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  img,video,canvas,svg{max-width:100%;height:auto}
+  input,select,textarea,button{max-width:100%}
+}
+@media (min-width:1025px){
+  img,video,canvas,svg{max-width:100%;height:auto}
+  table{max-width:100%}
+  input,select,textarea,button{max-width:100%}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+</style>
 </head>
 <body class="text-gray-900">
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center;flex:1 1 auto">بنية وهندسة الأنواع الكيميائية</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">🔍 بحث</a></div>
 
 
     <div id="app" class="min-h-screen">
@@ -511,18 +592,6 @@
             </div>
 
         </main>
-
-        <footer class="bg-gray-800 text-gray-200 p-8 mt-12 text-center">
-            <h3 class="text-xl font-bold mb-6">المطور (الأستاذ المشرف)</h3>
-            <p class="text-base mb-2 font-bold">الأستاذ محمد قادري</p>
-            <p class="text-sm mb-2">أستاذ مادة الفيزياء</p>
-            <p class="text-sm mb-2">ثانوية محمد الأخضر فيلالي</p>
-            <p class="text-sm mb-6">ولاية غرداية - الجزائر</p>
-            <div class="flex flex-col md:flex-row justify-center items-center md:space-x-6 md:space-x-reverse text-sm space-y-2 md:space-y-0">
-                <span>Email: <a href="mailto:kadri68@gmail.com" class="text-blue-300 hover:text-blue-200" dir="ltr">kadri68@gmail.com</a></span>
-                
-            </div>
-        </footer>
     </div>
 
     <script>
@@ -551,7 +620,8 @@
             window.openTopic = (event, index) => {
                 event.preventDefault(); 
                 const targetToggle = allToggles[index];
-                if (targetToggle && !targetToggle.classList.contains('active')) {
+                if (!targetToggle) return;
+                if ( !targetToggle.classList.contains('active')) {
                     targetToggle.click(); 
                 }
                 targetToggle.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -584,14 +654,27 @@
                     { name: '7p', capacity: 6 }
                 ];
                 let electronsRemaining = z;
-                let configuration = [];
+                const counts = {};
                 for (const orbital of orbitals) {
                     if (electronsRemaining <= 0) break;
-                    let electronsInOrbital = Math.min(electronsRemaining, orbital.capacity);
-                    configuration.push(`${orbital.name}<sup>${electronsInOrbital}</sup>`);
-                    electronsRemaining -= electronsInOrbital;
+                    counts[orbital.name] = Math.min(electronsRemaining, orbital.capacity);
+                    electronsRemaining -= counts[orbital.name];
                 }
-                configResult.innerHTML = configuration.join(' ');
+                // استثناءات معروفة لقاعدة أوفباو (الحالة الأساسية الحقيقية)
+                const exceptions = {
+                    24:{'4s':1,'3d':5}, 29:{'4s':1,'3d':10}, 41:{'5s':1,'4d':4}, 42:{'5s':1,'4d':5},
+                    44:{'5s':1,'4d':7}, 45:{'5s':1,'4d':8}, 46:{'5s':0,'4d':10}, 47:{'5s':1,'4d':10},
+                    57:{'4f':0,'5d':1}, 58:{'4f':1,'5d':1}, 64:{'4f':7,'5d':1},
+                    78:{'6s':1,'5d':9}, 79:{'6s':1,'5d':10},
+                    89:{'5f':0,'6d':1}, 90:{'5f':0,'6d':2}, 91:{'5f':2,'6d':1},
+                    92:{'5f':3,'6d':1}, 93:{'5f':4,'6d':1}, 96:{'5f':7,'6d':1}
+                };
+                if (exceptions[z]) Object.assign(counts, exceptions[z]);
+                const configuration = orbitals
+                    .filter(o => counts[o.name] > 0)
+                    .map(o => `${o.name}<sup>${counts[o.name]}</sup>`);
+                configResult.innerHTML = configuration.join(' ') +
+                    (exceptions[z] ? ' <span style="color:#b45309">(استثناء لقاعدة أوفباو)</span>' : '');
             }
              generateConfigBtn.click(); 
 
@@ -767,6 +850,6 @@
     </script>
 
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:14px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

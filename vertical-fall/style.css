@@ -57,7 +57,6 @@ input, select {
 .summary { background: #007bff; }
 .compare { background: #ffc107; color: #000; }
 .export { background: #17a2b8; }
-.about { background: #6f42c1; }
 
 canvas {
   display: block;
@@ -66,7 +65,7 @@ canvas {
   border: 1px solid #ccc;
 }
 
-#comparisonTable, #summaryInfo, #aboutInfo {
+#comparisonTable, #summaryInfo {
   margin: 20px auto;
   max-width: 800px;
   text-align: right;

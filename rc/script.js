@@ -21,12 +21,22 @@ const orderedCharts = [
   "طاقة المكثف - التفريغ"
 ];
 
+function fmtVal(v) {
+  return (v !== 0 && Math.abs(v) < 0.001) ? v.toExponential(2) : v.toFixed(4);
+}
+
 function plot() {
+  if (typeof Chart === 'undefined') { alert('تعذّر تحميل مكتبة الرسم البياني (Chart.js). تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة.'); return; }
   let E = parseFloat(document.getElementById('E').value);
   let R = parseFloat(document.getElementById('R').value);
   let C = parseFloat(document.getElementById('C').value);
   let T = parseFloat(document.getElementById('T').value);
   let N = parseInt(document.getElementById('N').value);
+
+  if (![E, R, C, T, N].every(Number.isFinite) || E <= 0 || R <= 0 || C <= 0 || T <= 0 || N < 10 || N > 2000) {
+    alert('الرجاء إدخال قيم صحيحة: E وR وC والزمن أكبر من الصفر، وعدد النقاط بين 10 و2000.');
+    return;
+  }
 
   let tau = R * C;
   let dt = T / N;
@@ -59,12 +69,12 @@ function plot() {
 
   summaries.push({
     E, R, C,
-    Imax: (E / R).toFixed(4),
+    Imax: fmtVal(E / R),
     Vcmax: E.toFixed(4),
     Vrmax: E.toFixed(4),
-    Qmax: (C * E).toFixed(4),
-    Umax: (0.5 * C * E * E).toFixed(4),
-    tau: tau.toFixed(4)
+    Qmax: fmtVal(C * E),
+    Umax: fmtVal(0.5 * C * E * E),
+    tau: fmtVal(tau)
   });
 }
 
@@ -147,6 +157,7 @@ function showSummary() {
 
 function copySummary() {
   let table = document.querySelector('#summaryContent table');
+  if (!table) { alert('ارسم المنحنيات ثم اعرض الملخص أولاً.'); return; }
   let range = document.createRange();
   range.selectNode(table);
   window.getSelection().removeAllRanges();
@@ -168,9 +179,6 @@ function showHelp() {
   document.getElementById('helpModal').style.display = 'block';
 }
 
-function showAbout() {
-  document.getElementById('aboutModal').style.display = 'block';
-}
 
 function closeModal(id) {
   document.getElementById(id).style.display = 'none';

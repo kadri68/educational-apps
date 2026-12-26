@@ -355,29 +355,6 @@ body.ar .search-icon {
     position: relative;
 }
 
-.developer-btn {
-    background: var(--secondary);
-    color: white;
-    border: none;
-    padding: 8px 18px; /* تصغير المسافة الداخلية */
-    border-radius: 30px;
-    margin-top: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.9rem; /* خط أصغر */
-    /* تلوين الأزرار */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-}
-
-.developer-btn:hover {
-    background: var(--primary);
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-}
-
 /* أنماط نافذة المطور المنبثقة (Modal) ونافذة المساعدة */
 .modal-overlay {
     position: fixed;

@@ -5,6 +5,7 @@ let count = 0;
 let experimentsData = [];
 
 function initChart() {
+  if (typeof Chart === 'undefined') { alert('تعذّر تحميل مكتبة الرسم البياني (Chart.js). تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة.'); return; }
   const ctx = document.getElementById('chart').getContext('2d');
   chart = new Chart(ctx, {
     type: 'scatter',
@@ -21,6 +22,7 @@ function initChart() {
 }
 
 function addTrajectory() {
+  if (!chart) { alert('الرسم البياني غير متاح: تعذّر تحميل مكتبة Chart.js. تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة.'); return; }
   const v0 = parseFloat(document.getElementById('v0').value);
   const angleDeg = parseFloat(document.getElementById('angle').value);
   const x0 = parseFloat(document.getElementById('x0').value);
@@ -30,8 +32,16 @@ function addTrajectory() {
   const vx = v0 * Math.cos(angleRad);
   const vy = v0 * Math.sin(angleRad);
 
+  if (![v0, angleDeg, x0, y0].every(Number.isFinite) || v0 < 0 || y0 < 0) {
+    alert('الرجاء إدخال قيم صحيحة: السرعة الابتدائية والارتفاع الابتدائي لا يكونان سالبين.');
+    return;
+  }
   const discr = vy * vy + 2 * g * y0;
   const totalTime = (vy + Math.sqrt(discr)) / g;
+  if (!(totalTime > 0)) {
+    alert('لا توجد حركة: زمن التحليق صفر. زد السرعة الابتدائية أو الارتفاع الابتدائي أو اجعل الزاوية موجبة.');
+    return;
+  }
   const dt = totalTime / 100;
   let points = [];
   for (let t = 0; t <= totalTime; t += dt) {
@@ -55,7 +65,7 @@ function addTrajectory() {
   count++;
 
   const range = x0 + vx * totalTime;
-  const maxH = y0 + (vy * vy) / (2 * g);
+  const maxH = vy > 0 ? y0 + (vy * vy) / (2 * g) : y0;
 
   experimentsData.push({
     id: count,
@@ -114,8 +124,7 @@ function updateSummary() {
 
 function clearData() {
   if (!confirm("هل أنت متأكد من أنك تريد مسح جميع البيانات؟")) return;
-  chart.data.datasets = [];
-  chart.update();
+  if (chart) { chart.data.datasets = []; chart.update(); }
   const table = document.getElementById('resultsTable');
   while (table.rows.length > 1) table.deleteRow(1);
   colorIndex = 0; count = 0; experimentsData = [];
@@ -157,9 +166,6 @@ function closePopup() {
   document.getElementById('popup').style.display = 'none';
 }
 
-function showAbout() {
-  showPopup(`<h2>👨‍🏫 من أنا</h2><p><strong>الأستاذ محمد قادري</strong><br>أستاذ الفيزياء بثانوية محمد الأخضر فيلالي - ولاية غرداية - الجزائر<br>البريد الإلكتروني: kadri68@gmail.com</p>`);
-}
 
 function showHelper() {
   showPopup(`<h2>🧭 المساعد</h2><p>📌 أدخل السرعة الابتدائية، الزاوية، والإحداثيات.<br>📌 اضغط "أضف القذيفة" لرؤية المسار.<br>📌 القيم العظمى تميز بلون ذهبي.<br>📌 استخدم الطباعة أو التنزيل للحفظ.</p>`);

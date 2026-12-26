@@ -53,29 +53,7 @@
             opacity: 0.9;
         }
 
-        .developer-btn {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 2px solid white;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 0.875rem;
-            transition: all 0.3s ease;
-            min-height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
 
-        .developer-btn:hover {
-            background: white;
-            color: var(--primary-color);
-            transform: translateY(-2px);
-        }
 
         .container {
             max-width: 1000px;
@@ -338,31 +316,10 @@
             color: var(--dark);
         }
 
-        .developer-info {
-            text-align: center;
-        }
 
-        .developer-info h2 {
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            font-size: 1.35rem;
-        }
 
-        .developer-info p {
-            margin: 10px 0;
-            font-size: 1rem;
-            color: var(--dark);
-        }
 
-        .developer-info a {
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: bold;
-        }
 
-        .developer-info a:hover {
-            text-decoration: underline;
-        }
 
         /* Mobile Responsive Styles */
         @media (max-width: 768px) {
@@ -382,13 +339,6 @@
                 font-size: 0.875rem;
             }
 
-            .developer-btn {
-                position: static;
-                margin-top: 10px;
-                width: 100%;
-                padding: 10px 12px;
-                font-size: 0.8rem;
-            }
 
             .container {
                 margin: 10px auto;
@@ -455,13 +405,7 @@
                 padding: 20px;
             }
 
-            .developer-info h2 {
-                font-size: 1.2rem;
-            }
 
-            .developer-info p {
-                font-size: 0.9rem;
-            }
 
             .result-item {
                 padding: 10px;
@@ -505,20 +449,57 @@
                 font-size: 0.8rem;
             }
 
-            .developer-btn {
-                font-size: 0.75rem;
-                padding: 8px 10px;
-            }
         }
     </style>
+<style id="kadri-responsive">
+/* kadri-responsive: phone <=640px, tablet 641-1024px, desktop >1024px */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+div,section,article,main,header,footer,form,fieldset{min-width:0;max-width:100%}
+img,video,canvas,svg{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%}
+button{white-space:normal;overflow-wrap:break-word}
+table{max-width:100%}
+h1,h2,h3{overflow-wrap:break-word}
+.periodic-table-container{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  body{line-height:1.6}
+  h1{font-size:clamp(1.3rem,6vw,1.8rem);line-height:1.4}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  #kadri-backbar{font-size:14px!important;justify-content:center!important;text-align:center}
+  #kadri-footer{font-size:14px!important}
+}
+@media (min-width:641px) and (max-width:1024px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  img,video,canvas,svg{max-width:100%;height:auto}
+  input,select,textarea,button{max-width:100%}
+}
+@media (min-width:1025px){
+  img,video,canvas,svg{max-width:100%;height:auto}
+  table{max-width:100%}
+  input,select,textarea,button{max-width:100%}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,1000px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center;flex:1 1 auto">حركة الأقمار الصناعية وقوانين كبلر</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">🔍 بحث</a></div>
 
     <div class="header">
         <h1>🛰️ حساب حركة الأقمار الصناعية</h1>
         <p>أداة متقدمة لحساب ومحاكاة مدارات الأقمار الصناعية</p>
-        <button class="developer-btn" onclick="openDeveloperModal()">معلومات المطور</button>
     </div>
 
     <div class="container">
@@ -581,12 +562,12 @@
 
                 <div class="slider-container">
                     <label>ارتفاع المدار (كم): <span class="slider-value" id="heightValue">400</span></label>
-                    <input type="range" id="heightSlider" min="100" max="100000" value="400" step="100" oninput="updateHeight()">
+                    <input type="range" id="heightSlider" min="100" max="400000" value="400" step="1" oninput="updateHeight()">
                 </div>
 
                 <div class="slider-container">
                     <label>الانحراف المداري (e): <span class="slider-value" id="eccentricityValue">0.00</span></label>
-                    <input type="range" id="eccentricitySlider" min="0" max="0.9" value="0" step="0.01" oninput="updateEccentricity()">
+                    <input type="range" id="eccentricitySlider" min="0" max="0.9" value="0" step="0.0001" oninput="updateEccentricity()">
                 </div>
 
                 <button class="btn" onclick="calculate()">حساب المدار 🚀</button>
@@ -626,7 +607,7 @@
                         <span id="velocityAphelion">-</span>
                     </div>
                     <div class="result-item">
-                        <span>الجاذبية السطحية:</span>
+                        <span>الجاذبية عند الحضيض:</span>
                         <span id="surfaceGravity">-</span>
                     </div>
                     <div class="result-item">
@@ -745,21 +726,7 @@
         </div>
     </div>
 
-    <!-- Developer Info Modal -->
-    <div id="developerModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeDeveloperModal()">&times;</span>
-            <div class="developer-info">
-                <h2>👨‍🏫 معلومات المطور</h2>
-                <p><strong>الأستاذ محمد قادري</strong></p>
-                <p>أستاذ مادة الفيزياء</p>
-                <p>ثانوية محمد الأخضر فيلالي</p>
-                <p>ولاية غرداية - الجزائر 🇩🇿</p>
-                <p>📧 البريد الإلكتروني: <a href="mailto:kadri68@gmail.com">kadri68@gmail.com</a></p>
-                
-            </div>
-        </div>
-    </div>
+    
 
     <script>
         // Physics Constants
@@ -778,7 +745,7 @@
             geostationary: { height: 35786, eccentricity: 0, body: 'Earth' },
             gps: { height: 20200, eccentricity: 0.01, body: 'Earth' },
             hubble: { height: 547, eccentricity: 0.0005, body: 'Earth' },
-            moon: { height: 384400, eccentricity: 0.0549, body: 'Earth' },
+            moon: { height: 356929, eccentricity: 0.0549, body: 'Earth' }, // ارتفاع الحضيض: a(1-e)-R حيث a=384400 كم,
             weather: { height: 850, eccentricity: 0.001, body: 'Earth' }
         };
 
@@ -835,7 +802,7 @@
         // Update Eccentricity
         function updateEccentricity() {
             const value = document.getElementById('eccentricitySlider').value;
-            document.getElementById('eccentricityValue').textContent = parseFloat(value).toFixed(2);
+            document.getElementById('eccentricityValue').textContent = parseFloat(value).toFixed(4);
         }
 
         // Calculate Orbital Parameters
@@ -1038,14 +1005,15 @@
             const centerY = canvas.height / 2;
             
             const bodyRadius = Math.min(canvas.width, canvas.height) * 0.15;
-            const orbitRadius = Math.min(canvas.width, canvas.height) * 0.35;
-            
             let angle = 0;
-            const speed = parseFloat(document.getElementById('simSpeed').value) * 0.02;
             
             function animate() {
                 if (!simulationRunning) return;
-                
+                // نصف قطر المدار يتغير مع الارتفاع (مقياس لوغاريتمي للتوضيح)
+                const simH = parseFloat(document.getElementById('simHeight').value) || 400;
+                const orbitRadius = Math.min(canvas.width, canvas.height) *
+                    (0.20 + 0.15 * (Math.log(simH / 100) / Math.log(500)));
+                const speed = parseFloat(document.getElementById('simSpeed').value) * 0.02;
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 
                 // Draw celestial body
@@ -1093,22 +1061,6 @@
             animate();
         }
 
-        // Developer Modal
-        function openDeveloperModal() {
-            document.getElementById('developerModal').style.display = 'block';
-        }
-
-        function closeDeveloperModal() {
-            document.getElementById('developerModal').style.display = 'none';
-        }
-
-        window.onclick = function(event) {
-            const modal = document.getElementById('developerModal');
-            if (event.target == modal) {
-                modal.style.display = 'none';
-            }
-        }
-
         // Kepler's Laws Functions
         let keplerFirstRunning = false;
         let keplerSecondRunning = false;
@@ -1125,6 +1077,9 @@
             keplerFirstRunning = false;
             keplerSecondRunning = false;
             keplerThirdRunning = false;
+            document.getElementById('keplerFirstBtn').textContent = 'بدء الحركة ▶️';
+            document.getElementById('keplerSecondBtn').textContent = 'عرض المساحات المتساوية ▶️';
+            document.getElementById('keplerThirdBtn').textContent = 'عرض حركة الكواكب ▶️';
             if (keplerAnimationId) {
                 cancelAnimationFrame(keplerAnimationId);
             }
@@ -1204,6 +1159,8 @@
         function runKeplerFirst() {
             const canvas = document.getElementById('keplerFirstCanvas');
             const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
             const centerX = canvas.width / 2;
             const centerY = canvas.height / 2;
             const e = parseFloat(document.getElementById('keplerEcc').value);
@@ -1322,6 +1279,8 @@
         function runKeplerSecond() {
             const canvas = document.getElementById('keplerSecondCanvas');
             const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
             const centerX = canvas.width / 2;
             const centerY = canvas.height / 2;
             const e = parseFloat(document.getElementById('kepler2Ecc').value);
@@ -1541,6 +1500,6 @@
         });
     </script>
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:14px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

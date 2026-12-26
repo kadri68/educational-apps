@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قانون أوم والدارة الكهربائية - الفيزياء</title>
+<style>
+:root{
+  --primary:#0b4a6f; --blue:#2563eb; --green:#059669; --orange:#ea580c;
+  --bg:#f1f5f9; --surface:#ffffff; --text:#0f172a; --border:#cbd5e1;
+}
+*{box-sizing:border-box}
+body{
+  font-family:Tahoma,'Segoe UI',Arial,sans-serif;
+  background:var(--bg); color:var(--text);
+  margin:0; padding:10px; font-size:18px; line-height:1.7;
+}
+.container{
+  max-width:900px; margin:14px auto; background:var(--surface);
+  padding:20px; border-radius:14px; border:1px solid var(--border);
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+header{text-align:center;border-bottom:3px solid var(--primary);padding-bottom:10px;margin-bottom:16px}
+h1{color:var(--primary);font-size:2rem;margin:0 0 6px;line-height:1.4}
+.subtitle{color:#475569;font-size:1.05rem;margin:0}
+h2{
+  font-size:1.25rem;color:var(--primary);background:#eff6ff;
+  border-right:5px solid var(--primary);border-radius:6px;
+  padding:6px 12px;margin:20px 0 12px;
+}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:2px solid var(--border);border-radius:12px;padding:14px;background:#f8fafc}
+.card.gen{border-color:#93c5fd;background:#eff6ff}
+.card.res{border-color:#fdba74;background:#fff7ed}
+.row{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.row label{font-weight:bold;min-width:118px}
+.row input[type=range]{flex:1;min-width:110px;height:28px;accent-color:var(--blue)}
+.row input[type=number]{
+  width:96px;padding:8px;font-size:1.1rem;font-weight:bold;text-align:center;
+  border:2px solid var(--border);border-radius:8px;direction:ltr;background:#fff;
+}
+.unit{font-weight:bold;color:#475569;direction:ltr}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+button{
+  border:none;border-radius:10px;cursor:pointer;font-family:inherit;
+  font-size:1.1rem;font-weight:bold;padding:12px 20px;color:#fff;
+  background:#94a3b8;transition:background .2s,transform .1s;
+}
+button:active{transform:scale(.97)}
+button.mode-series.active{background:var(--green)}
+button.mode-parallel.active{background:var(--blue)}
+button.count-btn.active{background:#7c3aed}
+button.reset-btn{background:var(--orange);margin-inline-start:auto}
+.btn-label{font-weight:bold;align-self:center}
+#warning{
+  display:none;background:#fef2f2;border:2px solid #dc2626;color:#7f1d1d;
+  border-radius:10px;padding:12px 16px;margin:14px 0;font-size:1.1rem;font-weight:bold;
+}
+.circuit-box{
+  background:#ffffff;border:2px solid var(--border);border-radius:12px;
+  padding:8px;direction:ltr;
+}
+.circuit-box svg{width:100%;height:auto;display:block}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.sum-card{
+  border-radius:12px;padding:12px 8px;text-align:center;color:#fff;
+}
+.sum-card .t{font-size:1rem;font-weight:bold}
+.sum-card .v{font-size:1.55rem;font-weight:bold;direction:ltr;display:block}
+.sum-req{background:#7c3aed}.sum-i{background:var(--green)}
+.sum-p{background:var(--orange)}.sum-e{background:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:1.1rem}
+th,td{border:1px solid var(--border);padding:10px 8px;text-align:center}
+th{background:var(--primary);color:#fff}
+td.num{direction:ltr;font-weight:bold}
+tr:nth-child(even) td{background:#f8fafc}
+.note{
+  background:#fffbeb;border:2px solid #f59e0b;border-radius:12px;
+  padding:14px 18px;margin-top:20px;font-size:1.08rem;line-height:1.95;
+}
+.note .formula{direction:ltr;display:inline-block;font-weight:bold;color:#92400e}
+#check-line{font-weight:bold;color:var(--green)}
+@media (max-width:700px){
+  .controls{grid-template-columns:1fr}
+  .summary{grid-template-columns:1fr 1fr}
+  h1{font-size:1.55rem}
+  button{flex:1;padding:12px 8px}
+  button.reset-btn{margin-inline-start:0}
+}
+</style>
+<style id="kadri-responsive">
+/* Kadri responsive: phone / tablet / desktop */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+canvas,svg{height:auto}
+input,select,textarea,button{max-width:100%}
+pre,code{max-width:100%;overflow-x:auto}
+/* desktop over 1024px */
+@media (min-width:1025px){
+  body{overflow-x:hidden}
+  main,.container,.wrap,.wrapper{max-width:100%}
+}
+/* tablet 641px-1024px */
+@media (min-width:641px) and (max-width:1024px){
+  body{overflow-x:hidden;font-size:16px}
+  main,.container,.wrap,.wrapper,[class*="container"],[class*="grid"]{max-width:100%}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+}
+/* phone up to 640px */
+@media (max-width:640px){
+  body{overflow-x:hidden;font-size:16px;line-height:1.6}
+  main,.container,.wrap,.wrapper,[class*="container"]{max-width:100%}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  button,a{overflow-wrap:break-word}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,900px)!important}
+</style>
+</head>
+<body>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center">قانون أوم والدارة الكهربائية</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:8px">🔍 بحث</a></div>
+
+<div class="container">
+  <header>
+    <h1>قانون أوم والدارة الكهربائية</h1>
+    <p class="subtitle">غيّر توتر المولد وقيم المقاومات، وبدّل بين التوصيل على التسلسل والتوصيل على التفرع، ولاحظ التوتر والتيار والقدرة في كل فرع.</p>
+  </header>
+
+  <h2>1. ضبط الدارة</h2>
+  <div class="controls">
+    <div class="card gen">
+      <div class="row">
+        <label for="eNum">توتر المولد E</label>
+        <input type="range" id="eRange" min="0" max="24" step="0.5" value="12">
+        <input type="number" id="eNum" min="0" max="1000" step="0.5" value="12">
+        <span class="unit">V</span>
+      </div>
+    </div>
+    <div class="card res">
+      <div class="row">
+        <label for="r1Num">المقاومة R1</label>
+        <input type="range" id="r1Range" min="1" max="100" step="1" value="4">
+        <input type="number" id="r1Num" min="0" step="any" value="4">
+        <span class="unit">Ω</span>
+      </div>
+      <div class="row">
+        <label for="r2Num">المقاومة R2</label>
+        <input type="range" id="r2Range" min="1" max="100" step="1" value="8">
+        <input type="number" id="r2Num" min="0" step="any" value="8">
+        <span class="unit">Ω</span>
+      </div>
+      <div class="row" id="r3Row" style="display:none">
+        <label for="r3Num">المقاومة R3</label>
+        <input type="range" id="r3Range" min="1" max="100" step="1" value="12">
+        <input type="number" id="r3Num" min="0" step="any" value="12">
+        <span class="unit">Ω</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="btns">
+    <span class="btn-label">طريقة التوصيل:</span>
+    <button type="button" id="btnSeries" class="mode-series active">على التسلسل</button>
+    <button type="button" id="btnParallel" class="mode-parallel">على التفرع</button>
+  </div>
+  <div class="btns">
+    <span class="btn-label">عدد المقاومات:</span>
+    <button type="button" id="btnCount2" class="count-btn active">مقاومتان</button>
+    <button type="button" id="btnCount3" class="count-btn">ثلاث مقاومات</button>
+    <button type="button" id="btnReset" class="reset-btn">إعادة القيم الافتراضية</button>
+  </div>
+
+  <div id="warning" role="alert"></div>
+
+  <h2>2. مخطط الدارة</h2>
+  <div class="circuit-box" id="circuitBox"></div>
+
+  <h2>3. القياسات والنتائج</h2>
+  <div class="summary">
+    <div class="sum-card sum-e"><span class="t">توتر المولد E</span><span class="v" id="sumE">—</span></div>
+    <div class="sum-card sum-req"><span class="t">المقاومة المكافئة Req</span><span class="v" id="sumReq">—</span></div>
+    <div class="sum-card sum-i"><span class="t">التيار الكلي I</span><span class="v" id="sumI">—</span></div>
+    <div class="sum-card sum-p"><span class="t">قدرة المولد P</span><span class="v" id="sumP">—</span></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>الفرع</th><th>المقاومة R (Ω)</th><th>التوتر U (V)</th><th>التيار I (A)</th><th>القدرة P (W)</th></tr>
+    </thead>
+    <tbody id="resultBody"></tbody>
+  </table>
+  <p id="check-line"></p>
+
+  <div class="note">
+    <strong>ملاحظة تعليمية:</strong><br>
+    <strong>قانون أوم:</strong> التوتر بين طرفي مقاومة يساوي جداء مقاومتها في التيار المار فيها:
+    <span class="formula">U = R × I</span>، ومنه <span class="formula">I = U / R</span>.<br>
+    <strong>التوصيل على التسلسل:</strong> التيار نفسه يمر في كل المقاومات، والتوترات تتجمع:
+    <span class="formula">E = U1 + U2 + …</span>، والمقاومة المكافئة هي مجموع المقاومات:
+    <span class="formula">Req = R1 + R2 + …</span><br>
+    <strong>التوصيل على التفرع:</strong> التوتر نفسه بين طرفي كل فرع ويساوي توتر المولد:
+    <span class="formula">U1 = U2 = … = E</span>، والتيارات تتجمع عند العقدة:
+    <span class="formula">I = I1 + I2 + …</span>، والمقاومة المكافئة تحقق:
+    <span class="formula">1/Req = 1/R1 + 1/R2 + …</span><br>
+    <strong>القدرة الكهربائية</strong> المستهلكة في مقاومة أو المقدمة من المولد:
+    <span class="formula">P = U × I</span>، ومجموع قدرات المقاومات يساوي قدرة المولد.
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ===== حسابات نقية (قابلة للاختبار خارج المتصفح) ===== */
+
+// التحقق من المدخلات: يعيد رسالة تنبيه عربية أو null إذا كانت سليمة
+function validateInputs(E, resistors) {
+  if (typeof E !== 'number' || !isFinite(E)) {
+    return 'تنبيه: أدخل قيمة عددية صحيحة لتوتر المولد E.';
+  }
+  if (E < 0) {
+    return 'تنبيه: توتر المولد لا يمكن أن يكون سالباً في هذه التجربة، أدخل قيمة موجبة أو صفراً.';
+  }
+  if (E > 1000) {
+    return 'تنبيه: توتر المولد كبير جداً، أدخل قيمة لا تتجاوز 1000 V.';
+  }
+  if (!resistors || resistors.length < 2) {
+    return 'تنبيه: يلزم مقاومتان على الأقل.';
+  }
+  for (var i = 0; i < resistors.length; i++) {
+    var R = resistors[i];
+    if (typeof R !== 'number' || !isFinite(R)) {
+      return 'تنبيه: أدخل قيمة عددية صحيحة للمقاومة R' + (i + 1) + '.';
+    }
+    if (R === 0) {
+      return 'تنبيه: المقاومة R' + (i + 1) + ' تساوي صفراً، وهذا يعني دارة قصيرة وتياراً لا نهائياً نظرياً، أدخل قيمة أكبر من الصفر.';
+    }
+    if (R < 0) {
+      return 'تنبيه: المقاومة R' + (i + 1) + ' لا يمكن أن تكون سالبة، أدخل قيمة موجبة.';
+    }
+    if (R > 100000) {
+      return 'تنبيه: المقاومة R' + (i + 1) + ' كبيرة جداً، أدخل قيمة لا تتجاوز 100000 Ω.';
+    }
+  }
+  return null;
+}
+
+// حساب الدارة: mode = 'series' أو 'parallel'
+function computeCircuit(E, resistors, mode) {
+  if (validateInputs(E, resistors)) return null;
+  var branches = [], Req, Itotal, i, R, U, I;
+  if (mode === 'series') {
+    Req = 0;
+    for (i = 0; i < resistors.length; i++) Req += resistors[i];
+    Itotal = E / Req;
+    for (i = 0; i < resistors.length; i++) {
+      R = resistors[i]; I = Itotal; U = R * I;
+      branches.push({ R: R, U: U, I: I, P: U * I });
+    }
+  } else {
+    var inv = 0;
+    for (i = 0; i < resistors.length; i++) inv += 1 / resistors[i];
+    Req = 1 / inv;
+    Itotal = E / Req;
+    for (i = 0; i < resistors.length; i++) {
+      R = resistors[i]; U = E; I = U / R;
+      branches.push({ R: R, U: U, I: I, P: U * I });
+    }
+  }
+  var result = { E: E, mode: mode, Req: Req, Itotal: Itotal, Pgen: E * Itotal, branches: branches };
+  // حماية أخيرة: لا نتائج غير منتهية
+  var nums = [result.Req, result.Itotal, result.Pgen];
+  branches.forEach(function (b) { nums.push(b.U, b.I, b.P); });
+  for (i = 0; i < nums.length; i++) if (!isFinite(nums[i])) return null;
+  return result;
+}
+
+// تنسيق عدد بأرقام لاتينية دون أصفار زائدة
+function fmt(x) {
+  if (typeof x !== 'number' || !isFinite(x)) return '—';
+  var a = Math.abs(x), s;
+  if (a !== 0 && a < 0.001) s = x.toExponential(2);
+  else if (a >= 10000) s = x.toFixed(0);
+  else if (a >= 100) s = x.toFixed(1);
+  else s = x.toFixed(3);
+  if (s.indexOf('.') !== -1 && s.indexOf('e') === -1) {
+    s = s.replace(/0+$/, '').replace(/\.$/, '');
+  }
+  return s;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { validateInputs: validateInputs, computeCircuit: computeCircuit, fmt: fmt };
+}
+
+/* ===== واجهة الصفحة ===== */
+if (typeof document !== 'undefined') {
+  var mode = 'series';
+  var count = 2;
+  var DEFAULTS = { E: 12, R: [4, 8, 12] };
+
+  function $(id) { return document.getElementById(id); }
+
+  function readInputs() {
+    var E = parseFloat($('eNum').value);
+    var Rs = [parseFloat($('r1Num').value), parseFloat($('r2Num').value)];
+    if (count === 3) Rs.push(parseFloat($('r3Num').value));
+    return { E: E, Rs: Rs };
+  }
+
+  /* --- رسم الدارة SVG --- */
+  var WIRE = 'stroke:#0b4a6f;stroke-width:4;fill:none;stroke-linecap:round';
+  var RES = 'fill:#fff7ed;stroke:#ea580c;stroke-width:3';
+  var TXT = 'font-family:Tahoma,Arial,sans-serif;font-size:17px;font-weight:bold;fill:#0f172a;text-anchor:middle';
+  var TXT2 = 'font-family:Tahoma,Arial,sans-serif;font-size:15px;font-weight:bold;fill:#475569;text-anchor:middle';
+
+  function generatorSVG(cx, cy, E) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="34" style="fill:#eff6ff;stroke:#2563eb;stroke-width:3"/>'
+      + '<text x="' + cx + '" y="' + (cy - 2) + '" style="' + TXT + ';font-size:20px;fill:#2563eb">E</text>'
+      + '<text x="' + cx + '" y="' + (cy + 20) + '" style="' + TXT2 + '">' + fmt(E) + ' V</text>'
+      + '<text x="' + (cx - 48) + '" y="' + (cy - 38) + '" style="' + TXT + ';fill:#dc2626;font-size:22px">+</text>'
+      + '<text x="' + (cx - 48) + '" y="' + (cy + 52) + '" style="' + TXT + ';fill:#2563eb;font-size:22px">−</text>';
+  }
+
+  function ammeterSVG(cx, cy, label) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="25" style="fill:#ecfdf5;stroke:#059669;stroke-width:3"/>'
+      + '<text x="' + cx + '" y="' + (cy + 7) + '" style="' + TXT + ';fill:#059669;font-size:19px">A</text>'
+      + label;
+  }
+
+  function drawSeries(E, Rs, res) {
+    var top = 85, bottom = 320, left = 95, right = 645;
+    var centers = Rs.length === 2 ? [300, 475] : [245, 390, 535];
+    var s = '<svg viewBox="0 0 720 400" role="img" aria-label="مخطط دارة على التسلسل">';
+    // الأسلاك
+    s += '<path d="M' + left + ' ' + top + ' H' + right + ' V' + bottom + ' H' + left + ' V' + top + '" style="' + WIRE + '"/>';
+    // سهم التيار على السلك الأيمن (نازل)
+    s += '<polygon points="' + (right - 9) + ',185 ' + (right + 9) + ',185 ' + right + ',208" style="fill:#059669"/>';
+    s += '<text x="' + (right - 34) + '" y="200" style="' + TXT2 + ';fill:#059669">I</text>';
+    // المقاومات على السلك العلوي
+    Rs.forEach(function (R, i) {
+      var cx = centers[i];
+      s += '<rect x="' + (cx - 52) + '" y="' + (top - 18) + '" width="104" height="36" rx="4" style="' + RES + '"/>';
+      s += '<text x="' + cx + '" y="' + (top - 30) + '" style="' + TXT + '">R' + (i + 1) + ' = ' + fmt(R) + ' Ω</text>';
+      var u = res ? 'U' + (i + 1) + ' = ' + fmt(res.branches[i].U) + ' V' : 'U' + (i + 1) + ' = ?';
+      s += '<text x="' + cx + '" y="' + (top + 48) + '" style="' + TXT2 + ';fill:#7c3aed">' + u + '</text>';
+    });
+    // المولد على السلك الأيسر (يغطي جزءاً من السلك)
+    s += '<rect x="' + (left - 36) + '" y="163" width="72" height="80" style="fill:#ffffff"/>';
+    s += generatorSVG(left, 202, E);
+    // الأمبيرمتر على السلك السفلي
+    s += '<rect x="338" y="' + (bottom - 27) + '" width="54" height="54" style="fill:#ffffff"/>';
+    var iLabel = '<text x="365" y="' + (bottom + 52) + '" style="' + TXT2 + ';fill:#059669">I = '
+      + (res ? fmt(res.Itotal) : '?') + ' A</text>';
+    s += ammeterSVG(365, bottom, iLabel);
+    s += '</svg>';
+    return s;
+  }
+
+  function drawParallel(E, Rs, res) {
+    var top = 75, bottom = 345, left = 95;
+    var xs = Rs.length === 2 ? [340, 555] : [285, 445, 605];
+    var right = xs[xs.length - 1];
+    var midY = (top + bottom) / 2;
+    var s = '<svg viewBox="0 0 720 420" role="img" aria-label="مخطط دارة على التفرع">';
+    // القضيبان العلوي والسفلي والسلك الأيسر
+    s += '<path d="M' + left + ' ' + top + ' H' + right + '" style="' + WIRE + '"/>';
+    s += '<path d="M' + left + ' ' + bottom + ' H' + right + '" style="' + WIRE + '"/>';
+    s += '<path d="M' + left + ' ' + top + ' V' + bottom + '" style="' + WIRE + '"/>';
+    // الفروع
+    Rs.forEach(function (R, i) {
+      var x = xs[i];
+      s += '<path d="M' + x + ' ' + top + ' V' + bottom + '" style="' + WIRE + '"/>';
+      s += '<circle cx="' + x + '" cy="' + top + '" r="6" style="fill:#0b4a6f"/>';
+      s += '<circle cx="' + x + '" cy="' + bottom + '" r="6" style="fill:#0b4a6f"/>';
+      s += '<rect x="' + (x - 18) + '" y="' + (midY - 52) + '" width="36" height="104" rx="4" style="' + RES + '"/>';
+      // سهم تيار الفرع (نازل) فوق المقاومة
+      s += '<polygon points="' + (x - 8) + ',' + (top + 34) + ' ' + (x + 8) + ',' + (top + 34) + ' ' + x + ',' + (top + 55) + '" style="fill:#059669"/>';
+      var b = res ? res.branches[i] : null;
+      s += '<text x="' + (x + 58) + '" y="' + (midY - 26) + '" style="' + TXT + '">R' + (i + 1) + ' = ' + fmt(R) + ' Ω</text>';
+      s += '<text x="' + (x + 58) + '" y="' + (midY + 2) + '" style="' + TXT2 + ';fill:#7c3aed">U' + (i + 1) + ' = ' + (b ? fmt(b.U) : '?') + ' V</text>';
+      s += '<text x="' + (x + 58) + '" y="' + (midY + 30) + '" style="' + TXT2 + ';fill:#059669">I' + (i + 1) + ' = ' + (b ? fmt(b.I) : '?') + ' A</text>';
+    });
+    // المولد على السلك الأيسر
+    s += '<rect x="' + (left - 36) + '" y="' + (midY - 40) + '" width="72" height="80" style="fill:#ffffff"/>';
+    s += generatorSVG(left, midY, E);
+    // الأمبيرمتر الرئيسي على القضيب العلوي
+    s += '<rect x="178" y="' + (top - 27) + '" width="54" height="54" style="fill:#ffffff"/>';
+    var iLabel = '<text x="205" y="' + (top - 38) + '" style="' + TXT2 + ';fill:#059669">I = '
+      + (res ? fmt(res.Itotal) : '?') + ' A</text>';
+    s += ammeterSVG(205, top, iLabel);
+    s += '</svg>';
+    return s;
+  }
+
+  /* --- التحديث --- */
+  function update() {
+    var inp = readInputs();
+    var warn = $('warning');
+    var error = validateInputs(inp.E, inp.Rs);
+    var res = error ? null : computeCircuit(inp.E, inp.Rs, mode);
+
+    if (error || !res) {
+      warn.textContent = error || 'تنبيه: قيم غير صالحة، تحقق من المدخلات.';
+      warn.style.display = 'block';
+      $('sumE').textContent = '—'; $('sumReq').textContent = '—';
+      $('sumI').textContent = '—'; $('sumP').textContent = '—';
+      $('resultBody').innerHTML = '<tr><td colspan="5">أدخل قيماً صحيحة لعرض النتائج</td></tr>';
+      $('check-line').textContent = '';
+    } else {
+      warn.style.display = 'none';
+      warn.textContent = '';
+      $('sumE').textContent = fmt(res.E) + ' V';
+      $('sumReq').textContent = fmt(res.Req) + ' Ω';
+      $('sumI').textContent = fmt(res.Itotal) + ' A';
+      $('sumP').textContent = fmt(res.Pgen) + ' W';
+      var html = '';
+      res.branches.forEach(function (b, i) {
+        html += '<tr><td>المقاومة R' + (i + 1) + '</td>'
+          + '<td class="num">' + fmt(b.R) + '</td>'
+          + '<td class="num">' + fmt(b.U) + '</td>'
+          + '<td class="num">' + fmt(b.I) + '</td>'
+          + '<td class="num">' + fmt(b.P) + '</td></tr>';
+      });
+      $('resultBody').innerHTML = html;
+      if (mode === 'series') {
+        var sumU = res.branches.reduce(function (a, b) { return a + b.U; }, 0);
+        $('check-line').textContent = 'تحقق: مجموع التوترات = ' + fmt(sumU)
+          + ' V = توتر المولد E، والتيار نفسه (' + fmt(res.Itotal) + ' A) يمر في كل المقاومات.';
+      } else {
+        var sumI = res.branches.reduce(function (a, b) { return a + b.I; }, 0);
+        $('check-line').textContent = 'تحقق: مجموع تيارات الفروع = ' + fmt(sumI)
+          + ' A = التيار الكلي I، والتوتر نفسه (' + fmt(res.E) + ' V) بين طرفي كل فرع.';
+      }
+    }
+
+    // رسم الدارة حتى مع مدخلات خاطئة (بقيم آمنة للعرض)
+    var safeE = isFinite(inp.E) ? inp.E : 0;
+    var safeRs = inp.Rs.map(function (R) { return isFinite(R) ? R : 0; });
+    $('circuitBox').innerHTML = mode === 'series'
+      ? drawSeries(safeE, safeRs, res)
+      : drawParallel(safeE, safeRs, res);
+  }
+
+  /* --- ربط عناصر التحكم --- */
+  function bindPair(rangeId, numId) {
+    var range = $(rangeId), num = $(numId);
+    range.addEventListener('input', function () { num.value = range.value; update(); });
+    num.addEventListener('input', function () {
+      var v = parseFloat(num.value);
+      if (isFinite(v)) range.value = Math.min(parseFloat(range.max), Math.max(parseFloat(range.min), v));
+      update();
+    });
+  }
+  bindPair('eRange', 'eNum');
+  bindPair('r1Range', 'r1Num');
+  bindPair('r2Range', 'r2Num');
+  bindPair('r3Range', 'r3Num');
+
+  function setMode(m) {
+    mode = m;
+    $('btnSeries').classList.toggle('active', m === 'series');
+    $('btnParallel').classList.toggle('active', m === 'parallel');
+    update();
+  }
+  function setCount(c) {
+    count = c;
+    $('btnCount2').classList.toggle('active', c === 2);
+    $('btnCount3').classList.toggle('active', c === 3);
+    $('r3Row').style.display = c === 3 ? 'flex' : 'none';
+    update();
+  }
+  $('btnSeries').addEventListener('click', function () { setMode('series'); });
+  $('btnParallel').addEventListener('click', function () { setMode('parallel'); });
+  $('btnCount2').addEventListener('click', function () { setCount(2); });
+  $('btnCount3').addEventListener('click', function () { setCount(3); });
+  $('btnReset').addEventListener('click', function () {
+    $('eNum').value = DEFAULTS.E; $('eRange').value = DEFAULTS.E;
+    ['r1', 'r2', 'r3'].forEach(function (p, i) {
+      $(p + 'Num').value = DEFAULTS.R[i];
+      $(p + 'Range').value = DEFAULTS.R[i];
+    });
+    setCount(2);
+    setMode('series');
+  });
+
+  update();
+}
+</script>
+
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+</body>
+</html>

@@ -114,9 +114,56 @@
             button.btn { width: 100%; max-width: none; }
         }
     </style>
+<style id="kadri-responsive">
+html,body{overflow-x:hidden;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,canvas,svg{max-width:100%;height:auto}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea,button{max-width:100%;box-sizing:border-box}
+button{white-space:normal;overflow-wrap:break-word}
+pre{max-width:100%;overflow-x:auto}
+.container,.app-container,.main-container,.wrapper,main,section,article,header,footer,nav{max-width:100%}
+[class*="card"]{max-width:100%;overflow-wrap:break-word}
+@media (max-width:640px){
+  body{line-height:1.7}
+  h1{font-size:1.55rem;line-height:1.4;overflow-wrap:break-word}
+  h2{font-size:1.3rem;line-height:1.4}
+  button,input,select,textarea{font-size:16px;min-height:40px}
+  table{font-size:14px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
+}
+@media (min-width:641px) and (max-width:1024px){
+  body{line-height:1.7}
+  h1{font-size:1.9rem;line-height:1.4;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  table{font-size:15px}
+  [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  [class*="buttons"],[class*="controls"],header,nav{flex-wrap:wrap}
+  .container,.app-container,.main-container{width:100%}
+}
+@media (min-width:1025px){
+  body{line-height:1.7}
+  h1{font-size:2.1rem;line-height:1.35;overflow-wrap:break-word}
+  button,input,select,textarea{font-size:16px}
+  .container,.app-container,.main-container{max-width:100%}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,1200px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 10px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center">التحولات الفيزيائية والتوازن الحراري</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold">🔍 بحث</a></div>
 
 
 <div class="container">
@@ -171,6 +218,14 @@
     </div>
 
     <div id="mixing-tab" class="tab-content">
+        <div role="alert" style="background:#fff7ed;border:2px solid #ea580c;color:#431407;border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:16px;line-height:1.9">
+            <strong>تنبيه:</strong> حساب المزج في هذا التبويب <strong>يُهمل تغيّر الطور</strong>
+            (الانصهار/التجمد والتبخر/التكاثف) وحرارته الكامنة؛ فهو يوازن فقط الحرارة المحسوسة
+            <span dir="ltr">m·c·ΔT</span> للمادتين.
+            لذلك تكون حرارة التوازن <span dir="ltr">Tf</span> المحسوبة صالحة
+            <strong>ما لم يحدث تغيّر طور</strong> أثناء المزج؛ فإذا انصهرت مادة أو تبخّرت (أو تجمّدت أو تكاثفت)
+            فالنتيجة الحقيقية تختلف عن المعروضة هنا.
+        </div>
         <div class="controls-panel">
             <div class="control-group" style="border-left: 4px solid var(--heat-color); padding-left: 10px;">
                 <h3 style="color:var(--heat-color); margin-top:0;">المادة الساخنة (1)</h3>
@@ -202,24 +257,6 @@
         </div>
     </div>
 
-    <button class="btn btn-dev" onclick="document.getElementById('devModal').style.display='block'">
-        👨‍🏫 معلومات المطور
-    </button>
-
-</div>
-
-<div id="devModal" class="modal">
-    <div class="modal-content">
-        <span class="close" onclick="document.getElementById('devModal').style.display='none'">&times;</span>
-        <h2 style="color:var(--primary-color)">مطور التطبيق</h2>
-        <hr>
-        <p style="font-size:1.4em; font-weight:bold; margin:10px 0;">الأستاذ محمد قادري</p>
-        <p>أستاذ مادة الفيزياء</p>
-        <p>ثانوية محمد الأخضر فيلالي - غرداية</p>
-        <hr>
-        <p style="font-family: monospace; direction:ltr;">kadri68@gmail.com</p>
-        <p style="font-family: monospace; direction:ltr;"></p>
-    </div>
 </div>
 
 <script>
@@ -275,7 +312,13 @@
 
     function startSimulation(mode) {
         if (sim.run && !sim.pause) return;
-        if (!sim.pause) {
+        if (!sim.pause || !sim.mat) {
+            const massIn = parseFloat(document.getElementById('massInput').value);
+            const tempIn = parseFloat(document.getElementById('tempInput').value);
+            if (!Number.isFinite(massIn) || massIn <= 0 || !Number.isFinite(tempIn) || tempIn < -273.15) {
+                alert('الرجاء إدخال قيم صحيحة: الكتلة أكبر من الصفر، ودرجة الحرارة لا تقل عن الصفر المطلق (-273.15°C).');
+                return;
+            }
             sim.mat = materials[document.getElementById('materialSelect').value];
             sim.mass = parseFloat(document.getElementById('massInput').value);
             sim.temp = parseFloat(document.getElementById('tempInput').value);
@@ -292,7 +335,7 @@
         loop();
     }
 
-    function pauseSimulation() { sim.pause = true; cancelAnimationFrame(sim.anim); }
+    function pauseSimulation() { if (sim.run) { sim.pause = true; cancelAnimationFrame(sim.anim); } }
 
     function detPhase() {
         const T = sim.temp, m = sim.mat;
@@ -365,7 +408,9 @@
         }
 
         sim.temp = T;
-        if (Math.floor(sim.time) % 1 === 0) sim.data.push({t: sim.time, T: sim.temp});
+        // نقطة كل ثانية محاكاة على الأكثر، ويتسع المجال مع طول التجربة حتى لا تتضخم البيانات
+        if (sim.data.length === 0 || sim.time - sim.data[sim.data.length - 1].t >= Math.max(1, sim.time / 2000))
+            sim.data.push({t: sim.time, T: sim.temp});
         
         updateUI();
         drawGraph(ctx1, sim.data, sim.mat.color, sim.mat.mp, sim.mat.bp);
@@ -397,8 +442,8 @@
         const pL=60, pB=40, pR=20, pT=20;
         let minT = Math.min(...data.map(d=>d.T)), maxT = Math.max(...data.map(d=>d.T)), maxTime = data[data.length-1].t;
         
-        if (mp) { minT = Math.min(minT, mp-10); maxT = Math.max(maxT, mp+10); }
-        if (bp && maxT > mp) maxT = Math.max(maxT, bp+10);
+        if (mp !== undefined) { minT = Math.min(minT, mp-10); maxT = Math.max(maxT, mp+10); }
+        if (bp !== undefined && maxT > mp) maxT = Math.max(maxT, bp+10);
         minT -= 5; maxT += 5; if(maxTime<30) maxTime=30;
 
         const mapX = t => pL + (t/maxTime)*(w-pL-pR);
@@ -459,6 +504,7 @@
         mix.run = false; cancelAnimationFrame(mix.anim);
         ctx2.clearRect(0,0,cvs2.width, cvs2.height);
         document.getElementById('equilTempDisplay').innerText = "--";
+        document.getElementById('mixStatusText').innerText = "أدخل القيم واضغط مزج";
     }
 
     function startMixing() {
@@ -470,10 +516,16 @@
         const mass2 = parseFloat(document.getElementById('mixMass2').value);
         const t2 = parseFloat(document.getElementById('mixTemp2').value);
 
+        if (![mass1, mass2, t1, t2].every(Number.isFinite) || mass1 <= 0 || mass2 <= 0 || t1 < -273.15 || t2 < -273.15) {
+            alert('الرجاء إدخال قيم صحيحة: الكتلتان أكبر من الصفر، ودرجتا الحرارة لا تقلان عن الصفر المطلق (-273.15°C).');
+            return;
+        }
+
         const C1 = mass1*m1.c, C2 = mass2*m2.c;
         const Tf = (C1*t1 + C2*t2)/(C1+C2);
 
         document.getElementById('equilTempDisplay').innerText = Tf.toFixed(2);
+        document.getElementById('mixStatusText').innerText = "يتحقق التوازن الحراري تدريجياً حتى تستقر الدرجتان عند Tf (دون تغير طور).";
         
         mix.time=0; mix.d1=[{t:0,T:t1}]; mix.d2=[{t:0,T:t2}]; mix.Tf=Tf; mix.run=true;
         animMix(t1, t2, Tf, m1.color, m2.color);
@@ -536,6 +588,6 @@
     populateSelects(); resize();
 </script>
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:16px 12px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

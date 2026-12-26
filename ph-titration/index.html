@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🧪 تطبيق المعايرة pH-métrique</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <style>
         /* إعدادات عامة */
         * {
@@ -400,9 +400,51 @@
             }
         }
     </style>
+<style id="kadri-responsive">
+/* kadri-responsive: phone <=640px, tablet 641-1024px, desktop >1024px */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+div,section,article,main,header,footer,form,fieldset{min-width:0;max-width:100%}
+img,video,canvas,svg{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%}
+button{white-space:normal;overflow-wrap:break-word}
+table{max-width:100%}
+h1,h2,h3{overflow-wrap:break-word}
+.periodic-table-container{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  body{line-height:1.6}
+  h1{font-size:clamp(1.3rem,6vw,1.8rem);line-height:1.4}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px}
+  #kadri-backbar{font-size:14px!important;justify-content:center!important;text-align:center}
+  #kadri-footer{font-size:14px!important}
+}
+@media (min-width:641px) and (max-width:1024px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  img,video,canvas,svg{max-width:100%;height:auto}
+  input,select,textarea,button{max-width:100%}
+}
+@media (min-width:1025px){
+  img,video,canvas,svg{max-width:100%;height:auto}
+  table{max-width:100%}
+  input,select,textarea,button{max-width:100%}
+}
+/* kadri-layout-fix: unified bar/footer full width; body stacks bar, content, footer */
+html,body{overflow-x:hidden}
+body{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;min-height:100vh}
+#kadri-backbar,#kadri-footer{width:100vw!important;max-width:100vw!important;align-self:center!important;flex:0 0 auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kadri-backbar{margin-top:0!important}
+#kadri-footer{margin-top:auto!important;margin-bottom:0!important}
+body>.container,body>.app-container,body>.main-container,body>.mobile-wrapper,body>.wrap,body>.wrapper,body>.app,body>main{margin-inline:auto;max-width:100%}
+body>button,body>canvas{align-self:center;max-width:100%}
+
+/* kadri-cap-fix: restore original container cap */
+body>.container{max-width:min(100%,1400px)!important}
+</style>
 </head>
 <body>
-<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:10px 16px;font-family:Tahoma,Arial,sans-serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:10px">↩ رجوع إلى الموقع</a><span>الموقع الرسمي للأستاذ محمد قادري</span></div>
+<div id="kadri-backbar" style="position:sticky;top:0;z-index:99999;background:#0b4a6f;color:#fff;padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">↩ رجوع إلى الموقع</a><span style="font-weight:bold;text-align:center;flex:1 1 auto">المعايرة pH-مترية</span><a href="../index.html?search=1#home" style="color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:8px">🔍 بحث</a></div>
 
     <div class="container">
         <!-- Header -->
@@ -412,6 +454,16 @@
                 <button id="darkModeToggle" class="btn-toggle">🌙 الوضع الداكن</button>
             </div>
         </header>
+
+        <div role="note" style="background:#fff7ed;border:2px solid #ea580c;color:#431407;border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:16px;line-height:1.9">
+            <strong>تنبيه — نموذج تقريبي مدرسي:</strong>
+            يُعامل حمض الكبريتيك <span dir="ltr">H<sub>2</sub>SO<sub>4</sub></span> في هذه الصفحة على أنه
+            <strong>حمض قوي ثنائي البروتون</strong>، أي يتفكك بروتوناه كلاهما تفككاً تاماً.
+            أما الأحماض الضعيفة متعددة البروتونات (مثل <span dir="ltr">H<sub>2</sub>CO<sub>3</sub></span>
+            و<span dir="ltr">H<sub>3</sub>PO<sub>4</sub></span> و<span dir="ltr">H<sub>2</sub>C<sub>2</sub>O<sub>4</sub></span>)
+            فتُمثَّل <strong>ببروتونها الأول فقط</strong>، فلا تظهر في المنحنى نقاط التكافؤ الخاصة ببروتوناتها التالية.
+            لذلك فالنتائج تقريب مدرسي، لا وصف كامل للتوازنات الحقيقية متعددة الخطوات.
+        </div>
 
         <!-- Input Panel -->
         <section class="input-panel">
@@ -427,12 +479,12 @@
                     <div class="form-group">
                         <label for="acidConc">التركيز (mol/L):</label>
                         <input type="number" id="acidConc" class="form-control" 
-                               placeholder="0.1" step="0.001" min="0.001">
+                               placeholder="0.1" step="0.001" min="0.001" value="0.1">
                     </div>
                     <div class="form-group">
                         <label for="acidVolume">الحجم (mL):</label>
                         <input type="number" id="acidVolume" class="form-control" 
-                               placeholder="25" step="1" min="1">
+                               placeholder="25" step="1" min="1" value="25">
                     </div>
                 </div>
             </div>
@@ -448,7 +500,7 @@
                 <div class="form-group">
                     <label for="baseConc">التركيز (mol/L):</label>
                     <input type="number" id="baseConc" class="form-control" 
-                           placeholder="0.1" step="0.001" min="0.001">
+                           placeholder="0.1" step="0.001" min="0.001" value="0.1">
                 </div>
             </div>
         </section>
@@ -517,7 +569,7 @@
                 strong: [
                     { name: "حمض الهيدروكلوريك", formula: "HCl", ka: "strong", type: "strong" },
                     { name: "حمض النتريك", formula: "HNO₃", ka: "strong", type: "strong" },
-                    { name: "حمض الكبريتيك", formula: "H₂SO₄", ka: "strong", type: "strong" },
+                    { name: "حمض الكبريتيك", formula: "H₂SO₄", ka: "strong", type: "strong", eq: 2 },
                     { name: "حمض البروميك", formula: "HBr", ka: "strong", type: "strong" },
                     { name: "حمض اليوديك", formula: "HI", ka: "strong", type: "strong" }
                 ],
@@ -536,8 +588,8 @@
                     { name: "هيدروكسيد الصوديوم", formula: "NaOH", kb: "strong", type: "strong" },
                     { name: "هيدروكسيد البوتاسيوم", formula: "KOH", kb: "strong", type: "strong" },
                     { name: "هيدروكسيد الليثيوم", formula: "LiOH", kb: "strong", type: "strong" },
-                    { name: "هيدروكسيد الباريوم", formula: "Ba(OH)₂", kb: "strong", type: "strong" },
-                    { name: "هيدروكسيد الكالسيوم", formula: "Ca(OH)₂", kb: "strong", type: "strong" }
+                    { name: "هيدروكسيد الباريوم", formula: "Ba(OH)₂", kb: "strong", type: "strong", eq: 2 },
+                    { name: "هيدروكسيد الكالسيوم", formula: "Ca(OH)₂", kb: "strong", type: "strong", eq: 2 }
                 ],
                 weak: [
                     { name: "الأمونيا", formula: "NH₃", kb: 1.8e-5, type: "weak" },
@@ -568,153 +620,39 @@
                 }
             }
 
-            // حساب pH للأحماض القوية مع الأسس القوية
-            calculateStrongAcidStrongBase(acidConc, acidVol, baseConc, baseVol) {
-                const acidMoles = (acidConc * acidVol) / 1000;
-                const baseMoles = (baseConc * baseVol) / 1000;
-                const totalVolume = (acidVol + baseVol) / 1000;
-
-                const netMoles = acidMoles - baseMoles;
-
-                if (Math.abs(netMoles) < 1e-10) {
-                    return 7.0;
-                } else if (netMoles > 0) {
-                    const excessAcidConc = netMoles / totalVolume;
-                    return -Math.log10(excessAcidConc);
-                } else {
-                    const excessBaseConc = -netMoles / totalVolume;
-                    const pOH = -Math.log10(excessBaseConc);
-                    return 14 - pOH;
-                }
-            }
-
-            // حساب pH للأحماض الضعيفة مع الأسس القوية
-            calculateWeakAcidStrongBase(acid, acidConc, acidVol, baseConc, baseVol) {
-                const acidMoles = (acidConc * acidVol) / 1000;
-                const baseMoles = (baseConc * baseVol) / 1000;
-                const totalVolume = (acidVol + baseVol) / 1000;
-
-                if (baseMoles === 0) {
-                    return this.calculateWeakAcidPH(acid.ka, acidConc);
-                }
-
-                if (baseMoles < acidMoles) {
-                    const remainingAcid = (acidMoles - baseMoles) / totalVolume;
-                    const conjugateBase = baseMoles / totalVolume;
-                    const pKa = -Math.log10(acid.ka);
-                    
-                    if (remainingAcid <= 0 || conjugateBase <= 0) {
-                        return this.calculateWeakAcidPH(acid.ka, acidConc);
-                    }
-                    
-                    return pKa + Math.log10(conjugateBase / remainingAcid);
-                } else if (baseMoles > acidMoles) {
-                    const excessBase = (baseMoles - acidMoles) / totalVolume;
-                    const pOH = -Math.log10(excessBase);
-                    return 14 - pOH;
-                } else {
-                    const saltConc = acidMoles / totalVolume;
-                    const Kb = this.Kw / acid.ka;
-                    const OH_conc = Math.sqrt(Kb * saltConc);
-                    const pOH = -Math.log10(OH_conc);
-                    return 14 - pOH;
-                }
-            }
-
-            // حساب pH للأحماض القوية مع الأسس الضعيفة
-            calculateStrongAcidWeakBase(base, acidConc, acidVol, baseConc, baseVol) {
-                const acidMoles = (acidConc * acidVol) / 1000;
-                const baseMoles = (baseConc * baseVol) / 1000;
-                const totalVolume = (acidVol + baseVol) / 1000;
-
-                if (baseMoles === 0) {
-                    return -Math.log10(acidConc);
-                }
-
-                if (acidMoles > baseMoles) {
-                    const excessAcid = (acidMoles - baseMoles) / totalVolume;
-                    return -Math.log10(excessAcid);
-                } else if (acidMoles < baseMoles) {
-                    const excessBase = (baseMoles - acidMoles) / totalVolume;
-                    const OH_conc = Math.sqrt(base.kb * excessBase);
-                    const pOH = -Math.log10(OH_conc);
-                    return 14 - pOH;
-                } else {
-                    const saltConc = acidMoles / totalVolume;
-                    const Ka = this.Kw / base.kb;
-                    const H_conc = Math.sqrt(Ka * saltConc);
-                    return -Math.log10(H_conc);
-                }
-            }
-
-            // حساب pH للأحماض الضعيفة مع الأسس الضعيفة
-            calculateWeakAcidWeakBase(acid, base, acidConc, acidVol, baseConc, baseVol) {
-                const acidMoles = (acidConc * acidVol) / 1000;
-                const baseMoles = (baseConc * baseVol) / 1000;
-                
-                if (baseMoles === 0) {
-                    return this.calculateWeakAcidPH(acid.ka, acidConc);
-                }
-                
-                if (Math.abs(acidMoles - baseMoles) < 1e-10) {
-                    const pKa = -Math.log10(acid.ka);
-                    const pKb = -Math.log10(base.kb);
-                    return 7 + 0.5 * (pKa - pKb);
-                }
-                
-                if (baseMoles < acidMoles) {
-                    const totalVolume = (acidVol + baseVol) / 1000;
-                    const remainingAcid = (acidMoles - baseMoles) / totalVolume;
-                    const conjugateBase = baseMoles / totalVolume;
-                    const pKa = -Math.log10(acid.ka);
-                    return pKa + Math.log10(conjugateBase / remainingAcid);
-                } else {
-                    const totalVolume = (acidVol + baseVol) / 1000;
-                    const excessBase = (baseMoles - acidMoles) / totalVolume;
-                    const OH_conc = Math.sqrt(base.kb * excessBase);
-                    const pOH = -Math.log10(OH_conc);
-                    return 14 - pOH;
-                }
-            }
-
-            // حساب pH للحمض الضعيف
-            calculateWeakAcidPH(ka, concentration) {
-                const H_conc = Math.sqrt(ka * concentration);
-                return -Math.log10(H_conc);
-            }
-
-            // الدالة الرئيسية لحساب pH
+            // حساب pH بحل معادلة توازن الشحنة عددياً (دقيق حتى قرب التكافؤ وفي المحاليل المخففة)
+            // ملاحظة: الأحماض الضعيفة متعددة البروتونات تُمثَّل ببروتونها الأول (نقطة التكافؤ الأولى)
             calculatePH(acid, base, acidConc, acidVol, baseConc, baseVol) {
-                try {
-                    const type = this.getTitrationType(acid, base);
-                    
-                    let pH;
-                    switch (type) {
-                        case 'حمض قوي - أساس قوي':
-                            pH = this.calculateStrongAcidStrongBase(acidConc, acidVol, baseConc, baseVol);
-                            break;
-                        case 'حمض ضعيف - أساس قوي':
-                            pH = this.calculateWeakAcidStrongBase(acid, acidConc, acidVol, baseConc, baseVol);
-                            break;
-                        case 'حمض قوي - أساس ضعيف':
-                            pH = this.calculateStrongAcidWeakBase(base, acidConc, acidVol, baseConc, baseVol);
-                            break;
-                        case 'حمض ضعيف - أساس ضعيف':
-                            pH = this.calculateWeakAcidWeakBase(acid, base, acidConc, acidVol, baseConc, baseVol);
-                            break;
-                        default:
-                            pH = 7;
-                    }
-                    
-                    return Math.max(0, Math.min(14, pH));
-                } catch (error) {
-                    console.error('خطأ في حساب pH:', error);
-                    return 7;
+                const totalVol = acidVol + baseVol;
+                if (totalVol <= 0) return 7;
+                const Ca = acidConc * acidVol / totalVol;   // تركيز نوع الحمض الكلي
+                const Cb = baseConc * baseVol / totalVol;   // تركيز نوع الأساس الكلي
+                const eqA = acid.eq || 1, eqB = base.eq || 1;
+                const Ka = acid.type === 'weak' ? acid.ka : null;
+                const KaBH = base.type === 'weak' ? this.Kw / base.kb : null;
+                const strongAnion = acid.type === 'strong' ? eqA * Ca : 0;
+                const strongCation = base.type === 'strong' ? eqB * Cb : 0;
+                const f = (h) => {
+                    const pos = h + strongCation + (KaBH ? Cb * h / (h + KaBH) : 0);
+                    const neg = this.Kw / h + strongAnion + (Ka ? Ca * Ka / (Ka + h) : 0);
+                    return pos - neg;
+                };
+                let lo = -16, hi = 2; // log10[H+]
+                for (let k = 0; k < 200; k++) {
+                    const mid = (lo + hi) / 2;
+                    if (f(Math.pow(10, mid)) > 0) hi = mid; else lo = mid;
                 }
+                const pH = -(lo + hi) / 2;
+                return Math.max(0, Math.min(14, pH));
+            }
+
+            equivalenceVolume(acid, base, acidConc, acidVol, baseConc) {
+                return acidConc * acidVol * (acid.eq || 1) / (baseConc * (base.eq || 1));
             }
 
             // إنشاء بيانات المنحنى
-            generateTitrationCurve(acid, base, acidConc, acidVol, baseConc, maxVolume = 50) {
+            generateTitrationCurve(acid, base, acidConc, acidVol, baseConc, maxVolume = null) {
+                if (!maxVolume) maxVolume = Math.max(50, this.equivalenceVolume(acid, base, acidConc, acidVol, baseConc) * 1.8);
                 const dataPoints = [];
                 const step = maxVolume / 200;
                 
@@ -753,7 +691,10 @@
             findVolumeForPH(acid, base, acidConc, acidVol, baseConc, targetPH) {
                 const tolerance = 0.01;
                 let minVolume = 0;
-                let maxVolume = 100;
+                let maxVolume = Math.max(100, this.equivalenceVolume(acid, base, acidConc, acidVol, baseConc) * 20);
+                const pHStart = this.calculatePH(acid, base, acidConc, acidVol, baseConc, 0);
+                const pHEnd = this.calculatePH(acid, base, acidConc, acidVol, baseConc, maxVolume);
+                if (targetPH < pHStart - 0.005 || targetPH > pHEnd + 0.005) return null;
                 let iterations = 0;
                 const maxIterations = 100;
                 
@@ -787,6 +728,9 @@
                 
                 this.initializeElements();
                 this.populateSelects();
+                // اختيار افتراضي: HCl مع NaOH حتى تعمل الصفحة مباشرة
+                this.elements.acidSelect.selectedIndex = 1;
+                this.elements.baseSelect.selectedIndex = 1;
                 this.bindEvents();
             }
 
@@ -896,15 +840,17 @@
                     this.showProgress();
                     this.elements.calculateBtn.disabled = true;
 
-                    // محاكاة وقت المعالجة
-                    await new Promise(resolve => setTimeout(resolve, 2000));
-
                     const dataPoints = this.calculator.generateTitrationCurve(
                         inputs.acid, inputs.base, inputs.acidConc, 
                         inputs.acidVolume, inputs.baseConc
                     );
 
-                    const equivalencePoint = this.calculator.findEquivalencePoint(dataPoints);
+                    // نقطة التكافؤ تحليلياً أدق من مشتقة المنحنى المتقطعة قرب القفزة
+                    const eqVol = this.calculator.equivalenceVolume(inputs.acid, inputs.base, inputs.acidConc, inputs.acidVolume, inputs.baseConc);
+                    const equivalencePoint = {
+                        x: eqVol,
+                        y: this.calculator.calculatePH(inputs.acid, inputs.base, inputs.acidConc, inputs.acidVolume, inputs.baseConc, eqVol)
+                    };
                     const titrationType = this.calculator.getTitrationType(inputs.acid, inputs.base);
 
                     this.displayResults(dataPoints, equivalencePoint, inputs.acid, titrationType);
@@ -928,14 +874,19 @@
                 document.getElementById('kaValue').textContent = kaDisplay;
                 document.getElementById('titrationType').textContent = titrationType;
 
-                // إنشاء الرسم البياني
-                this.createChart(dataPoints, equivalencePoint);
+                // إنشاء الرسم البياني (مع إبقاء النتائج ظاهرة حتى لو فشل تحميل المكتبة)
+                try {
+                    this.createChart(dataPoints, equivalencePoint);
+                } catch (e) {
+                    this.showError('تعذر تحميل مكتبة الرسم البياني (Chart.js) — تحقق من الاتصال. النتائج العددية أعلاه صحيحة.');
+                }
 
                 // عرض لوحة النتائج
                 this.elements.resultsPanel.style.display = 'grid';
             }
 
             createChart(dataPoints, equivalencePoint) {
+                if (typeof Chart === 'undefined') throw new Error('Chart.js not loaded');
                 const ctx = document.getElementById('phChart').getContext('2d');
                 
                 if (this.chart) {
@@ -1030,7 +981,7 @@
                     const inputs = this.validateInputs();
                     const targetPH = parseFloat(this.elements.targetPH.value);
 
-                    if (!targetPH || targetPH < 0 || targetPH > 14) {
+                    if (isNaN(targetPH) || targetPH < 0 || targetPH > 14) {
                         throw new Error('يرجى إدخال قيمة pH صحيحة (0-14)');
                     }
 
@@ -1038,6 +989,9 @@
                         inputs.acid, inputs.base, inputs.acidConc,
                         inputs.acidVolume, inputs.baseConc, targetPH
                     );
+                    if (volume === null) {
+                        throw new Error('قيمة pH المطلوبة خارج المجال الممكن بهذه التراكيز (تبدأ المعايرة من pH أعلى أو لا تصل إلى هذا الحد)');
+                    }
 
                     this.elements.volumeResult.innerHTML = `
                         <div class="result-highlight">
@@ -1051,15 +1005,19 @@
             }
 
             saveChart() {
+                if (!this.chart) { this.showError('احسب منحنى المعايرة أولاً'); return; }
                 if (this.chart) {
-                    const link = document.createElement('a');
-                    link.download = 'منحنى-المعايرة.png';
-                    link.href = this.chart.toBase64Image();
-                    link.click();
+                    try {
+                        const link = document.createElement('a');
+                        link.download = 'منحنى-المعايرة.png';
+                        link.href = this.chart.toBase64Image();
+                        link.click();
+                    } catch (e) { this.showError('تعذر حفظ صورة المنحنى'); }
                 }
             }
 
             exportData() {
+                if (!this.chart) { this.showError('احسب منحنى المعايرة أولاً'); return; }
                 if (this.chart && this.chart.data.datasets[0].data) {
                     const data = this.chart.data.datasets[0].data;
                     let csvContent = "الحجم (mL),pH\n";
@@ -1073,6 +1031,7 @@
                     link.href = URL.createObjectURL(blob);
                     link.download = 'بيانات-المعايرة.csv';
                     link.click();
+                    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
                 }
             }
 
@@ -1128,6 +1087,6 @@
         });
     </script>
 
-<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:18px 14px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9">المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
+<footer id="kadri-footer" style="background:#0b4a6f;color:#fff;text-align:center;padding:14px 12px;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.9">المطور: الأستاذ محمد قادري<br>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر<br>الإيميل للتواصل: <a href="mailto:kadri68@gmail.com" style="color:#ffd97a">kadri68@gmail.com</a><br>© 2026 جميع الحقوق محفوظة</footer>
 </body>
 </html>

@@ -2,7 +2,6 @@ const labels = {
   ar: {
     title: "حاسبة الأستاذ",
     exercises: ["تمرين 1", "تمرين 2", "تمرين 3", "تمرين 4"],
-    developer: "المطور",
     help: "مساعدة",
     share: "مشاركة",
     total: "المجموع",
@@ -29,7 +28,6 @@ const labels = {
   fr: {
     title: "Calculateur de Prof",
     exercises: ["Ex 1", "Ex 2", "Ex 3", "Ex 4"],
-    developer: "Développeur",
     help: "Aide",
     share: "Partager",
     total: "Total",
@@ -56,7 +54,6 @@ const labels = {
   en: {
     title: "Teacher Calculator",
     exercises: ["Ex 1", "Ex 2", "Ex 3", "Ex 4"],
-    developer: "Developer",
     help: "Help",
     share: "Share",
     total: "Total",
@@ -182,21 +179,35 @@ function copyStats() {
   window.getSelection().removeAllRanges();
   window.getSelection().addRange(range);
   
-  try {
-    document.execCommand('copy');
+  let copied = false;
+  try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+  if (copied) {
     showAlert(labels[language].alerts.tableCopied, 'success');
-  } catch (err) {
-    // بديل للنسخ
-    const tableText = Array.from(table.rows).map(row => 
+  } else {
+    const tableText = Array.from(table.rows).map(row =>
       Array.from(row.cells).map(cell => cell.textContent).join('\t')
     ).join('\n');
-    
-    navigator.clipboard.writeText(tableText).then(() => {
-      showAlert(labels[language].alerts.tableCopied, 'success');
-    });
+    copyTextFallback(tableText, labels[language].alerts.tableCopied);
   }
   
   window.getSelection().removeAllRanges();
+}
+
+function copyTextFallback(text, successMessage) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showAlert(successMessage, 'success'))
+      .catch(() => showAlert(text));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    ta.remove();
+    showAlert(ok ? successMessage : text, ok ? 'success' : 'error');
+  }
 }
 
 function clearStats() {
@@ -217,7 +228,6 @@ function renderButtons() {
   ).join("");
   
   document.getElementById("title").textContent = labels[language].title;
-  document.getElementById("developerBtn").textContent = labels[language].developer;
   document.getElementById("helpBtn").textContent = labels[language].help;
   document.getElementById("shareBtn").textContent = labels[language].share;
   document.getElementById("confirmBtn").textContent = labels[language].confirm;
@@ -382,15 +392,8 @@ function confirmFinalGrade() {
       timestamp: new Date().toLocaleString('ar-SA')
     };
     
-    // تحقق من عدم تكرار النتيجة
-    const isDuplicate = recordedResults.some(record => 
-      JSON.stringify(record.exercises) === JSON.stringify(currentRecord.exercises) &&
-      record.finalGrade === currentRecord.finalGrade
-    );
-    
-    if (!isDuplicate) {
-      recordedResults.push(currentRecord);
-    }
+    // كل تأكيد يسجل طالباً، حتى لو تشابهت نقاطه مع طالب سابق
+    recordedResults.push(currentRecord);
     
     // تحديث الجدول إذا كان مفتوحاً
     if (!document.getElementById("statsSection").classList.contains('hidden')) {
@@ -408,8 +411,9 @@ function showAlert(message, type = 'error') {
   alertMessage.textContent = message;
   alertBox.className = `alert-box ${type}`;
   alertBox.classList.remove('hidden');
-  
-  setTimeout(() => {
+
+  clearTimeout(showAlert._timer);
+  showAlert._timer = setTimeout(() => {
     closeAlert();
   }, 3000);
 }
@@ -424,13 +428,6 @@ function changeLanguage() {
   renderButtons();
 }
 
-function showDeveloper() {
-  document.getElementById("developerModal").style.display = "block";
-}
-
-function closeDeveloper() {
-  document.getElementById("developerModal").style.display = "none";
-}
 
 function showHelp() {
   document.getElementById("helpModal").style.display = "block";
@@ -476,14 +473,10 @@ function shareViaApps() {
     navigator.share(shareData).then(() => {
       showAlert(labels[language].alerts.shareSuccess, 'success');
     }).catch(() => {
-      navigator.clipboard.writeText(SHARE_LINK).then(() => {
-        showAlert(labels[language].alerts.linkCopied, 'success');
-      });
+      copyTextFallback(SHARE_LINK, labels[language].alerts.linkCopied);
     });
   } else {
-    navigator.clipboard.writeText(SHARE_LINK).then(() => {
-      showAlert(labels[language].alerts.linkCopied, 'success');
-    });
+    copyTextFallback(SHARE_LINK, labels[language].alerts.linkCopied);
   }
   closeShare();
 }

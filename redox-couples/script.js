@@ -2,7 +2,7 @@
 const translations = {
     ar: {
         appTitle: "التطبيق الكيميائي المتقدم",
-        appDescription: "ابحث في قاعدة بيانات تحتوي على أكثر من 60 ثنائية أكسدة-إرجاع و30 حمض وقاعدة مع تفاصيلها الكيميائية الكاملة",
+        appDescription: "ابحث في قاعدة بيانات تحتوي على 15 ثنائية أكسدة-إرجاع و10 أحماض وقواعد مع تفاصيلها الكيميائية",
         allTab: "الكل",
         redoxTab: "الأكسدة والإرجاع",
         acidBaseTab: "الأحماض والقواعد",
@@ -14,19 +14,9 @@ const translations = {
         initialInstructionsTitle: "مرحبًا بك في التطبيق الكيميائي المتقدم",
         initialInstructionsText1: "استخدم حقل البحث أعلاه للعثور على ثنائيات الأكسدة-الإرجاع أو الأحماض والقواعد.",
         initialInstructionsText2: "يمكنك أيضاً النقر على 'عرض الكل' لاستعراض جميع المواد، أو استخدام التبويبات لتصفية النتائج.",
-        developerLabel: "معلومات المطور",
-        modalDevInfoTitle: "معلومات المطور",
-        footerText: "تم تطوير هذا التطبيق لتقديم معلومات كيميائية دقيقة - جميع البيانات قابلة للتحديث والتوسيع",
-        devName: "المطور",
-        devJob: "الوظيفة",
-        devSubject: "التخصص",
-        devContact: "الاتصال",
-        devEmail: "البريد الإلكتروني",
-        devPhone: "الهاتف",
-        copyright: "التطبيق الكيميائي المتقدم",
         reduction: "تفاعل الإرجاع:",
         oxidation: "تفاعل الأكسدة:",
-        potential: "كمون الأكسدة:",
+        potential: "كمون الإرجاع القياسي E°:",
         equation: "المعادلة:",
         pKa: "ثابت الحموضة (pKa):",
         type: "النوع:",
@@ -45,7 +35,7 @@ const translations = {
     },
     fr: {
         appTitle: "Application Chimique Avancée",
-        appDescription: "Recherchez dans une base de données contenant plus de 60 couples redox et 30 acides/bases avec leurs détails chimiques complets",
+        appDescription: "Recherchez dans une base de données contenant 15 couples redox et 10 acides/bases avec leurs détails chimiques",
         allTab: "Tous",
         redoxTab: "Oxydoréduction",
         acidBaseTab: "Acides et Bases",
@@ -57,19 +47,9 @@ const translations = {
         initialInstructionsTitle: "Bienvenue dans l'Application Chimique Avancée",
         initialInstructionsText1: "Utilisez le champ de recherche ci-dessus pour trouver des couples redox ou des acides/bases.",
         initialInstructionsText2: "Vous pouvez également cliquer sur 'Afficher Tout' pour parcourir toutes les substances, ou utiliser les onglets pour filtrer les résultats.",
-        developerLabel: "Informations du Développeur",
-        modalDevInfoTitle: "Informations du Développeur",
-        footerText: "Cette application a été développée pour fournir des informations chimiques précises - toutes les données peuvent être mises à jour et étendues",
-        devName: "Développeur",
-        devJob: "Poste",
-        devSubject: "Spécialité",
-        devContact: "Contact",
-        devEmail: "Email",
-        devPhone: "Téléphone",
-        copyright: "Application Chimique Avancée",
         reduction: "Réaction de réduction:",
         oxidation: "Réaction d'oxydation:",
-        potential: "Potentiel d'oxydation:",
+        potential: "Potentiel standard de réduction E°:",
         equation: "Équation:",
         pKa: "Constante d'acidité (pKa):",
         type: "Type:",
@@ -88,7 +68,7 @@ const translations = {
     },
     en: {
         appTitle: "Advanced Chemistry App",
-        appDescription: "Search in a database containing over 60 redox couples and 30 acids/bases with full chemical details",
+        appDescription: "Search in a database containing 15 redox couples and 10 acids/bases with chemical details",
         allTab: "All",
         redoxTab: "Redox",
         acidBaseTab: "Acids & Bases",
@@ -100,19 +80,9 @@ const translations = {
         initialInstructionsTitle: "Welcome to the Advanced Chemistry App",
         initialInstructionsText1: "Use the search field above to find redox couples or acids/bases.",
         initialInstructionsText2: "You can also click 'Show All' to browse all substances, or use the tabs to filter results.",
-        developerLabel: "Developer Information",
-        modalDevInfoTitle: "Developer Information",
-        footerText: "This app was developed to provide accurate chemical information - all data can be updated and expanded",
-        devName: "Developer",
-        devJob: "Position",
-        devSubject: "Specialty",
-        devContact: "Contact",
-        devEmail: "Email",
-        devPhone: "Phone",
-        copyright: "Advanced Chemistry App",
         reduction: "Reduction reaction:",
         oxidation: "Oxidation reaction:",
-        potential: "Oxidation potential:",
+        potential: "Standard reduction potential E°:",
         equation: "Equation:",
         pKa: "Acidity constant (pKa):",
         type: "Type:",
@@ -371,8 +341,6 @@ const allData = [...redoxCouples, ...acidsBases];
 const searchInput = document.getElementById('searchInput');
 const resultsContainer = document.getElementById('resultsContainer');
 const tabBtns = document.querySelectorAll('.tab-btn');
-const developerBtn = document.getElementById('developerBtn');
-const developerModal = document.getElementById('developerModal');
 const helpBtn = document.getElementById('helpBtn'); // زر المساعدة الجديد
 const helpModal = document.getElementById('helpModal'); // نافذة المساعدة الجديدة
 const closeModalBtns = document.querySelectorAll('.modal-close-btn'); // جميع أزرار الإغلاق للمودال
@@ -408,15 +376,7 @@ function changeLanguage(lang) {
     document.getElementById('searchInput').placeholder = translations[lang].searchPlaceholder;
     document.getElementById('show-all-label').textContent = translations[lang].showAllBtn;
     document.getElementById('help-label').textContent = translations[lang].helpLabel; // تحديث نص زر المساعدة
-    document.getElementById('developer-label').textContent = translations[lang].developerLabel;
     
-    // تحديث نصوص معلومات المطور في المودال
-    document.getElementById('modal-dev-info-title').textContent = translations[lang].modalDevInfoTitle;
-    document.getElementById('modal-dev-name-label').textContent = translations[lang].devName + ':';
-    document.getElementById('modal-dev-job-label').textContent = translations[lang].devJob + ':';
-    document.getElementById('modal-dev-subject-label').textContent = translations[lang].devSubject + ':';
-    document.getElementById('modal-dev-contact-label').textContent = translations[lang].devContact + ':';
-    document.getElementById('modal-dev-email-label').innerHTML = `${translations[lang].devEmail}: <a href="mailto:kadri68@gmail.com" style="color: #3498db;">kadri68@gmail.com</a>`;
     // تحديث نصوص المساعدة في المودال
     document.getElementById('modal-help-info-title').textContent = translations[lang].modalHelpInfoTitle;
     document.getElementById('help-intro-text').textContent = translations[lang].helpIntroText;
@@ -427,8 +387,6 @@ function changeLanguage(lang) {
     document.getElementById('help-direct-search-text').innerHTML = `**${translations[lang].helpDirectSearchText.split(':')[0]}:** ${translations[lang].helpDirectSearchText.split(':')[1]}`;
     document.getElementById('help-lang-text').innerHTML = `**${translations[lang].helpLangText.split(':')[0]}:** ${translations[lang].helpLangText.split(':')[1]}`;
 
-    document.getElementById('footer-text').textContent = translations[lang].footerText;
-    document.getElementById('copyright-text').textContent = translations[lang].copyright;
     
     // تحديث حالة أزرار اللغة (نشط/غير نشط)
     langBtns.forEach(btn => {
@@ -453,7 +411,10 @@ function changeLanguage(lang) {
  * إذا كان حقل البحث فارغاً، تعرض جميع البيانات للتبويب النشط.
  */
 function filterData() {
-    const searchTerm = searchInput.value.toLowerCase().trim(); // الحصول على نص البحث وتحويله لحروف صغيرة وإزالة المسافات الزائدة
+    const supMap = {'²':'2','³':'3','⁺':'+','⁻':'-','₂':'2','₃':'3','₄':'4'};
+    const searchTerm = searchInput.value.toLowerCase().trim()
+        .replace(/[²³⁺⁻₂₃₄]/g, c => supMap[c] || c).replace(/\s+/g, '');
+    const strip = html => html.replace(/<[^>]+>/g, '').toLowerCase().replace(/\s+/g, '');
     
     let dataToFilter = allData;
     
@@ -467,14 +428,14 @@ function filterData() {
         if (!searchTerm) return true;
 
         // التحقق مما إذا كان نص البحث موجوداً في أي من الحقول ذات الصلة
-        const name = item.name[currentLang].toLowerCase();
-        const couple = item.couple.toLowerCase();
-        const reduction = item.reduction ? item.reduction.toLowerCase() : '';
-        const oxidation = item.oxidation ? item.oxidation.toLowerCase() : '';
-        const equation = item.equation ? item.equation.toLowerCase() : '';
+        const name = item.name[currentLang].toLowerCase().replace(/\s+/g, '');
+        const couple = strip(item.couple);
+        const reduction = item.reduction ? strip(item.reduction) : '';
+        const oxidation = item.oxidation ? strip(item.oxidation) : '';
+        const equation = item.equation ? strip(item.equation) : '';
         const potential = item.potential ? item.potential.toLowerCase() : '';
         const pKa = item.pKa ? item.pKa.toLowerCase() : '';
-        const description = item.description ? item.description[currentLang].toLowerCase() : '';
+        const description = item.description ? item.description[currentLang].toLowerCase().replace(/\s+/g, '') : '';
         
         return (
             name.includes(searchTerm) ||
@@ -567,7 +528,7 @@ function displayResults(data) {
                         <span class="property-value chem-equation">${item.equation}</span>
                     </div>
                     <div class="chem-property">
-                        <span class="property-name">${translations[currentCodec].pKa}</span>
+                        <span class="property-name">${translations[currentLang].pKa}</span>
                         <span class="property-value">${pKaValue}</span>
                     </div>
                     <div class="chem-property">
@@ -620,10 +581,6 @@ tabBtns.forEach(btn => {
     });
 });
 
-// تفعيل زر معلومات المطور لإظهار المودال
-developerBtn.addEventListener('click', () => {
-    developerModal.classList.add('show');
-});
 
 // تفعيل زر المساعدة لإظهار المودال
 helpBtn.addEventListener('click', () => {

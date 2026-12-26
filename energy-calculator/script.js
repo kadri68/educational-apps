@@ -123,6 +123,7 @@ const isotopesData = {
     "Ir-192":{A:192,Z:77,bePerNucleon:7.980,symbol:"Ir",name_ar:"إيريديوم-192"},
     "Pt-195":{A:195,Z:78,bePerNucleon:7.950,symbol:"Pt",name_ar:"بلاتين-195"},
     "Au-197":{A:197,Z:79,bePerNucleon:7.916,symbol:"Au",name_ar:"ذهب-197"},
+    "Au-198":{A:198,Z:79,bePerNucleon:7.910,symbol:"Au",name_ar:"ذهب-198"},
     "Hg-200":{A:200,Z:80,bePerNucleon:7.890,symbol:"Hg",name_ar:"زئبق-200"},
     "Tl-205":{A:205,Z:81,bePerNucleon:7.870,symbol:"Tl",name_ar:"ثاليوم-205"},
     "Pb-206":{A:206,Z:82,bePerNucleon:7.868,symbol:"Pb",name_ar:"رصاص-206"},
@@ -137,6 +138,7 @@ const isotopesData = {
     "Ac-227":{A:227,Z:89,bePerNucleon:7.650,symbol:"Ac",name_ar:"أكتينيوم-227"},
     "Th-230":{A:230,Z:90,bePerNucleon:7.630,symbol:"Th",name_ar:"ثوريوم-230"},
     "Th-232":{A:232,Z:90,bePerNucleon:7.615,symbol:"Th",name_ar:"ثوريوم-232"},
+    "Th-234":{A:234,Z:90,bePerNucleon:7.600,symbol:"Th",name_ar:"ثوريوم-234"},
     "Pa-231":{A:231,Z:91,bePerNucleon:7.620,symbol:"Pa",name_ar:"بروتكتينيوم-231"},
     "U-233":{A:233,Z:92,bePerNucleon:7.604,symbol:"U",name_ar:"يورانيوم-233"},
     "U-234":{A:234,Z:92,bePerNucleon:7.597,symbol:"U",name_ar:"يورانيوم-234"},
@@ -246,9 +248,9 @@ const predefinedReactionsData = {
     fission_U235_2:{name:"U-235 + n → Sr-94 + Xe-140 + 2n",type:"انشطار",reactants:[{key:"U-235",count:1},{key:"n",count:1}],products:[{key:"Sr-94",count:1},{key:"Xe-140",count:1},{key:"n",count:2}]},
     fission_U235_3:{name:"U-235 + n → La-147 + Br-87 + 2n",type:"انشطار",reactants:[{key:"U-235",count:1},{key:"n",count:1}],products:[{key:"La-147",count:1},{key:"Br-87",count:1},{key:"n",count:2}]},
     fission_Pu239_1:{name:"Pu-239 + n → Mo-99 + Sn-131 + 3n",type:"انشطار",reactants:[{key:"Pu-239",count:1},{key:"n",count:1}],products:[{key:"Mo-99",count:1},{key:"Sn-131",count:1},{key:"n",count:3}]},
-    fission_Pu239_2:{name:"Pu-239 + n → Zr-95 + Xe-140 + 4n",type:"انشطار",reactants:[{key:"Pu-239",count:1},{key:"n",count:1}],products:[{key:"Zr-95",count:1},{key:"Xe-140",count:1},{key:"n",count:4}]},
-    fission_U233_1:{name:"U-233 + n → Sr-90 + Xe-140 + 3n",type:"انشطار",reactants:[{key:"U-233",count:1},{key:"n",count:1}],products:[{key:"Sr-90",count:1},{key:"Xe-140",count:1},{key:"n",count:3}]},
-    fission_U238_fast_1:{name:"U-238 + n (سريع) → Sr-94 + Xe-140 + 4n",type:"انشطار",reactants:[{key:"U-238",count:1},{key:"n",count:1}],products:[{key:"Sr-94",count:1},{key:"Xe-140",count:1},{key:"n",count:4}]},
+    fission_Pu239_2:{name:"Pu-239 + n → Zr-95 + Xe-140 + 5n",type:"انشطار",reactants:[{key:"Pu-239",count:1},{key:"n",count:1}],products:[{key:"Zr-95",count:1},{key:"Xe-140",count:1},{key:"n",count:5}]},
+    fission_U233_1:{name:"U-233 + n → Sr-90 + Xe-140 + 4n",type:"انشطار",reactants:[{key:"U-233",count:1},{key:"n",count:1}],products:[{key:"Sr-90",count:1},{key:"Xe-140",count:1},{key:"n",count:4}]},
+    fission_U238_fast_1:{name:"U-238 + n (سريع) → Sr-94 + Xe-140 + 5n",type:"انشطار",reactants:[{key:"U-238",count:1},{key:"n",count:1}],products:[{key:"Sr-94",count:1},{key:"Xe-140",count:1},{key:"n",count:5}]},
     fission_Th232_1:{name:"Th-232 + n → Sr-90 + Xe-135 + 7n",type:"انشطار",reactants:[{key:"Th-232",count:1},{key:"n",count:1}],products:[{key:"Sr-90",count:1},{key:"Xe-135",count:1},{key:"n",count:7}]},
     fission_Pu241_1:{name:"Pu-241 + n → Mo-103 + Sn-131 + 7n",type:"انشطار",reactants:[{key:"Pu-241",count:1},{key:"n",count:1}],products:[{key:"Mo-103",count:1},{key:"Sn-131",count:1},{key:"n",count:7}]},
     fission_U235_4_common:{name:"U-235 + n → Cs-137 + Y-89 + 10n",type:"انشطار",reactants:[{key:"U-235",count:1},{key:"n",count:1}],products:[{key:"Cs-137",count:1},{key:"Y-89",count:1},{key:"n",count:10}]},
@@ -280,8 +282,8 @@ function getIsotopeDisplayName(isotopeKey, count = 1) {
 
 // Function to format the reaction equation for display
 function formatReactionEquation(reactants, products) {
-    const rStr = reactants.filter(r => r.key && isotopesData[r.key]).map(r => getIsotopeDisplayName(r.key, r.count)).join(" + ");
-    const pStr = products.filter(p => p.key && isotopesData[p.key]).map(p => getIsotopeDisplayName(p.key, p.count)).join(" + ");
+    const rStr = reactants.filter(r => r.key).map(r => getIsotopeDisplayName(r.key, r.count)).join(" + ");
+    const pStr = products.filter(p => p.key).map(p => getIsotopeDisplayName(p.key, p.count)).join(" + ");
     if (!rStr || !pStr) return "تفاعل غير مكتمل أو يحتوي على عناصر غير معروفة.";
     return `${rStr} → ${pStr} + Q`;
 }
@@ -293,7 +295,6 @@ let product1Select, product1Count, product2Select, product2Count, product3Select
 let manualReactionDisplay, calculateManualReactionButton;
 let isotopeSelectBE, beResults;
 let resultsModal, modalBodyContent;
-let aboutMeModal, openAboutMeModalButton;
 
 
 // --- INITIALIZATION ---
@@ -323,9 +324,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resultsModal = document.getElementById('resultsModal');
     modalBodyContent = document.getElementById('modalBodyContent');
-    
-    aboutMeModal = document.getElementById('aboutMeModal');
-    openAboutMeModalButton = document.getElementById('openAboutMeModalButton');
 
     // Populate select dropdowns with isotope and reaction data
     populateIsotopeSelects();
@@ -336,7 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
     calculatePredefinedReactionButton.addEventListener('click', handleCalculatePredefinedReaction);
     calculateManualReactionButton.addEventListener('click', handleCalculateManualReaction);
     isotopeSelectBE.addEventListener('change', handleIsotopeBEChange);
-    if(openAboutMeModalButton) openAboutMeModalButton.addEventListener('click', openAboutMeModal);
 
 
     // Event listeners for manual reaction inputs to update display
@@ -418,7 +415,8 @@ function handlePredefinedReactionChange() {
     const selectedKey = predefinedReactionSelect.value;
     if (selectedKey && predefinedReactionsData[selectedKey]) {
         const reaction = predefinedReactionsData[selectedKey];
-        predefinedReactionDisplay.innerHTML = `<p class="text-sm md:text-md">${formatReactionEquation(reaction.reactants, reaction.products)}</p>`;
+        predefinedReactionDisplay.innerHTML = `<p class="text-sm md:text-md">${formatReactionEquation(reaction.reactants, reaction.products)}</p>`
+            + unbalancedWarningHTML(calculateReactionEnergy(reaction));
         calculatePredefinedReactionButton.classList.remove('hidden');
         clearManualInputsOnly(); // Clear manual inputs when a predefined reaction is chosen
         calculateManualReactionButton.disabled = true; // Disable manual calc button
@@ -481,17 +479,47 @@ function calculateReactionEnergy(reactionData) {
             }
         }
     });
+    // Conservation of mass number A and charge Z, and unknown isotopes
+    const sumAZ = (arr, f) => arr.reduce((s, x) => s + (isotopesData[x.key] ? f(isotopesData[x.key]) * x.count : 0), 0);
+    const dA = sumAZ(reactionData.products, i => i.A) - sumAZ(reactionData.reactants, i => i.A);
+    const dZ = sumAZ(reactionData.products, i => i.Z) - sumAZ(reactionData.reactants, i => i.Z);
+    const missing = [...reactionData.reactants, ...reactionData.products]
+        .filter(x => x.key && !isotopesData[x.key]).map(x => x.key);
+
     // Calculate Q-value (energy released)
-    const qValue = totalBEProductsSum - totalBEReactantsSum;
-    return { qValue, reactantNucleiDetails, productNucleiDetails };
+    let qValue = totalBEProductsSum - totalBEReactantsSum;
+    // Beta-minus decay (A conserved, Z increases by 1): binding-energy
+    // difference alone misses (m_n - m_p - m_e)c^2 = 0.782 MeV
+    const betaMinus = (dA === 0 && dZ === 1 && missing.length === 0);
+    if (betaMinus) qValue += 0.782;
+    return { qValue, reactantNucleiDetails, productNucleiDetails, dA, dZ, missing, betaMinus };
+}
+
+// Red warning shown when a reaction equation is not balanced
+// (mass number A / atomic number Z not conserved, or unknown isotopes).
+// Shown both when a predefined reaction is selected and in the results modal.
+function unbalancedWarningHTML(balance) {
+    if (!balance || !(balance.dA !== 0 || (balance.dZ !== 0 && !balance.betaMinus) || balance.missing.length > 0)) {
+        return '';
+    }
+    // When an isotope is missing from the data, dA/dZ are computed with it
+    // counted as 0, so showing those differences would be misleading.
+    const detail = balance.missing.length
+        ? 'نظائر غير موجودة في البيانات: ' + balance.missing.join('، ')
+        : `فرق العدد الكتلي A هو ${balance.dA}، وفرق العدد الذري Z هو ${balance.dZ}`;
+    return `<p class="text-sm md:text-md mb-2.5" role="alert" style="color:#fecaca;background:rgba(185,28,28,0.35);border:2px solid #ef4444;border-radius:8px;padding:10px 12px;font-weight:bold;line-height:1.8"><strong>⚠️ تنبيه: هذه المعادلة غير موزونة</strong> (${detail})، لذلك قيمة Q غير موثوقة فيزيائياً حتى تُوزن المعادلة.</p>`;
 }
 
 // Function to generate the HTML content for the results modal
-function generateResultsHTML(reactionEquationStr, qValue, reactantNucleiDetails, productNucleiDetails) {
+function generateResultsHTML(reactionEquationStr, qValue, reactantNucleiDetails, productNucleiDetails, balance) {
     let html = `<h3 class="text-md md:text-lg lg:text-xl mb-2 font-bold text-teal-300">نتائج حساب التفاعل:</h3>`;
     html += `<p class="modal-equation-label">المعادلة:</p>`;
     html += `<div class="modal-equation-display text-sm md:text-md">${reactionEquationStr}</div>`;
     html += `<p class="text-sm md:text-md mb-2.5"><strong>الطاقة المحررة من التفاعل (Q):</strong> <span class="font-bold ${qValue >= 0 ? 'text-green-400' : 'text-red-400'}">${qValue.toFixed(3)} MeV</span></p>`;
+    if (balance && balance.betaMinus) {
+        html += '<p class="text-sm md:text-md mb-2.5" style="color:#fbbf24">ملاحظة: تفكك بيتا سالب، أُضيف تصحيح (m<sub>n</sub> − m<sub>p</sub> − m<sub>e</sub>)c² = 0.782 MeV إلى فرق طاقتي الربط.</p>';
+    }
+    html += unbalancedWarningHTML(balance);
     html += '<div class="modal-result-section space-y-3">';
     
     // Display reactant details
@@ -529,10 +557,11 @@ function handleCalculatePredefinedReaction() {
     }
     const reactionData = predefinedReactionsData[selectedKey];
     const reactionEquationStr = formatReactionEquation(reactionData.reactants, reactionData.products);
-    const { qValue, reactantNucleiDetails, productNucleiDetails } = calculateReactionEnergy(reactionData);
+    const result = calculateReactionEnergy(reactionData);
+    const { qValue, reactantNucleiDetails, productNucleiDetails } = result;
     
     // Populate modal and open it
-    if(modalBodyContent) modalBodyContent.innerHTML = generateResultsHTML(reactionEquationStr, qValue, reactantNucleiDetails, productNucleiDetails);
+    if(modalBodyContent) modalBodyContent.innerHTML = generateResultsHTML(reactionEquationStr, qValue, reactantNucleiDetails, productNucleiDetails, result);
     openResultsModal();
 }
 
@@ -555,12 +584,18 @@ function handleCalculateManualReaction() {
         openResultsModal();
         return;
     }
+    if ([...reactants, ...products].some(x => x.count > 10000)) {
+        if(modalBodyContent) modalBodyContent.innerHTML = '<p class="text-red-400 text-sm md:text-md text-center p-1.5">العدد كبير جداً: اجعل عدد كل نواة 10000 أو أقل.</p>';
+        openResultsModal();
+        return;
+    }
     const reactionData = { reactants, products };
     const reactionEquationStr = formatReactionEquation(reactants, products);
-    const { qValue, reactantNucleiDetails, productNucleiDetails } = calculateReactionEnergy(reactionData);
+    const result = calculateReactionEnergy(reactionData);
+    const { qValue, reactantNucleiDetails, productNucleiDetails } = result;
     
     // Populate modal and open it
-    if(modalBodyContent) modalBodyContent.innerHTML = generateResultsHTML(reactionEquationStr, qValue, reactantNucleiDetails, productNucleiDetails);
+    if(modalBodyContent) modalBodyContent.innerHTML = generateResultsHTML(reactionEquationStr, qValue, reactantNucleiDetails, productNucleiDetails, result);
     openResultsModal();
 }
 
@@ -622,23 +657,14 @@ function openResultsModal() {
 function closeResultsModal() {
     if(resultsModal) {
         resultsModal.style.display = "none";
-        clearAllReactionInputs(); // Clear inputs when results modal is closed
+        // لا نمسح المدخلات: قد يريد المستخدم تعديل التفاعل وإعادة حسابه
     }
-}
-function openAboutMeModal() {
-    if(aboutMeModal) aboutMeModal.style.display = "block";
-}
-function closeAboutMeModal() {
-    if(aboutMeModal) aboutMeModal.style.display = "none";
 }
 
 // Close modals if user clicks outside of them
 window.onclick = function(event) {
     if (event.target == resultsModal) {
         closeResultsModal();
-    }
-    if (event.target == aboutMeModal) {
-        closeAboutMeModal();
     }
 }
 
