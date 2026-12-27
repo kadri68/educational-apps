@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /kadripro/
+Disallow: /educational-apps/kadripro/
+
+Sitemap: https://kadri68.github.io/educational-apps/sitemap.xml
